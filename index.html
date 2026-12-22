@@ -30,7 +30,7 @@
   <main id="view" tabindex="-1" aria-live="polite"></main>
 </div>
 <footer class="footer"><span>COMPUTER SCIENCE · DIGITAL BUSINESS · MIRIAM / JULIA / SIMON</span><span>SIMULIERTE WEBSITES · KEINE REALEN KÄUFE ODER CRAWL-REQUESTS</span><button id="privacy-toggle" type="button" class="quiet" aria-expanded="false" aria-controls="privacy-info">Datenschutz</button></footer>
-<aside id="privacy-info" class="privacy-info" hidden><h2>Datenschutz · Lehrprojekt</h2><p>Diese Website ist ein Lehrprojekt. Die beiden Katzenseiten und der Crawler sind reine Simulationen. Es werden keine echten Bestellungen oder Kontaktanfragen übermittelt. Die lokale Vorhersage wird nur im Browser gespeichert. GitHub Pages protokolliert technische Zugriffsdaten; externe Schriftarten können von Google geladen werden. Die Live-Abstimmung verwendet Slido, das erst beim Öffnen bzw. Einbetten geladen wird. Bitte keine persönlichen Angaben in Antworten eingeben.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub-Datenschutz</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google-Datenschutz</a> · <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido-Datenschutz</a></p></aside>
+<aside id="privacy-info" class="privacy-info" hidden><h2>Datenschutz · Lehrprojekt</h2><p>Diese Website ist ein Lehrprojekt. Die beiden Katzenseiten und der Crawler sind reine Simulationen. Es werden keine echten Bestellungen oder Kontaktanfragen übermittelt. Die lokale Vorhersage wird nur im Browser gespeichert. GitHub Pages protokolliert technische Zugriffsdaten; externe Schriftarten können von Google geladen werden. Die Live-Abstimmung verwendet Slido, das beim Öffnen des Predict-Tabs geladen wird. Bitte keine persönlichen Angaben in Antworten eingeben.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub-Datenschutz</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google-Datenschutz</a> · <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido-Datenschutz</a></p></aside>
 <template id="theory-template">
 <section class="theory">
   <div class="hero">
@@ -52,23 +52,11 @@
   <div class="eyebrow">PREDICT / VOTING</div>
   <h1>Your verdict.</h1>
   <p class="lead">Untersucht kittyhaben und MeowZon. Was werden die beiden Crawler finden?</p>
-  <div class="live-poll">
-    <div class="poll-questions">
-      <h2>Live-Abstimmung</h2>
-      <ol>
-        <li>Welche Website kann der OAI-SearchBot crawlen?</li>
-        <li>Welche Website kann der Googlebot crawlen?</li>
-        <li>Hast du eine Vermutung, ob und warum sich die beiden Crawler unterschiedlich verhalten könnten?</li>
-      </ol>
-      <div class="actions">
-        <a class="primary" id="slido-external" href="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX" target="_blank" rel="noopener noreferrer">Jetzt abstimmen ↗</a>
-        <button class="outline" id="slido-load">Hier einbetten</button>
-      </div>
-      <p class="privacy-note">Die Teilnahme ist freiwillig und dient Lehrzwecken. Bitte ohne Namensangabe abstimmen und keine personenbezogenen Daten im Freitext eingeben. Beim Öffnen oder Einbetten wird der externe Dienst <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido</a> geladen.</p>
-    </div>
-    <div class="poll-qr"><img id="slido-qr" alt="QR-Code zum Slido-Event CAT &amp; CRAWL"><strong>Mit dem Smartphone scannen</strong><small>slido.com · #1850926</small></div>
+  <div class="live-poll embedded-poll">
+    <div class="poll-topline"><h2>Live-Abstimmung</h2><a id="slido-external" href="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX" target="_blank" rel="noopener noreferrer">Alternativ in neuem Tab öffnen ↗</a></div>
+    <p class="privacy-note">Teilnahme freiwillig und ohne Namensangabe. Bitte keine personenbezogenen Daten im Freitext eingeben. Beim Öffnen dieses Tabs wird der externe Dienst <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido</a> geladen.</p>
+    <div id="poll-embed"><iframe id="slido-frame" title="CAT &amp; CRAWL — Live-Abstimmung über Slido" src="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX"></iframe></div>
   </div>
-  <div id="poll-embed" hidden></div>
   <div class="vote-footer"><p>Die Auflösung folgt in der Crawler-Simulation.</p><button class="primary" data-go="crawl">Zur Simulation →</button></div>
   <details class="live" id="local-practice"><summary>Selbstlernmodus (ohne Live-Abstimmung)</summary>
     <p>Welche der beiden Websites darf <strong>OAI-SearchBot</strong> abrufen?</p>

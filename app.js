@@ -85,9 +85,7 @@ const SLIDO_LINK='https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX';
 function initPrediction(){
  const update=()=>{$$('[data-choice]').forEach(b=>{b.classList.toggle('selected',b.dataset.choice===state.prediction);b.setAttribute('aria-pressed',String(b.dataset.choice===state.prediction))});$('#vote-status').textContent=state.prediction?'Vorhersage gespeichert · nur auf diesem Gerät.':'Selbstlernmodus · noch keine Antwort gewählt.'};
  update();$$('[data-choice]').forEach(b=>b.onclick=()=>{state.prediction=b.dataset.choice;save('prediction',state.prediction);update()});
- $('#slido-qr').src=assetSrc('assets/slido-qr.png');
  $('#slido-external').href=SLIDO_LINK;
- $('#slido-load').onclick=()=>{const panel=$('#poll-embed');if(!panel.hidden){panel.replaceChildren();panel.hidden=true;$('#slido-load').textContent='Hier einbetten';return}const frame=document.createElement('iframe');frame.src=SLIDO_LINK;frame.title='Slido Live-Abstimmung';frame.loading='lazy';panel.append(frame);panel.hidden=false;$('#slido-load').textContent='Einbettung schließen';}
 }
 // Simplified REP parser: exact product token or wildcard selection, path rules,
 // longest matching pattern wins; Allow wins ties. No network/cache errors simulated.

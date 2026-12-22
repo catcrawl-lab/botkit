@@ -19,7 +19,7 @@ Computer Science, FH Wien der WKW, Digital Business, Gruppe 12: Miriam, Julia & 
 - 8:30–10:00 Fix: OAI-SearchBot auswählen, Disallow: / in MeowZon durch Disallow: (leer) ersetzen, speichern, erneut starten.
 
 ## Gemeinsame Abstimmung
-Drei Fragen im Slido-Event CAT & CRAWL (OAI-SearchBot, Googlebot, Freitext). Teilnehmerlink: https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX. Der Predict-Tab enthält einen lokalen QR-Code und einen Teilnehmerlink; die Einbettung lädt erst nach Klick. Ergebnisse von Slido erscheinen je nach Einstellungen in der Teilnehmeransicht; die Moderation erfolgt separat über den Slido-Presenter-View. Eine anonym konfigurierte freiwillige Teilnahme und ein Test der Umfrage stehen vor dem Vortrag an. Der lokale Selbstlernmodus wird nicht mit Slido synchronisiert.
+Drei Fragen im Slido-Event CAT & CRAWL (OAI-SearchBot, Googlebot, Freitext). Teilnehmerlink: https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX. Der Predict-Tab lädt die Live-Abstimmung direkt beim Öffnen und bietet einen Teilnehmerlink als Alternative. Ergebnisse von Slido erscheinen je nach Einstellungen in der Teilnehmeransicht; die Moderation erfolgt separat über den Slido-Presenter-View. Eine anonym konfigurierte freiwillige Teilnahme und ein Test der Umfrage stehen vor dem Vortrag an. Der lokale Selbstlernmodus wird nicht mit Slido synchronisiert.
 ## Modell
 - Die zwei .test-Hosts sind simuliert, keine realen Domains oder HTTP-Anfragen.
 - HTML-Fix­turen und Navigationen liegen in app.js, die robots.txt ist je Host getrennt.

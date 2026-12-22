@@ -79,3 +79,16 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 .privacy-info{max-width:1568px;width:calc(100% - 72px);margin:0 auto 25px;border:1px solid var(--edge);background:#29231d;padding:20px;border-radius:8px;color:var(--muted)}
 .privacy-info h2{font-size:23px;color:var(--pale);margin-bottom:10px}.privacy-info p{font-size:15px;line-height:1.5;margin:6px 0}.privacy-info a{color:var(--amber)}
 @media(max-width:760px){.live-poll{grid-template-columns:1fr;padding:18px;gap:20px}.poll-qr{width:min(100%,260px);justify-self:start}.poll-questions ol{font-size:17px}.privacy-info{width:calc(100% - 24px)}.footer{align-items:flex-start}}
+
+/* Slido is the primary laptop experience; no QR or duplicate question list. */
+.predict h1{font-size:clamp(40px,4.6vw,65px)}
+.predict .lead{margin:12px 0 20px}
+.embedded-poll{display:block;padding:18px 20px;gap:0}
+.poll-topline{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.poll-topline h2{margin:0;color:var(--pale);font-size:25px}
+.poll-topline a{color:var(--amber);font:11px/1.5 var(--mono);text-underline-offset:3px}
+.embedded-poll .privacy-note{font:11px/1.6 var(--mono);color:var(--muted);margin:10px 0 13px}
+.embedded-poll .privacy-note a{color:var(--amber)}
+.embedded-poll #poll-embed{margin:0}
+.embedded-poll #poll-embed iframe{display:block;height:clamp(460px,65vh,680px);border:0;border-radius:7px;background:white;width:100%}
+@media(max-width:760px){.embedded-poll{padding:12px}.embedded-poll #poll-embed iframe{height:570px}}
