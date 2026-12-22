@@ -51,7 +51,6 @@ Die Simulation verwendet lokale, fiktive Dokumente. Echte Crawler unterscheiden 
 
 Weitere Hinweise zu fiktiven Inhalten, KI-Nutzung und externen Diensten: [Disclaimer](DISCLAIMER.md).
 
+## Live-Abstimmung (V1.12, Datenbankschema V1.9)
 
-## Live-Abstimmung
-
-Die freiwillige Freitextabstimmung ist direkt in das Lab integriert. Antworten werden vom Server erst nach zentraler Freigabe zur Anzeige bereitgestellt. Ausgeblendete Antworten bleiben für Teilnehmende verborgen. Die Präsentationsleitung kann eine neue Runde starten und bisherige Antworten löschen. Slido bleibt als Backup verfügbar. Bitte keine personenbezogenen Daten eingeben.
+Im bestehenden Projekt poll-setup.sql im SQL Editor ausführen. In Authentication > Users ein bestätigtes E-Mail/Passwort-Konto anlegen und dessen UUID per SQL in catcrawl_private.presenters (user_id) eintragen. Im Lab den Hash #presenter an die URL anhängen und anschließend anmelden. Vor der Präsentation mit zwei Browserprofilen testen. Antworten werden erst serverseitig nach Reveal freigegeben. V1.12 bündelt zwei Single-Choice-Fragen und eine Freitextfrage in einer gemeinsamen Abgabe (versioniertes Textformat, unveränderte RPCs). Freigegebene gültige Auswahlantworten werden als Balken mit Anzahl und gerundeten Prozenten dargestellt. Moderation betrifft jeweils die gesamte Abgabe. Alte Freitextantworten bleiben lesbar, zählen jedoch nicht in die MC-Auswertung. Neue Runde löscht bestehende Antworten. Slido ist nur über den Link im Presenter Control erreichbar; bei einem Ausfall den bekannten Slido-Link direkt weitergeben. Ohne personenbezogene Daten teilnehmen; Browserkennung dient lediglich zur einfachen Duplikatvermeidung und ist kein Identitätsnachweis.
