@@ -39,3 +39,5 @@ Version 0.2: Sieben Katzenprofile, sieben Produkte, je fünf Kategorien und vier
 Version 0.5: Zwölf Katzenprofile inklusive fünf neuer Straßenkatzen, sechs Rabauken-Profile in einem eigenen Menü, acht Produkte und flexible Kachelreihen. Sechs KI-generierte Fotos (fünf fiktive Straßenkatzen und eine dekorative Katzenkrone).
 
 Version 0.6: Neutraler Theorie-Einstieg ohne vorweggenommene Lösung; zusätzliche Erklärung zu HTTP, User-Agent, Crawling, Indexierung und Ranking. Realistisch dargestellte virtuelle URLs (.at/.com); der Experimentbereich wird erst nach Abschluss eines Crawls freigeschaltet.
+
+Version 0.7: Neues, vereinfachtes Katzenlogo im orangefarbenen Labor-Header.

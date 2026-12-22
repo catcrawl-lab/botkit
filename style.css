@@ -124,3 +124,24 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 .search-flow i{align-self:center;color:#8abbe3;font-style:normal;font-size:19px}
 @media(max-width:850px){.theory-extra{grid-template-columns:1fr}}
 @media(max-width:420px){.search-flow{gap:4px}.search-flow>div{padding:9px 5px}.search-flow strong{font-size:14px}.search-flow small{font-size:11px}.search-flow i{font-size:12px}}
+
+
+/* CAT & CRAWL mascot — compact, cheerful monochrome cat mark */
+.brand-icon{flex:none;overflow:hidden;color:#292016}
+.cat-mark{display:block;position:relative;width:78%;aspect-ratio:1;transform:rotate(-7deg);color:#292016}
+.cat-mark i{display:block;position:absolute}
+.cat-ear{background:currentColor;top:3%;width:35%;height:44%;border-radius:16% 12% 9% 9%;clip-path:polygon(5% 0,100% 83%,0 100%)}
+.cat-ear.left{left:10%;transform:rotate(-5deg)}
+.cat-ear.right{right:10%;transform:scaleX(-1) rotate(-5deg)}
+.cat-face{background:currentColor;inset:23% 5% 9%;border-radius:43% 43% 47% 47% / 46% 46% 53% 53%}
+.cat-eye{top:43%;width:18%;height:12%;border:2px solid var(--amber);border-bottom:0;border-radius:90% 90% 0 0}
+.cat-eye.left{left:23%}
+.cat-eye.right{right:23%}
+.cat-nose{top:56%;left:44%;width:12%;height:8%;background:var(--amber);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:30%}
+.cat-smile{top:66%;left:36%;width:28%;height:14%;background:var(--amber);border-radius:15% 15% 80% 80%}
+.cat-whiskers{top:57%;width:22%;height:2px;background:var(--amber);border-radius:2px}
+.cat-whiskers:after{content:"";position:absolute;top:5px;width:100%;height:2px;background:var(--amber);border-radius:2px}
+.cat-whiskers.left{left:0;transform:rotate(8deg)}
+.cat-whiskers.left:after{left:0;transform:rotate(-17deg)}
+.cat-whiskers.right{right:0;transform:rotate(-8deg)}
+.cat-whiskers.right:after{right:0;transform:rotate(17deg)}
