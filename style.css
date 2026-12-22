@@ -242,3 +242,10 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 @media(max-width:760px){.crawler-types,.http-steps{grid-template-columns:1fr}.http-actors{gap:7px;grid-template-columns:1fr 1fr 1fr}.http-actors strong,.http-traffic{font-size:10px}.http-actors small{font-size:12px}.status-guide{grid-template-columns:repeat(2,minmax(0,1fr))}.theory-section{padding:24px 0}.theory-section-heading p{font-size:16px}}
 
 .index-source pre{max-height:300px;overflow:auto;padding-right:6px}
+
+/* MeowZon fine-art gallery: full, uncropped art and style labels. */
+.poster-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.poster-gallery img{aspect-ratio:1;object-fit:contain;background:#fff8fa}
+.poster-gallery figcaption small{display:block;color:#805469;font:600 12px/1.5 'Quicksand',sans-serif;margin-top:5px}
+@media(max-width:760px){.poster-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(max-width:380px){.poster-gallery{grid-template-columns:1fr}}

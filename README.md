@@ -49,3 +49,5 @@ Version 0.9: Erweiterte Theory mit Crawler-Gruppen, Ablauf vom URL-Discovery üb
 Realitätsnäherer virtueller HTML-Source mit Metadaten, Navigation, Katalogeinträgen und Detailinhalt; HTTP-Darstellung mit Headern. Der virtuelle Quellcode wird aus denselben Daten erzeugt und dient nicht als Live-Website.
 
 Version 1.0: MeowZon-Nahrung – eigene Kategorie, drei fiktive Luxus-Katzenfutterprodukte mit KI-generierten Produktfotos, eigene Produktseiten und interne Links.
+
+Version 1.1: Katzenposter-Galerie mit neun Werken. Überarbeitete Meowna Lisa nach der Renaissance-Komposition von Leonardo da Vinci, neue KI-generierte Werke im Jugendstil, Impressionismus, Expressionismus, Barock und Ukiyo-e.

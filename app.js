@@ -34,10 +34,15 @@ const DATA={
  {path:'/nahrung',title:'Nahrung',desc:'Gourmetküche für Stubentiger mit vollkommen überzogenen Ansprüchen.',filter:i=>i.category==='food'},
  {path:'/katzenposter',title:'Katzenposter',desc:'Eine Galerie der großen, völlig unnötigen Katzenkunst.',gallery:true}
  ],posters:[
- {title:'Die Meowna Lisa',image:'assets/poster-1.webp'},
- {title:'Bauhaus? Miauhaus!',image:'assets/poster-2.webp'},
- {title:'Mondkatze',image:'assets/poster-3.webp'},
- {title:'Cosmic Kitty',image:'assets/poster-4.webp'}
+ {title:'Die Meowna Lisa',style:'Renaissance · frei nach Leonardo da Vinci',image:'assets/poster-1.webp'},
+ {title:'Goldene Pfoten',style:'Wiener Jugendstil',image:'assets/poster-5.webp'},
+ {title:'Ein Nachmittag im Garten',style:'Impressionismus',image:'assets/poster-6.webp'},
+ {title:'Der Schrei des Katers',style:'Expressionismus',image:'assets/poster-7.webp'},
+ {title:'Portrait eines würdevollen Katers',style:'Barock · Klassische Ölmalerei',image:'assets/poster-8.webp'},
+ {title:'Eine Katze unter Kirschblüten',style:'Japanischer Ukiyo-e-Holzschnitt',image:'assets/poster-9.webp'},
+ {title:'Bauhaus? Miauhaus!',style:'Geometrische Moderne',image:'assets/poster-2.webp'},
+ {title:'Mondkatze',style:'Fantasie & Surrealismus',image:'assets/poster-3.webp'},
+ {title:'Cosmic Kitty',style:'Kosmische Illustration',image:'assets/poster-4.webp'}
  ],items:[
  {path:'/produkte/versailles',name:'Kratzbaum Versailles',image:'assets/product-1.webp',price:'€ 2.499',teaser:'Vergoldetes Katzendesign',category:'living',desc:'Ein majestätischer Kletterpalast mit Samtliege und goldener Ornamentik. Ihr Stubentiger regiert künftig absolutistisch.'},
  {path:'/produkte/karton',name:'Designer-Karton Nº 01',image:'assets/product-2.webp',price:'€ 799',teaser:'Limitierte Edition · Handgefaltet',category:'living',desc:'Reduzierte Architektur aus exquisiter Wellpappe. Der Karton ist selbstverständlich leer, um dem Minimalismus gerecht zu werden.'},
@@ -75,7 +80,7 @@ function siteBody(site,path){
  const header='<header class="site-header"><a class="site-brand" href="/" data-path="/">'+escapeHTML(d.brand)+'</a>'+(site==='meow'?'<form id="shop-search"><input class="searchbox" name="q" placeholder="Was darf’s für Ihre Katze sein?" aria-label="Produkte suchen"></form>':'<div class="kitty-header-tag">Finde deine bessere Hälfte. Mit Fell.</div>')+'<nav aria-label="Kategorien">'+nav.map(n=>'<a href="'+n.path+'" data-path="'+n.path+'"'+(path===n.path?' aria-current="page"':'')+'>'+escapeHTML(n.title)+'</a>').join('')+'</nav></header>';
  const footer='<footer class="site-footer">'+(site==='kitty'?'© kittyhaben · Fiktive Kleinanzeigen':'© MeowZon · Fiktiver Shop')+'</footer>';
  if(p.item){const it=p.item;return header+'<section class="detail-page"><img src="'+assetSrc(it.image)+'" alt="'+escapeHTML(it.name)+'"><div><a href="/" data-path="/">← Alle '+(site==='kitty'?'Katzen':'Produkte')+'</a><h1>'+escapeHTML(it.name)+'</h1><p>'+escapeHTML(it.teaser)+(site==='kitty'?' · '+(it.rascal?'Rabauke · Katzenerfahrung erwünscht':it.friendly?'Menschenfreundlich':'Eigenständig'):'')+'</p><p>'+escapeHTML(it.desc)+'</p><strong>'+(it.oldPrice?'<del>'+escapeHTML(it.oldPrice)+'</del> ':'')+escapeHTML(it.price)+'</strong><button class="detail-cta" data-fake-action>'+ (site==='kitty'?'Kontakt aufnehmen':'In den Warenkorb')+'</button><p class="related"><a href="'+p.links[1]+'" data-path="'+p.links[1]+'">Weiter entdecken →</a></p><p id="fake-message" hidden>Nur eine fiktive Website – hier wird nichts bestellt oder übermittelt.</p></div></section>'+footer}
- if(p.category?.gallery)return header+'<section class="category-intro"><h1>'+escapeHTML(p.title)+'</h1><p>'+escapeHTML(p.desc)+'</p></section><section class="site-section"><div class="poster-gallery">'+d.posters.map(it=>'<figure><img src="'+assetSrc(it.image)+'" alt="'+escapeHTML(it.title)+'"><figcaption>'+escapeHTML(it.title)+'</figcaption></figure>').join('')+'</div></section>'+footer;
+ if(p.category?.gallery)return header+'<section class="category-intro"><h1>'+escapeHTML(p.title)+'</h1><p>'+escapeHTML(p.desc)+'</p></section><section class="site-section"><div class="poster-gallery">'+d.posters.map(it=>'<figure><img src="'+assetSrc(it.image)+'" alt="'+escapeHTML(it.title)+'"><figcaption>'+escapeHTML(it.title)+'<small>'+escapeHTML(it.style)+'</small></figcaption></figure>').join('')+'</div></section>'+footer;
  const hero=path==='/'?'<section class="site-hero"><div><span class="site-label">'+escapeHTML(d.label)+'</span><h1>'+escapeHTML(d.title)+'</h1><p>'+escapeHTML(d.intro)+'</p></div><img src="'+assetSrc(d.hero)+'" alt="'+(site==='kitty'?'Süßes Katzenbaby':'Luxuriöser Kratzbaum')+'"></section>':'<section class="category-intro"><h1>'+escapeHTML(p.title)+'</h1><p>'+escapeHTML(p.desc)+'</p></section>';
  return header+hero+'<section class="site-section"><div class="listing-title"><h2>'+(path==='/'?(site==='kitty'?'Frisch geschnurrt!':'Die Kollektion'):escapeHTML(p.title))+'</h2><span>'+p.items.length+' '+(site==='kitty'?'Katzen':'Produkte')+'</span></div><div class="site-cards">'+p.items.map(i=>card(site,i)).join('')+'</div><p id="search-message" hidden>Keine passenden Produkte gefunden.</p></section>'+footer
 }
@@ -115,7 +120,7 @@ function htmlSource(site,path){
    ...p.links.map(x=>'      <a href="'+x+'">'+escapeHTML(pages[site][x].title)+'</a>'),'    </aside>');
  }else if(p.category?.gallery){
   lines.push('    <section class="poster-gallery" aria-label="Katzenposter">',
-    ...d.posters.flatMap(it=>['      <figure>','        <img src="/'+it.image+'" alt="'+escapeHTML(it.title)+'" loading="lazy">','        <figcaption>'+escapeHTML(it.title)+'</figcaption>','      </figure>']),'    </section>');
+    ...d.posters.flatMap(it=>['      <figure>','        <img src="/'+it.image+'" alt="'+escapeHTML(it.title)+'" loading="lazy">','        <figcaption>'+escapeHTML(it.title)+' · '+escapeHTML(it.style)+'</figcaption>','      </figure>']),'    </section>');
  }else{
   lines.push('    <section class="catalog" aria-label="'+(site==='kitty'?'Katzenanzeigen':'Produkte')+'">',
     ...p.items.flatMap(it=>['      <article class="listing">','        <a href="'+it.path+'">',
