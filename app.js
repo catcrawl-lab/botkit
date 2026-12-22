@@ -139,6 +139,9 @@ const PHASE_URL='https://usnyckggmvnsninjoiwl.supabase.co/rest/v1/presentation_c
 const PHASE_KEY='sb_publishable_zCDUwcofKu2FOKusw4BLGw_ZGx-4F8a';
 const TAB_PHASE={theory:1,kitty:2,meow:2,predict:2,crawl:2,detail:3,indexing:3};
 const localPreview=location.protocol==='file:'&&!new URLSearchParams(location.search).has('live');
+// The presenter is a separate, authenticated view, entered only via the exact hash.
+const isPresenterHash=()=>location.hash==='#presenter';
+const presenterMode=isPresenterHash();
 let currentPhase=localPreview?3:1,phaseConnected=false,phasePending=!localPreview,firstPhaseResponse=true,phaseTimer=null;
 const canOpen=(tab,phase=currentPhase)=>Boolean(TAB_PHASE[tab])&&phase>=TAB_PHASE[tab];
 function applyPhaseUI(){
@@ -160,32 +163,44 @@ function decodePhase(rows){
 }
 let initialHash=location.hash;
 async function syncPhase(){
- if(localPreview)return;
+ if(localPreview||presenterMode||isPresenterHash())return;
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
  try{
   const response=await fetch(PHASE_URL,{headers:{apikey:PHASE_KEY,Accept:'application/json'},cache:'no-store',signal:controller.signal});
   if(!response.ok)throw new Error('Phase API '+response.status);
   const phase=decodePhase(await response.json());
+  if(isPresenterHash())return; // do not overwrite a newly requested presenter URL
   phaseConnected=true;phasePending=false;applyPhase(phase);
   // A direct link is restored on first load, but only when the server permits it.
   if(firstPhaseResponse&&initialHash&&canOpen(initialHash.slice(1).split('/')[0])){firstPhaseResponse=false;history.replaceState(null,'',initialHash);fromHash();route(state.tab,state.paths[state.tab],true)}
   else firstPhaseResponse=false;
  }catch(error){phaseConnected=false;phasePending=false}
- finally{clearTimeout(timeout);applyPhaseUI();phaseTimer=setTimeout(syncPhase,document.hidden?5000:1000)}
+ finally{clearTimeout(timeout);if(!isPresenterHash()&&!presenterMode){applyPhaseUI();phaseTimer=setTimeout(syncPhase,document.hidden?5000:1000)}}
 }
 let trail=[],trailIndex=-1;
-function route(tab,path,replace=false){if(!canOpen(tab)){tab='theory';path=undefined}stop();state.tab=tab;if(['kitty','meow'].includes(tab)&&pages[tab][path])state.paths[tab]=path;const hash='#'+tab+(['kitty','meow'].includes(tab)?state.paths[tab]:'');if(trail[trailIndex]!==hash){if(replace&&trailIndex>=0)trail[trailIndex]=hash;else{trail=trail.slice(0,trailIndex+1);trail.push(hash);trailIndex=trail.length-1}}history.replaceState(null,'',hash);render();window.scrollTo(0,0)}
+function route(tab,path,replace=false){if(presenterMode||isPresenterHash())return;if(!canOpen(tab)){tab='theory';path=undefined}stop();state.tab=tab;if(['kitty','meow'].includes(tab)&&pages[tab][path])state.paths[tab]=path;const hash='#'+tab+(['kitty','meow'].includes(tab)?state.paths[tab]:'');if(trail[trailIndex]!==hash){if(replace&&trailIndex>=0)trail[trailIndex]=hash;else{trail=trail.slice(0,trailIndex+1);trail.push(hash);trailIndex=trail.length-1}}history.replaceState(null,'',hash);render();window.scrollTo(0,0)}
 function virtualHistory(delta){const next=trailIndex+delta;if(next<0||next>=trail.length)return;stop();trailIndex=next;history.replaceState(null,'',trail[next]);fromHash();if(!canOpen(state.tab)||!canOpen(location.hash.slice(1).split('/')[0])){route('theory',undefined,true);return}render();window.scrollTo(0,0)}
 function fromHash(){const [tab,...rest]=location.hash.slice(1).split('/');if(canOpen(tab)){state.tab=tab;if(pages[tab]?.['/'+rest.join('/')])state.paths[tab]='/'+rest.join('/')}else state.tab='theory'}
-window.addEventListener('hashchange',()=>{stop();fromHash();route(state.tab,state.paths[state.tab])});
+window.addEventListener('hashchange',()=>{
+ // Reload only on crossing between the lab and presenter views. This clears
+ // tokens, response cards and timers when leaving the presenter.
+ if(isPresenterHash()!==presenterMode){
+  clearTimeout(phaseTimer);clearTimeout(pollTimer);clearTimeout(presenterTimer);
+  pollEpoch++;presenterEpoch++;presenterToken=null;presenterState=null;
+  stop();location.reload();return;
+ }
+ if(presenterMode)return;
+ stop();fromHash();route(state.tab,state.paths[state.tab]);
+});
 function render(){const t=state.tab;$$('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===t);b.tabIndex=b.dataset.tab===t?0:-1});$('#view').className=t+'-view';$('#url').textContent=DATA[t]?siteURL(t,state.paths[t]):'catcrawl.lab/'+t;$('#inspect-toggle').hidden=!DATA[t];$('#inspect-toggle').setAttribute('aria-expanded',state.inspection);$('#back').disabled=trailIndex<=0;$('#forward').disabled=trailIndex>=trail.length-1;if(DATA[t])renderSite();else{$('#view').replaceChildren($('#'+t+'-template').content.cloneNode(true));if(t==='predict')initPrediction();if(t==='crawl')initCrawl();if(t==='indexing')initIndexing()}applyPhaseUI()}
 function renderSite(){const site=state.tab,path=state.paths[site];$('#view').innerHTML='<div class="website-shell '+(state.inspection?'inspect-open':'')+'"><article class="website '+site+'">'+siteBody(site,path)+'</article>'+(state.inspection?'<aside class="inspector"><div class="inspect-head">⌘ DEVELOPER TOOLS <button id="close-inspect" aria-label="Inspect schließen">×</button></div><div class="inspect-tabs">'+[['html','HTML Source'],['robots','robots.txt'],['http','HTTP'],['links','Internal links']].map(([key,title])=>'<button data-inspect="'+key+'" class="'+(state.inspectType===key?'active':'')+'">'+title+'</button>').join('')+'</div><div class="hint" id="inspect-hint"></div><pre id="inspect-code"></pre><div id="inspect-links" class="linklist" hidden></div></aside>':'')+'</div>';if(state.inspection)renderInspector();const search=$('#shop-search');if(search){const input=search.querySelector('input');function filter(){const q=input.value.trim().toLowerCase();const cards=$$('.site-card');if(state.paths.meow!=='/'&&q){route('meow','/');$('#shop-search input').value=q;$('#shop-search input').dispatchEvent(new Event('input'));return}let found=0;cards.forEach(c=>{const show=c.textContent.toLowerCase().includes(q);c.hidden=!show;found+=show});if($('#search-message'))$('#search-message').hidden=found>0}search.addEventListener('submit',e=>{e.preventDefault();filter()});input.addEventListener('input',()=>{if(state.paths.meow==='/'&&$('.site-card'))filter()})}}
-function renderInspector(){const s=state.tab,p=state.paths[s],type=state.inspectType;$$('[data-inspect]').forEach(b=>b.classList.toggle('active',b.dataset.inspect===type));$('#inspect-code').hidden=type==='links';$('#inspect-links').hidden=type!=='links';const descriptions={html:'Realitätsnaher, generierter HTML-Quellcode des virtuellen Dokuments, inklusive Metadaten, Navigation und Inhaltslinks. Keine echte externe Website.',robots:'Virtuelle Datei auf Host-Ebene. Lest User-agent und Disallow für beide Bots.',http:'Simulierte Antwort des Servers auf einen menschlichen Browser-Abruf. Ein robots-Verbot ist kein HTTP-Fehler.',links:'Aus dem HTML extrahierte interne Links (ohne doppelte URLs).'};$('#inspect-hint').textContent=descriptions[type];if(type==='html')renderCode('#inspect-code',htmlSource(s,p));if(type==='robots')renderCode('#inspect-code',robotsFor(s));if(type==='http')renderCode('#inspect-code','GET '+p+' HTTP/1.1\nHost: '+DATA[s].host+'\nUser-Agent: Mozilla/5.0 (Demo-Browser)\nAccept: text/html,application/xhtml+xml\n\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Length: '+new TextEncoder().encode(htmlSource(s,p)).length+'\nCache-Control: max-age=300\n\n[HTML-Body siehe HTML Source]');if(type==='links')$('#inspect-links').innerHTML=extractLinks(s,p).map(x=>'<a href="'+x+'" data-path="'+x+'">'+escapeHTML(siteURL(s,x))+'</a>').join('')}
+function renderInspector(){const s=state.tab,p=state.paths[s],type=state.inspectType;$$('[data-inspect]').forEach(b=>b.classList.toggle('active',b.dataset.inspect===type));$('#inspect-code').hidden=type==='links';$('#inspect-links').hidden=type!=='links';const descriptions={html:'Realitätsnaher, generierter HTML-Quellcode des virtuellen Dokuments, inklusive Metadaten, Navigation und Inhaltslinks. Keine echte externe Website.',robots:'Virtuelle robots.txt-Datei auf Host-Ebene.',http:'Simulierte Antwort des Servers auf einen menschlichen Browser-Abruf. Ein robots-Verbot ist kein HTTP-Fehler.',links:'Aus dem HTML extrahierte interne Links (ohne doppelte URLs).'};$('#inspect-hint').textContent=descriptions[type];if(type==='html')renderCode('#inspect-code',htmlSource(s,p));if(type==='robots')renderCode('#inspect-code',robotsFor(s));if(type==='http')renderCode('#inspect-code','GET '+p+' HTTP/1.1\nHost: '+DATA[s].host+'\nUser-Agent: Mozilla/5.0 (Demo-Browser)\nAccept: text/html,application/xhtml+xml\n\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Length: '+new TextEncoder().encode(htmlSource(s,p)).length+'\nCache-Control: max-age=300\n\n[HTML-Body siehe HTML Source]');if(type==='links')$('#inspect-links').innerHTML=extractLinks(s,p).map(x=>'<a href="'+x+'" data-path="'+x+'">'+escapeHTML(siteURL(s,x))+'</a>').join('')}
 const SLIDO_LINK='https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX';
 function initPrediction(){
  const update=()=>{$$('[data-choice]').forEach(b=>{b.classList.toggle('selected',b.dataset.choice===state.prediction);b.setAttribute('aria-pressed',String(b.dataset.choice===state.prediction))});$('#vote-status').textContent=state.prediction?'Vorhersage gespeichert · nur auf diesem Gerät.':'Selbstlernmodus · noch keine Antwort gewählt.'};
  update();$$('[data-choice]').forEach(b=>b.onclick=()=>{state.prediction=b.dataset.choice;save('prediction',state.prediction);update()});
  $('#slido-external').href=SLIDO_LINK;
+ initNativePoll();
 }
 // Simplified REP parser: exact product token or wildcard selection, path rules,
 // longest matching pattern wins; Allow wins ties. No network/cache errors simulated.
@@ -236,4 +251,120 @@ $('#privacy-toggle').onclick=()=>{const panel=$('#privacy-info');panel.hidden=!p
 $('#disclaimer-toggle').onclick=()=>{const panel=$('#disclaimer-info');panel.hidden=!panel.hidden;$('#disclaimer-toggle').setAttribute('aria-expanded',String(!panel.hidden))};
 $('#back').onclick=()=>virtualHistory(-1);$('#forward').onclick=()=>virtualHistory(1);$('#reload').onclick=()=>{stop();render()};
 $('#restart').onclick=()=>{if(confirm('Übung, Vorhersage und robots.txt zurücksetzen? Die Slido-Konfiguration bleibt erhalten.')){stop();state.paths={kitty:'/',meow:'/'};state.robots=ORIGINAL;state.prediction=null;save('prediction',null);state.frames=[];state.step=0;state.bot='OAI-SearchBot';state.inspection=false;state.experimentUnlocked=false;route('theory')}};
-fromHash();route(state.tab,state.paths[state.tab],true);if(!localPreview)syncPhase();
+// CAT & CRAWL native poll. Only the server can release submitted text.
+const POLL_BASE=new URL(PHASE_URL).origin;
+const pollHeaders=token=>({apikey:PHASE_KEY,'Content-Type':'application/json',Accept:'application/json',...(token?{Authorization:'Bearer '+token}:{})});
+async function pollRequest(path,body,token){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+ try{
+  const res=await fetch(POLL_BASE+path,{method:'POST',headers:pollHeaders(token),body:JSON.stringify(body),cache:'no-store',signal:controller.signal});
+  if(!res.ok){const e=new Error('Serverantwort '+res.status);e.status=res.status;throw e}
+  return await res.json();
+ }finally{clearTimeout(timeout)}
+}
+const pollRPC=(name,body={},token)=>pollRequest('/rest/v1/rpc/'+name,body,token);
+function pollUUID(){const a=crypto.getRandomValues(new Uint8Array(16));a[6]=(a[6]&15)|64;a[8]=(a[8]&63)|128;const h=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
+let pollBrowser=pollUUID();try{const id=localStorage.getItem('cat-crawl-poll-browser');if(id)pollBrowser=id;else localStorage.setItem('cat-crawl-poll-browser',pollBrowser)}catch{}
+const pollReceipts=new Set();
+function hasReceipt(round){try{return pollReceipts.has(round)||localStorage.getItem('cat-crawl-poll-receipt-'+round)==='1'}catch{return pollReceipts.has(round)}}
+function markReceipt(round){pollReceipts.add(round);try{localStorage.setItem('cat-crawl-poll-receipt-'+round,'1')}catch{}}
+let activePoll=null,pollTimer=null,pollEpoch=0;
+const pollLabels={waiting:'Bereit · wartet auf Freigabe',open:'Abstimmung offen',closed:'Abstimmung geschlossen',reveal:'Ergebnisse freigegeben'};
+function renderPoll(data){
+ const panel=$('#native-poll');if(!panel)return;
+ const count=Number(data.count)||0;
+ $('#poll-state').textContent=pollLabels[data.status]||'Status unbekannt';$('#poll-state').dataset.status=data.status;
+ $('#poll-count').textContent=count+' '+(count===1?'Antwort':'Antworten');
+ $('#poll-answer-form').hidden=data.status!=='open'||hasReceipt(data.round_id);
+ $('#poll-wait').hidden=data.status==='reveal'||(data.status==='open'&&!hasReceipt(data.round_id));
+ $('#poll-wait').textContent=data.status==='waiting'?'Die Abstimmung wird von der Präsentationsleitung geöffnet.':data.status==='closed'?'Die Antworten werden gleich gemeinsam freigegeben.':'Danke! Deine Antwort wurde übermittelt.';
+ $('#poll-results').hidden=data.status!=='reveal';
+ const cards=$('#poll-cards');
+ if(data.status==='reveal'){
+  const answers=Array.isArray(data.answers)?data.answers:[];
+  cards.replaceChildren(...answers.map(answer=>{const el=document.createElement('article');el.className='poll-response';el.textContent=String(answer);return el}));
+  if(!answers.length)cards.textContent='Noch keine freigegebenen Antworten.';
+ }else cards.replaceChildren();
+}
+async function refreshPoll(epoch){
+ const panel=$('#native-poll');if(!panel||epoch!==pollEpoch)return;
+ try{
+  const data=await pollRPC('catcrawl_poll_state');
+  if(epoch!==pollEpoch||panel!==$('#native-poll'))return;
+  if(!data||!pollLabels[data.status]||typeof data.round_id!=='string')throw new Error('Invalid poll');
+  if(activePoll&&activePoll.round_id!==data.round_id){$('#poll-answer').value='';$('#poll-feedback').textContent=''}
+  activePoll=data;renderPoll(data);$('#poll-connection').textContent='Live verbunden';
+ }catch(e){
+  if(epoch!==pollEpoch||panel!==$('#native-poll'))return;
+  activePoll=null;$('#poll-state').textContent='Keine Verbindung';$('#poll-state').dataset.status='waiting';$('#poll-count').textContent='– Antworten';
+  $('#poll-answer-form').hidden=true;$('#poll-results').hidden=true;$('#poll-cards').replaceChildren();$('#poll-wait').hidden=false;
+  $('#poll-wait').textContent='Live-Abstimmung noch nicht eingerichtet oder derzeit nicht erreichbar. Slido-Backup verfügbar.';
+  $('#poll-connection').textContent='Verbindung wird erneut versucht';
+ }finally{if(epoch===pollEpoch&&panel===$('#native-poll'))pollTimer=setTimeout(()=>refreshPoll(epoch),document.hidden?6000:2500)}
+}
+function initNativePoll(){
+ clearTimeout(pollTimer);const epoch=++pollEpoch;activePoll=null;
+ $('#poll-answer-form').onsubmit=async e=>{
+  e.preventDefault();const p=activePoll,answer=$('#poll-answer').value.trim(),button=$('#poll-send'),feedback=$('#poll-feedback');
+  if(!p||p.status!=='open'||!answer||answer.length>600)return;
+  button.disabled=true;feedback.textContent='Wird gesendet …';
+  try{const accepted=await pollRPC('catcrawl_poll_submit',{p_round:p.round_id,p_browser:pollBrowser,p_answer:answer});if(accepted!==true)throw new Error('Poll submission not accepted');markReceipt(p.round_id);if(epoch===pollEpoch&&button.isConnected){$('#poll-answer').value='';feedback.textContent='Antwort gespeichert.';if(activePoll)renderPoll(activePoll)}}
+  catch(e){if(button.isConnected)feedback.textContent='Nicht gesendet. Bitte erneut versuchen, solange die Abstimmung offen ist.'}
+  finally{if(button.isConnected)button.disabled=false}
+ };
+ $('#backup-poll').addEventListener('toggle',()=>{if($('#backup-poll').open&&!$('#slido-frame').src)$('#slido-frame').src=SLIDO_LINK});
+ refreshPoll(epoch);
+}
+let presenterToken=null,presenterState=null,presenterTimer=null,presenterBusy=false,presenterEpoch=0;
+function presenterNotice(msg){$('#presenter-notice').textContent=msg}
+function presenterLoggedOut(message=''){
+ presenterEpoch++;clearTimeout(presenterTimer);presenterToken=null;presenterState=null;presenterBusy=false;
+ $('#presenter-login').hidden=false;$('#presenter-console').hidden=true;$('#presenter-answers').replaceChildren();presenterNotice(message);
+}
+function drawPresenter(s){
+ if(!s||!Array.isArray(s.responses)||!pollLabels[s.status])throw new Error('Invalid presenter state');
+ presenterState=s;$('#presenter-phase').textContent='Phase '+s.phase;$('#presenter-poll-status').textContent=pollLabels[s.status];
+ $('#presenter-total').textContent=s.responses.length+' eingegangen · '+s.responses.filter(r=>r.visible).length+' sichtbar bei Reveal';
+ $$('[data-presenter-action=phase]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.value)===s.phase)));
+ $$('[data-presenter-action=status]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===s.status)));
+ const list=$('#presenter-answers');
+ list.replaceChildren(...s.responses.map(r=>{const el=document.createElement('article');el.className='presenter-response';const p=document.createElement('p');p.textContent=String(r.answer);const btn=document.createElement('button');btn.className='outline';btn.type='button';btn.dataset.presenterAction=r.visible?'hide':'show';btn.dataset.value=r.id;btn.textContent=r.visible?'Ausblenden':'Freigeben';el.classList.toggle('moderated',!r.visible);el.append(p,btn);return el}));
+ if(!s.responses.length)list.textContent='Noch keine Antworten.';
+}
+async function presenterRefresh(epoch){
+ if(!isPresenterHash()||!presenterToken||epoch!==presenterEpoch)return;
+ if(presenterBusy){presenterTimer=setTimeout(()=>presenterRefresh(epoch),2000);return}
+ presenterBusy=true;
+ try{const data=await pollRPC('catcrawl_presenter_state',{},presenterToken);if(epoch!==presenterEpoch)return;drawPresenter(data);presenterNotice('Live verbunden.')}
+ catch(e){if(epoch!==presenterEpoch)return;if(e.status===401||e.status===403){presenterLoggedOut('Bitte erneut anmelden.');return}presenterNotice('Verbindung unterbrochen · erneuter Versuch folgt.')}
+ finally{if(epoch===presenterEpoch){presenterBusy=false;presenterTimer=setTimeout(()=>presenterRefresh(epoch),2500)}}
+}
+function startPresenter(){
+ document.title='CAT & CRAWL · Presenter Control';
+ document.body.replaceChildren($('#presenter-template').content.cloneNode(true));
+ $('#presenter-login').onsubmit=async e=>{
+  e.preventDefault();const button=$('#presenter-signin'),pw=$('#presenter-password');button.disabled=true;presenterNotice('Anmeldung …');
+  try{
+   const auth=await pollRequest('/auth/v1/token?grant_type=password',{email:$('#presenter-email').value.trim(),password:pw.value});
+   if(!auth.access_token)throw new Error('No token');
+   const data=await pollRPC('catcrawl_presenter_state',{},auth.access_token);
+   if(!isPresenterHash())return;
+   presenterToken=auth.access_token;pw.value='';$('#presenter-login').hidden=true;$('#presenter-console').hidden=false;drawPresenter(data);presenterNotice('Live verbunden.');
+   clearTimeout(presenterTimer);const epoch=++presenterEpoch;presenterTimer=setTimeout(()=>presenterRefresh(epoch),2500);
+  }catch(e){presenterLoggedOut('Anmeldung nicht möglich. Prüfe Konto, Passwort, SQL-Einrichtung und Presenter-Berechtigung.')}
+  finally{button.disabled=false;pw.value=''}
+ };
+ $('#presenter-logout').onclick=()=>presenterLoggedOut('Abgemeldet.');
+ $('#presenter-console').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-presenter-action]');if(!isPresenterHash()||!b||!presenterToken||presenterBusy)return;
+  const action=b.dataset.presenterAction,value=b.dataset.value||'',epoch=presenterEpoch;
+  if(action==='reset'&&!confirm('Alle Antworten dieser Runde endgültig löschen und eine neue Runde beginnen?'))return;
+  if(action==='status'&&value==='reveal'&&presenterState?.status!=='reveal'&&!confirm('Antworten jetzt für alle Teilnehmenden freigeben?'))return;
+  presenterBusy=true;b.disabled=true;presenterNotice('Änderung wird gespeichert …');
+  try{const data=await pollRPC('catcrawl_presenter_action',{p_action:action,p_value:value},presenterToken);if(epoch===presenterEpoch){drawPresenter(data);presenterNotice('Änderung gespeichert.')}}
+  catch(err){if(epoch===presenterEpoch){if(err.status===401||err.status===403)presenterLoggedOut('Bitte erneut anmelden.');else presenterNotice('Änderung fehlgeschlagen. Bitte erneut versuchen.')}}
+  finally{if(epoch===presenterEpoch){presenterBusy=false;b.disabled=false}}
+ });
+}
+
+if(presenterMode)startPresenter();else{fromHash();route(state.tab,state.paths[state.tab],true);if(!localPreview)syncPhase();}
