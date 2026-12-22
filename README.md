@@ -24,7 +24,7 @@ Drei Fragen im Slido-Event CAT & CRAWL (OAI-SearchBot, Googlebot, Freitext). Tei
 - Die angezeigten Adressen kittyhaben.at und meowzon.com sind ausschließlich virtuelle Laboradressen. Die Anwendung ruft diese Domains nie auf und behauptet nicht, mit etwaigen realen Websites verbunden zu sein.
 - HTML-Fix­turen und Navigationen liegen in app.js, die robots.txt ist je Host getrennt.
 - FIFO-Queue, bekannte Start-URLs, Deduplizierung, pro Host einmalige robots-Prüfung im Cache; Linkextraktion aus den HTML-Fixtures. Prüft die Regeln vor jedem HTML-Request.
-- Erwartung im Original: OAI-SearchBot liest 19 kittyhaben-Seiten, überspringt die bekannte MeowZon-Startseite (die übrigen 13 MeowZon-Seiten werden nicht als blockierte Requests gezählt). Googlebot liest 33 Seiten. Nach der Korrektur kann OAI-SearchBot 33 Seiten lesen.
+- Erwartung im Original: OAI-SearchBot liest 19 kittyhaben-Seiten, überspringt die bekannte MeowZon-Startseite (die übrigen 17 MeowZon-Seiten werden nicht als blockierte Requests gezählt). Googlebot liest 37 Seiten. Nach der Korrektur kann OAI-SearchBot 37 Seiten lesen.
 - robots.txt ist keine Zugriffskontrolle für Menschen. Crawling-Erlaubnis ist keine Garantie für Indexierung oder Anzeige.
 - Parser ist auf die wichtigsten Demonstrationsregeln beschränkt; Netzwerkfehler, vollständige URL-Normalisierung, Cache-Ablauf, Rendering, Ranking, Sitemap etc. werden nicht nachgebildet. Der Simulator ist keine Implementierung der echten Bots.
 - Fiktive Kontakt-/Warenkorb-Schaltflächen übermitteln nichts.
@@ -47,3 +47,5 @@ Version 0.8: Freiwilliger Indexing-Bonus im Stil der Crawl-Simulation. Google-be
 Version 0.9: Erweiterte Theory mit Crawler-Gruppen, Ablauf vom URL-Discovery über HTTP-Request und Response, Statuscodes, robots.txt und neutraler Einführung in Indexierung. Browser-Tabs bleiben beim Scrollen sichtbar. Bonus · Indexing verwendet MeowZon-Produktseiten.
 
 Realitätsnäherer virtueller HTML-Source mit Metadaten, Navigation, Katalogeinträgen und Detailinhalt; HTTP-Darstellung mit Headern. Der virtuelle Quellcode wird aus denselben Daten erzeugt und dient nicht als Live-Website.
+
+Version 1.0: MeowZon-Nahrung – eigene Kategorie, drei fiktive Luxus-Katzenfutterprodukte mit KI-generierten Produktfotos, eigene Produktseiten und interne Links.

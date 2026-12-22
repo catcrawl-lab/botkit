@@ -31,6 +31,7 @@ const DATA={
  {path:'/wohnen',title:'Wohnen & Luxus',desc:'Paläste, Architektur und Interieur für die wahren Hausherren.',filter:i=>i.category==='living'},
  {path:'/technik',title:'Technik & Gadgets',desc:'Die digitale Transformation des Katzenlebens.',filter:i=>i.category==='tech'},
  {path:'/mode',title:'Katzenmode',desc:'Für den großen Auftritt beim Abendessen.',filter:i=>i.category==='fashion'},
+ {path:'/nahrung',title:'Nahrung',desc:'Gourmetküche für Stubentiger mit vollkommen überzogenen Ansprüchen.',filter:i=>i.category==='food'},
  {path:'/katzenposter',title:'Katzenposter',desc:'Eine Galerie der großen, völlig unnötigen Katzenkunst.',gallery:true}
  ],posters:[
  {title:'Die Meowna Lisa',image:'assets/poster-1.webp'},
@@ -45,7 +46,11 @@ const DATA={
  {path:'/produkte/feder',name:'Federmatic Ultra 3000',image:'assets/product-5.webp',price:'€ 149',oldPrice:'€ 219',teaser:'Fernsteuerbare Luxusfeder',category:'tech',desc:'Eine elektronische Feder, die per Fernbedienung gesteuert wird. Die Katze ignoriert sie zuverlässig und jagt lieber Ihre Schnürsenkel.'},
  {path:'/produkte/smoking',name:'Miautuxedo Black Tie',image:'assets/product-6.webp',price:'€ 189',oldPrice:'€ 249',teaser:'Haute Couture · maßgeschneidert',category:'fashion',desc:'Smoking für den Besuch in der Oper oder am Futternapf. Die Katze wird das Kleidungsstück vermutlich nicht als Ausdruck ihrer Individualität verstehen.'},
  {path:'/produkte/sprudler',name:'Diamant-Trinkbrunnen Diva',image:'assets/product-7.webp',price:'€ 899',teaser:'Luxussprudel · Glamour Edition',category:'living',desc:'Kristallklarer Wasserfluss mit schimmernder Verzierung. Pfützen bleiben dennoch die bevorzugte Trinkquelle.'},
- {path:'/produkte/krone',name:'Krönchen Majestät',image:'assets/product-8.webp',price:'€ 599',teaser:'Krönungsornat · Mini-Edition',category:'fashion',desc:'Ein handverziertes Luxusobjekt für den kätzischen Monarchen. Bleibt am besten als Dekoration im Regal, denn die Katze weiß auch ohne Krone, wer hier regiert.'}
+ {path:'/produkte/krone',name:'Krönchen Majestät',image:'assets/product-8.webp',price:'€ 599',teaser:'Krönungsornat · Mini-Edition',category:'fashion',desc:'Ein handverziertes Luxusobjekt für den kätzischen Monarchen. Bleibt am besten als Dekoration im Regal, denn die Katze weiß auch ohne Krone, wer hier regiert.'},
+ {path:'/produkte/lachs-pralines',name:'Lachs-Pralinés Royale',image:'assets/product-9.webp',price:'€ 89',teaser:'Vier Bissen · Luxus-Geschenkbox',category:'food',desc:'Fiktive Lachs-Leckerlis im eleganten Schmuckkästchen. Jede Praliné kostet mehr als das gesamte Abendessen ihrer Menschen. Die Katze bevorzugt wahrscheinlich trotzdem die Verpackung.'},
+ {path:'/produkte/knusperperlen',name:'Caviar de Miau',image:'assets/product-10.webp',price:'€ 129',oldPrice:'€ 159',teaser:'Knusperperlen · Porzellandose',category:'food',desc:'Fiktive Gourmet-Knusperperlen in einer edlen goldverzierten Dose. Mit winzigem Servierlöffel, den Ihre Katze vom Tisch werfen kann.'},
+ {path:'/produkte/fisch-mousse',name:'Miauppuccino',image:'assets/product-11.webp',price:'€ 49',teaser:'Fisch-Mousse · Barista Edition',category:'food',desc:'Ein fiktives Fisch-Mousse-Dessert in einer kleinen Espressotasse. Ohne echten Kaffee, ohne Koffein, aber mit sehr viel Lifestyle. Auch für Katzen, die lieber aus dem Wasserhahn trinken.'}
+
  ]}
 };
 const pages={};
