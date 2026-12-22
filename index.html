@@ -15,18 +15,20 @@
   <button id="restart" class="quiet" title="Übung zurücksetzen">↺ <span>Neustart</span></button>
 </header>
 <div class="browser">
+  <div class="browser-chrome">
   <nav class="tabs" aria-label="Labor-Browser" role="tablist">
     <button role="tab" data-tab="theory"><span class="tab-icon">◈</span> Theory</button>
     <button role="tab" data-tab="kitty"><span class="tab-icon kitty-icon">♥</span> kittyhaben</button>
     <button role="tab" data-tab="meow"><span class="tab-icon meow-icon">✳</span> MeowZon</button>
     <button role="tab" data-tab="predict"><span class="tab-icon">◉</span> Predict</button>
     <button role="tab" data-tab="crawl"><span class="tab-icon">▣</span> Crawl</button>
-    <button role="tab" data-tab="indexing" class="bonus-tab"><span class="tab-icon">▤</span> Indexing <small>· Bonus</small></button>
+    <button role="tab" data-tab="indexing" class="bonus-tab"><span class="tab-icon">▤</span> <small>Bonus ·</small> Indexing</button>
   </nav>
   <div class="addressbar">
     <button id="back" title="Zurück" aria-label="Zurück">←</button><button id="forward" title="Vorwärts" aria-label="Vorwärts">→</button><button id="reload" title="Seite neu laden" aria-label="Seite neu laden">⟳</button>
     <div class="address"><span id="lock">◇</span><span id="url">catcrawl.lab/theory</span><span class="virtual">SIMULATION</span></div>
     <button id="inspect-toggle" class="inspect-toggle" hidden>⌘ Inspect</button>
+  </div>
   </div>
   <main id="view" tabindex="-1" aria-live="polite"></main>
 </div>
@@ -38,18 +40,56 @@
     <div class="hero-content"><div class="eyebrow"><span class="signal amber"></span> INTERACTIVE INVESTIGATION</div><h1>Who can<br>crawl the <em>web?</em></h1><p>Zwei Katzenseiten. Zwei Webcrawler. Findet heraus, welche Inhalte sie entdecken und wie sie dabei vorgehen.</p><div class="actions"><button class="primary" data-go="kitty">Investigation starten <span>↗</span></button><button class="outline" data-go="crawl">Zum Simulator</button></div></div>
     <div class="hero-art" aria-hidden="true"><div class="radar"><div class="radar-sweep"></div><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-cross"></div><span class="radar-center">⌁</span><span class="cat-signal green b1"><i></i></span><span class="cat-signal red b2"><i></i></span><span class="cat-signal green b3"><i></i></span><span class="cat-signal red b4"><i></i></span></div><div class="art-label">WEB SCAN / STANDBY<span>● ● ●</span></div></div>
   </div>
-  <div class="theory-grid">
-    <article><span class="minor">01 / DISCOVER</span><h2>URLs entdecken</h2><p>Ein Crawler startet mit bekannten URLs. Er findet weitere Adressen beispielsweise über Links oder Sitemaps.</p></article>
-    <article><span class="minor">02 / CHECK</span><h2>Regeln lesen</h2><p>Vor dem Abruf prüft ein regelkonformer Crawler die Regeln des jeweiligen Hosts. Sein User-Agent identifiziert den Bot.</p></article>
-    <article><span class="minor">03 / FETCH</span><h2>HTML abrufen</h2><p>Erlaubte Seiten werden per HTTP abgerufen. Der Crawler liest HTML, erkennt Links und ergänzt die URL-Warteschlange.</p></article>
-    <article><span class="minor">04 / SEARCH</span><h2>Inhalte nutzen</h2><p>Die gefundenen Inhalte können in Suchsysteme einfließen. Ob eine Seite angezeigt wird, hängt von weiteren Verarbeitungsschritten ab.</p></article>
-  </div>
-  <div class="theory-extra">
-    <article class="theory-panel"><h2>Vom Request zur Response</h2><p>Ein Bot sendet eine HTTP-Anfrage an einen Server. Der User-Agent kennzeichnet den anfragenden Client. Die Antwort enthält etwa einen Statuscode, Header und den Seiteninhalt.</p><div class="http-example"><span>GET /katalog HTTP/1.1</span><span>User-Agent: &lt;Crawler&gt;</span><span class="http-response">HTTP/1.1 200 OK</span><span>Content-Type: text/html</span></div></article>
-    <article class="theory-panel"><h2>Crawling ≠ Suchergebnis</h2><div class="search-flow"><div><strong>Crawling</strong><small>Inhalte entdecken und abrufen</small></div><i>→</i><div><strong>Indexierung</strong><small>Inhalte verarbeiten und speichern</small></div><i>→</i><div><strong>Ranking</strong><small>Passende Suchergebnisse auswählen</small></div></div><p>Nicht jede gecrawlte Seite wird indexiert oder als Treffer angezeigt. Der Fokus unseres Labors liegt auf dem ersten Schritt.</p></article>
-  </div>
-  <div class="bot-guide"><div><h2>Zwei Bots im Labor</h2><p><strong>OAI-SearchBot</strong> unterstützt die Suche in ChatGPT. <strong>Googlebot</strong> durchsucht Webseiten für die Google-Suche. GPTBot ist davon getrennt und dient dem Modelltraining.</p></div><div><h2>Was ist robots.txt?</h2><p>Eine standardisierte Textdatei auf Host-Ebene, die regelkonformen Crawlern Hinweise zum Abruf von Pfaden gibt. Sie ist kein Passwortschutz. Welche Auswirkungen Regeln haben, untersuchen wir anschließend im Labor.</p></div></div>
-  <details class="sources"><summary>Quellen & Modellgrenzen</summary><p>Die Demo verwendet fiktive Hosts und ein vereinfachtes, deterministisches Modell des Robots Exclusion Protocol. Reale Bots können andere Discovery-Strategien, Caches, Rendering und Zeitpläne verwenden. Eine Änderung wird im Labor sofort wirksam; in der Realität kann die Anpassung verzögert erfolgen.</p><a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI: Crawlers</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener">Google: robots.txt</a> · <a href="https://www.rfc-editor.org/rfc/rfc9309" target="_blank" rel="noopener">RFC 9309</a></details>
+  <section class="theory-section">
+    <div class="theory-section-heading"><h2>Was ist ein Webcrawler?</h2><p>Ein automatisiertes Programm, auch Spider oder Bot genannt. Es ruft Webseiten ab, liest deren Inhalte und entdeckt neue Adressen. Anders als ein Mensch muss es nicht auf jede Seite klicken. Der Betreiber legt fest, welche Daten es sammelt und wozu sie verwendet werden.</p></div>
+    <div class="theory-grid">
+      <article><span class="minor">01 / DISCOVER</span><h2>URLs entdecken</h2><p>Der Bot beginnt mit bekannten Adressen, z. B. aus früheren Crawls, Links oder einer Sitemap – einer Liste von Webseiten-URLs.</p></article>
+      <article><span class="minor">02 / QUEUE & CHECK</span><h2>Abruf planen</h2><p>URLs landen in einer Warteschlange. Der Crawler entscheidet, welche Seite wann besucht wird, und prüft die Abrufregeln des Hosts.</p></article>
+      <article><span class="minor">03 / FETCH</span><h2>HTML abrufen</h2><p>Ist der Abruf erlaubt, sendet der Bot eine HTTP-Anfrage und erhält bei Erfolg HTML. Manche Crawler führen auch JavaScript aus.</p></article>
+      <article><span class="minor">04 / REPEAT</span><h2>Links verfolgen</h2><p>Links im Dokument führen zu weiteren URLs. Der Bot ergänzt die Warteschlange und vermeidet unnötige Wiederholungen.</p></article>
+    </div>
+    <div class="theory-callout"><strong>Wann startet ein Crawl?</strong><p>Ein automatischer Crawler wird vom Betreiber geplant und gestartet, nicht erst durch eine konkrete Suchanfrage. Er besucht auch bereits bekannte Seiten erneut, um Änderungen zu entdecken. Zeitpunkt, Umfang und Abrufhäufigkeit unterscheiden sich je nach System.</p></div>
+  </section>
+  <section class="theory-section">
+    <div class="theory-section-heading"><h2>Welche Arten von Crawlern gibt es?</h2><p>Das Grundprinzip ist ähnlich. Der wesentliche Unterschied ist, welche Informationen gesammelt werden und wofür.</p></div>
+    <div class="crawler-types">
+      <article class="crawler-type featured"><span class="crawler-purpose">KLASSISCHE WEB-SUCHE</span><h3>Googlebot</h3><p>Entdeckt und aktualisiert Webseiten für die Google-Suche. Die Inhalte können anschließend indexiert und bei Suchanfragen angezeigt werden.</p><small>Weiteres Beispiel: Bingbot</small></article>
+      <article class="crawler-type featured"><span class="crawler-purpose">KI-GESTÜTZTE SUCHE</span><h3>OAI-SearchBot</h3><p>Unterstützt die Websuche in ChatGPT, damit Seiten als Quellen in Suchantworten berücksichtigt werden können.</p><small>Unser zweiter Bot im Labor</small></article>
+      <article class="crawler-type"><span class="crawler-purpose">KI-TRAINING</span><h3>GPTBot</h3><p>Sammelt Inhalte, die zum Training generativer KI-Modelle beitragen können. Dieser Zweck ist von der ChatGPT-Suche getrennt.</p></article>
+      <article class="crawler-type"><span class="crawler-purpose">ANALYSE, ARCHIV & FORSCHUNG</span><h3>Spezialcrawler</h3><p>Untersuchen beispielsweise Verlinkungen, technische Fehler oder dokumentieren den Zustand des Webs. Beispiel: AhrefsBot für Webanalyse.</p></article>
+    </div>
+    <div class="theory-callout"><strong>Eine Ausnahme: Abruf auf Anfrage</strong><p>Manche Bots werden erst durch eine Nutzeraktion ausgelöst. <code>ChatGPT-User</code> kann bei einer konkreten Anfrage eine Webseite besuchen. Er ist kein automatischer Webcrawler und nicht für die automatische ChatGPT-Suche zuständig.</p></div>
+  </section>
+  <section class="theory-section http-lesson">
+    <div class="theory-section-heading"><h2>Vom Request zur Response</h2><p>HTTP ist die Sprache, mit der Client und Webserver Daten austauschen. Der Client (hier der Crawler) startet den Request. Der Server wartet auf die Anfrage und sendet darauf eine Response zurück.</p></div>
+    <div class="http-actors"><div><span class="http-device">▣</span><strong>CLIENT / CRAWLER</strong><small>Kennt eine URL und möchte Daten lesen.</small></div><div class="http-traffic"><span>Request · Anfrage →</span><span>← Response · Antwort</span></div><div><span class="http-device">▤</span><strong>WEBSERVER</strong><small>Verarbeitet die Anfrage und liefert Daten.</small></div></div>
+    <div class="http-steps">
+      <article><span class="minor">SCHRITT 1 · URL AUSWÄHLEN</span><h3>Warum beginnt der Request?</h3><p>Der Crawler entnimmt z. B. <code>https://example.org/katalog</code> aus seiner Warteschlange. Er kennt jetzt die Zieladresse, aber noch nicht unbedingt den Inhalt. Er stellt eine Verbindung zum Server her (bei HTTPS verschlüsselt).</p></article>
+      <article><span class="minor">SCHRITT 2 · ABRUFREGELN</span><h3>Erste Anfrage: robots.txt</h3><p>Wenn die Regeln noch nicht vorliegen, fragt der Crawler zuerst die Datei <code>/robots.txt</code> ab. Der Webserver antwortet mit der Datei, sofern sie vorhanden ist. Die Regeln gelten für diesen Host; sie können zwischengespeichert werden.</p></article>
+      <article><span class="minor">SCHRITT 3 · REQUEST</span><h3>Der Bot fordert die Webseite an</h3><p>Wenn die Regeln den Abruf zulassen, sendet der Bot einen GET-Request. GET bedeutet: eine Ressource abrufen. Der Host nennt den Server, der Pfad die Ressource und der User-Agent den anfragenden Client.</p><pre class="http-message"><b>GET /katalog HTTP/1.1</b>
+Host: example.org
+User-Agent: Googlebot <small>(vereinfacht)</small></pre></article>
+      <article><span class="minor">SCHRITT 4 · RESPONSE</span><h3>Der Server antwortet</h3><p>Der Statuscode zeigt, ob die Anfrage erfolgreich war. Header beschreiben die Antwort. Der Body enthält bei einer erfolgreichen HTML-Anfrage den Seiteninhalt.</p><pre class="http-message"><b>HTTP/1.1 200 OK</b>
+Content-Type: text/html
+
+&lt;h1&gt;Unser Katalog&lt;/h1&gt;
+&lt;a href="/produkte"&gt;Produkte&lt;/a&gt;</pre></article>
+    </div>
+    <div class="theory-callout"><strong>Was macht der Bot mit der Antwort?</strong><p>Er liest den HTML-Text, erkennt z. B. den Link <code>/produkte</code> und plant dessen Abruf. So entsteht eine Kette aus Requests und Responses. Falls eine Regel den Abruf untersagt, sendet ein regelkonformer Bot für diese URL keinen Seiten-Request. Das ist etwas anderes als eine HTTP-Fehlermeldung.</p></div>
+    <div class="status-guide"><div><b>200 OK</b><span>Erfolgreich</span></div><div><b>301 / 302</b><span>Weiterleitung</span></div><div><b>403 Forbidden</b><span>Server verweigert Zugriff</span></div><div><b>404 Not Found</b><span>Ressource fehlt</span></div><div><b>5xx</b><span>Serverfehler</span></div></div>
+    <p class="theory-footnote">Die HTTP-Nachrichten verwenden bewusst eine vereinfachte HTTP/1.1-Darstellung und einen neutralen Beispielhost. Reale Anfragen können zusätzliche Header und moderne HTTP-Versionen verwenden.</p>
+  </section>
+  <section class="theory-section">
+    <div class="theory-section-heading"><h2>Wie regeln Websites den Abruf?</h2><p>Die Datei <code>robots.txt</code> enthält Abrufregeln für regelkonforme Crawler. Der Betreiber kann einzelne Pfade oder verschiedene Bots unterschiedlich behandeln.</p></div>
+    <div class="theory-extra"><article class="theory-panel"><h3>So liest man die Datei</h3><div class="http-example"><span>User-agent: *</span><span>Disallow: /intern/</span></div><p>Der User-agent legt fest, für wen die Gruppe gilt. Der Stern steht hier für alle Bots, auf die keine spezifischere Gruppe zutrifft. Disallow weist den Bot an, den angegebenen Pfad nicht abzurufen. Eine robots.txt-Datei ist kein Passwortschutz.</p></article><article class="theory-panel"><h3>Was bedeutet User-Agent?</h3><p>Ein HTTP-Header, mit dem sich ein Client beschreibt, etwa ein Browser oder Googlebot. Die Kennung kann mit den Regeln in robots.txt abgeglichen werden. Sie allein ist jedoch kein sicherer Identitätsnachweis.</p><p>Im Labor könnt ihr die virtuellen robots.txt-Dateien selbst untersuchen.</p></article></div>
+  </section>
+  <section class="theory-section">
+    <div class="theory-section-heading"><h2>Vom Crawl zum Suchergebnis</h2><p>Am Beispiel von Google: Der Crawler sammelt die Inhalte. Andere Teile des Suchsystems analysieren sie und entscheiden, ob sie in den Suchindex aufgenommen werden und wann sie als Ergebnis erscheinen.</p></div>
+    <div class="search-flow"><div><strong>Crawling</strong><small>URLs entdecken und Inhalte abrufen</small></div><i>→</i><div><strong>Indexierung</strong><small>Inhalte verarbeiten und speichern</small></div><i>→</i><div><strong>Ranking</strong><small>Bei einer Suchanfrage passende Ergebnisse auswählen und sortieren</small></div></div>
+    <p class="theory-footnote">Ein erfolgreicher Crawl garantiert weder Indexierung noch Sichtbarkeit bei einer konkreten Suche. Das Bonus-Labor vertieft diesen Prozess ausschließlich am Beispiel Google.</p>
+    <div class="actions"><button class="primary" data-go="kitty">Jetzt selbst untersuchen →</button><button class="outline" data-go="indexing">Bonus · Indexing</button></div>
+  </section>
+  <details class="sources"><summary>Quellen & Modellgrenzen</summary><p>Die Demo verwendet fiktive Hosts und ein vereinfachtes, deterministisches Modell des Robots Exclusion Protocol. Reale Bots können andere Discovery-Strategien, Caches, Rendering und Zeitpläne verwenden. Eine Änderung wird im Labor sofort wirksam; in der Realität kann die Anpassung verzögert erfolgen.</p><a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI: Crawlers</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener">Google: robots.txt</a> · <a href="https://www.rfc-editor.org/rfc/rfc9309" target="_blank" rel="noopener">RFC 9309</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener">MDN: HTTP</a> · <a href="https://developers.google.com/search/docs/fundamentals/how-search-works" target="_blank" rel="noopener">Google: Suchprozess</a> · <a href="https://www.bing.com/webmasters/help/help/which-crawlers-does-bing-use-8c184ec0" target="_blank" rel="noopener">Bing: Crawlers</a> · <a href="https://ahrefs.com/robot" target="_blank" rel="noopener">Ahrefs: Bots</a></details>
 </section>
 </template>
 <template id="predict-template">
@@ -96,9 +136,9 @@
     <article><span>04 / SERVE</span><h2>Treffer auswählen</h2><p>Zur Suchanfrage passende Dokumente werden ausgewählt und geordnet.</p></article>
   </div>
   <div class="index-workbench">
-    <div class="sim-column"><div class="panel-heading">DOCUMENT QUEUE <span>GOOGLEBOT</span></div><p class="index-help">Fünf bekannte URLs aus unseren Katzenseiten. Unabhängige Beispielregeln, keine Änderung am Crawl-Experiment.</p><div id="idx-docs" class="index-docs"></div><div class="index-options"><label><input id="idx-noindex" type="checkbox" checked> <code>noindex</code> für Designer-Karton</label><label><input id="idx-block" type="checkbox" checked> Abruf von Pixel per robots.txt sperren</label></div><div class="actions"><button id="idx-build" class="primary">▶ Index erstellen</button><button id="idx-reset" class="outline">↺ Reset</button></div></div>
+    <div class="sim-column"><div class="panel-heading">DOCUMENT QUEUE <span>GOOGLEBOT</span></div><p class="index-help">Fünf bekannte Produktseiten von MeowZon. Unabhängige Beispielregeln, keine Änderung am Crawl-Experiment.</p><div id="idx-docs" class="index-docs"></div><div class="index-options"><label><input id="idx-noindex" type="checkbox" checked> <code>noindex</code> für Designer-Karton</label><label><input id="idx-block" type="checkbox" checked> Abruf von Miau-Übersetzer per robots.txt sperren</label></div><div class="actions"><button id="idx-build" class="primary">▶ Index erstellen</button><button id="idx-reset" class="outline">↺ Reset</button></div></div>
     <div class="sim-center"><div class="panel-heading">PROCESSING / DOCUMENT SOURCE</div><div id="idx-source" class="index-source"><p>Wähle ein Dokument, um seine Verarbeitung zu untersuchen.</p></div><div class="panel-heading">INVERTED INDEX <span id="idx-count">0 DOKUMENTE</span></div><div id="idx-terms" class="index-terms"><p>Starte die Indexierung, um die Zuordnung von Wörtern zu Dokumenten zu sehen.</p></div></div>
-    <div class="sim-column"><div class="panel-heading">SEARCH / RANKING</div><p class="index-help">Suche in deinem eigenen Mini-Index. Die Suche crawlt die Seiten nicht erneut.</p><form id="idx-form"><label for="idx-query">Suchanfrage</label><div class="index-search"><input id="idx-query" type="search" placeholder="z. B. Karton" maxlength="100"><button class="primary" type="submit" id="idx-search" disabled>⌕</button></div></form><div class="index-suggestions"><button type="button" data-index-query="Karton">Karton</button><button type="button" data-index-query="Miau">Miau</button><button type="button" data-index-query="Pixel">Pixel</button></div><div id="idx-results" class="index-results" aria-live="polite"><p>Erstelle zuerst den Index.</p></div><p class="index-help">Demo-Ranking: Titel-Treffer zählen doppelt, Text-Treffer einfach. Das ist nicht der reale Ranking-Algorithmus von Google.</p></div>
+    <div class="sim-column"><div class="panel-heading">SEARCH / RANKING</div><p class="index-help">Suche in deinem eigenen Mini-Index. Die Suche crawlt die Seiten nicht erneut.</p><form id="idx-form"><label for="idx-query">Suchanfrage</label><div class="index-search"><input id="idx-query" type="search" placeholder="z. B. Karton" maxlength="100"><button class="primary" type="submit" id="idx-search" disabled>⌕</button></div></form><div class="index-suggestions"><button type="button" data-index-query="Karton">Karton</button><button type="button" data-index-query="Miau">Miau</button><button type="button" data-index-query="Katze">Katze</button></div><div id="idx-results" class="index-results" aria-live="polite"><p>Erstelle zuerst den Index.</p></div><p class="index-help">Demo-Ranking: Titel-Treffer zählen doppelt, Text-Treffer einfach. Das ist nicht der reale Ranking-Algorithmus von Google.</p></div>
   </div>
   <div class="index-notes">
     <article><h2>Crawling ≠ Indexierung</h2><p>Ein HTTP-200-Abruf garantiert keinen Indexeintrag. <code>noindex</code> kann Google von der Aufnahme abhalten, wenn Googlebot die Anweisung abrufen kann. Eine robots.txt-Sperre verhindert hingegen den Abruf, nicht zwingend jeden URL-Treffer. In dieser Demo landen nur gelesene, indexierbare Inhalte im Mini-Index.</p></article>

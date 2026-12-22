@@ -43,3 +43,7 @@ Version 0.6: Neutraler Theorie-Einstieg ohne vorweggenommene Lösung; zusätzlic
 Version 0.7: Neues, vereinfachtes Katzenlogo im orangefarbenen Labor-Header.
 
 Version 0.8: Freiwilliger Indexing-Bonus im Stil der Crawl-Simulation. Google-bezogenes Lernmodell mit fünf Beispieldokumenten, noindex/Crawl-Sperre, invertiertem Wortindex und einfacher Suchtreffer-Sortierung. Unabhängig vom Haupt-Experiment. Quellen: [Google Search: Funktionsweise](https://developers.google.com/search/docs/fundamentals/how-search-works), [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing).
+
+Version 0.9: Erweiterte Theory mit Crawler-Gruppen, Ablauf vom URL-Discovery über HTTP-Request und Response, Statuscodes, robots.txt und neutraler Einführung in Indexierung. Browser-Tabs bleiben beim Scrollen sichtbar. Bonus · Indexing verwendet MeowZon-Produktseiten.
+
+Realitätsnäherer virtueller HTML-Source mit Metadaten, Navigation, Katalogeinträgen und Detailinhalt; HTTP-Darstellung mit Headern. Der virtuelle Quellcode wird aus denselben Daten erzeugt und dient nicht als Live-Website.
