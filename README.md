@@ -1,6 +1,8 @@
 # CAT & CRAWL — The Web Investigation Lab
 
-Ein interaktives Lehrprojekt im Fach Computer Science, Studiengang Digital Business, FH Wien der WKW. Gruppe 12: Miriam, Julia und Simon.
+Ein interaktives Lehrprojekt im Fach Computer Science, Studiengang Digital Business, FH Wien der WKW. Gruppe 12.
+
+**Konzept & Idee:** Simon Almássy, Julia Geiter, Miriam Baumgartner.
 
 **[Webanwendung öffnen](https://catcrawl-lab.github.io/botkit/)** · [Projekt-Disclaimer](DISCLAIMER.md)
 

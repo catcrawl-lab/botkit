@@ -1,6 +1,8 @@
 # Projekt-Disclaimer
 
-CAT & CRAWL — The Web Investigation Lab ist ein studentisches, nichtkommerzielles Lehrprojekt für Computer Science im Studiengang Digital Business der FH Wien der WKW (Gruppe 12: Miriam, Julia und Simon). Es dient der Veranschaulichung technischer Grundlagen.
+CAT & CRAWL — The Web Investigation Lab ist ein studentisches, nichtkommerzielles Lehrprojekt für Computer Science im Studiengang Digital Business der FH Wien der WKW (Gruppe 12).
+
+**Konzept & Idee:** Simon Almássy, Julia Geiter, Miriam Baumgartner. Es dient der Veranschaulichung technischer Grundlagen.
 
 ## Fiktive Inhalte
 kittyhaben und MeowZon sind simulierte Websites. Alle Katzenprofile, Produkte, Preise, Produktbilder und Anzeigen sind fiktiv. Es werden weder Waren verkauft noch Bestellungen, Zahlungen oder Kontaktanfragen übermittelt. Die in der Simulation dargestellten Domains sind virtuelle Laboradressen. Die Anwendung ruft diese Domains nicht ab und steht in keiner Verbindung zu etwaigen tatsächlichen Angeboten unter diesen Adressen.
