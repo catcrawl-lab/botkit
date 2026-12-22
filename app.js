@@ -134,12 +134,51 @@ function htmlSource(site,path){
 function extractLinks(site,path){const src=htmlSource(site,path);return [...new Set([...src.matchAll(/<a\s+href="([^"]+)"/g)].map(m=>m[1]))].filter(x=>pages[site][x])}
 function robotsFor(site){return site==='kitty'?KITTY_ROBOTS:state.robots}
 function renderCode(id,src,highlight=[]){const el=$(id);if(!el)return;el.innerHTML=String(src||'').split('\n').map((line,i)=>'<span class="line '+(highlight.includes(i+1)?'hot':'')+'"><i>'+(i+1)+'</i><span>'+escapeHTML(line)+'</span></span>').join('');el.scrollTop=0;const hot=el.querySelector('.hot');if(hot)el.scrollTop=Math.max(0,hot.offsetTop-el.offsetTop-45)}
+// The public client can read only the presentation phase. Write access remains in the Supabase dashboard.
+const PHASE_URL='https://usnyckggmvnsninjoiwl.supabase.co/rest/v1/presentation_control?id=eq.1&select=phase';
+const PHASE_KEY='sb_publishable_zCDUwcofKu2FOKusw4BLGw_ZGx-4F8a';
+const TAB_PHASE={theory:1,kitty:2,meow:2,predict:2,crawl:2,indexing:3};
+const localPreview=location.protocol==='file:'&&!new URLSearchParams(location.search).has('live');
+let currentPhase=localPreview?3:1,phaseConnected=false,phasePending=!localPreview,firstPhaseResponse=true,phaseTimer=null;
+const canOpen=(tab,phase=currentPhase)=>Boolean(TAB_PHASE[tab])&&phase>=TAB_PHASE[tab];
+function applyPhaseUI(){
+ const labels={1:'Phase 1 · Theory',2:'Phase 2 · Investigation, Predict & Crawl',3:'Selbstlernmodus · Alle Tabs freigegeben'};
+ const status=localPreview?'Lokale Vorschau · Alle Tabs freigegeben':phasePending?'Freigabestatus wird geladen …':phaseConnected?labels[currentPhase]:'Keine Verbindung · '+labels[currentPhase]+' (letzter bekannter Stand)';
+ const badge=$('#phase-status');if(badge&&badge.textContent!==status)badge.textContent=status;
+ if(badge)badge.dataset.phase=String(currentPhase);
+ $$('[data-tab],[data-go]').forEach(b=>{const target=b.dataset.tab||b.dataset.go,locked=!canOpen(target);b.disabled=locked;b.setAttribute('aria-disabled',String(locked));b.classList.toggle('phase-locked',locked);if(locked)b.title='Wird in Phase '+TAB_PHASE[target]+' freigegeben';else b.removeAttribute('title')});
+}
+function applyPhase(phase){
+ const changed=phase!==currentPhase;currentPhase=phase;
+ if(!canOpen(state.tab)){route('theory',undefined,true)}
+ else if(changed)applyPhaseUI();
+}
+function decodePhase(rows){
+ const phase=Array.isArray(rows)&&rows.length===1?rows[0].phase:null;
+ if(!Number.isInteger(phase)||phase<1||phase>3)throw new Error('Invalid presentation phase');
+ return phase;
+}
+let initialHash=location.hash;
+async function syncPhase(){
+ if(localPreview)return;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),5000);
+ try{
+  const response=await fetch(PHASE_URL,{headers:{apikey:PHASE_KEY,Accept:'application/json'},cache:'no-store',signal:controller.signal});
+  if(!response.ok)throw new Error('Phase API '+response.status);
+  const phase=decodePhase(await response.json());
+  phaseConnected=true;phasePending=false;applyPhase(phase);
+  // A direct link is restored on first load, but only when the server permits it.
+  if(firstPhaseResponse&&initialHash&&canOpen(initialHash.slice(1).split('/')[0])){firstPhaseResponse=false;history.replaceState(null,'',initialHash);fromHash();route(state.tab,state.paths[state.tab],true)}
+  else firstPhaseResponse=false;
+ }catch(error){phaseConnected=false;phasePending=false}
+ finally{clearTimeout(timeout);applyPhaseUI();phaseTimer=setTimeout(syncPhase,document.hidden?5000:1000)}
+}
 let trail=[],trailIndex=-1;
-function route(tab,path,replace=false){stop();state.tab=tab;if(['kitty','meow'].includes(tab)&&pages[tab][path])state.paths[tab]=path;const hash='#'+tab+(['kitty','meow'].includes(tab)?state.paths[tab]:'');if(trail[trailIndex]!==hash){if(replace&&trailIndex>=0)trail[trailIndex]=hash;else{trail=trail.slice(0,trailIndex+1);trail.push(hash);trailIndex=trail.length-1}}history.replaceState(null,'',hash);render();window.scrollTo(0,0)}
-function virtualHistory(delta){const next=trailIndex+delta;if(next<0||next>=trail.length)return;stop();trailIndex=next;history.replaceState(null,'',trail[next]);fromHash();render();window.scrollTo(0,0)}
-function fromHash(){const [tab,...rest]=location.hash.slice(1).split('/');if(['theory','kitty','meow','predict','crawl','indexing'].includes(tab)){state.tab=tab;if(pages[tab]?.['/'+rest.join('/')])state.paths[tab]='/'+rest.join('/')}else state.tab='theory'}
+function route(tab,path,replace=false){if(!canOpen(tab)){tab='theory';path=undefined}stop();state.tab=tab;if(['kitty','meow'].includes(tab)&&pages[tab][path])state.paths[tab]=path;const hash='#'+tab+(['kitty','meow'].includes(tab)?state.paths[tab]:'');if(trail[trailIndex]!==hash){if(replace&&trailIndex>=0)trail[trailIndex]=hash;else{trail=trail.slice(0,trailIndex+1);trail.push(hash);trailIndex=trail.length-1}}history.replaceState(null,'',hash);render();window.scrollTo(0,0)}
+function virtualHistory(delta){const next=trailIndex+delta;if(next<0||next>=trail.length)return;stop();trailIndex=next;history.replaceState(null,'',trail[next]);fromHash();if(!canOpen(state.tab)||!canOpen(location.hash.slice(1).split('/')[0])){route('theory',undefined,true);return}render();window.scrollTo(0,0)}
+function fromHash(){const [tab,...rest]=location.hash.slice(1).split('/');if(canOpen(tab)){state.tab=tab;if(pages[tab]?.['/'+rest.join('/')])state.paths[tab]='/'+rest.join('/')}else state.tab='theory'}
 window.addEventListener('hashchange',()=>{stop();fromHash();route(state.tab,state.paths[state.tab])});
-function render(){const t=state.tab;$$('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===t);b.tabIndex=b.dataset.tab===t?0:-1});$('#view').className=t+'-view';$('#url').textContent=DATA[t]?siteURL(t,state.paths[t]):'catcrawl.lab/'+t;$('#inspect-toggle').hidden=!DATA[t];$('#inspect-toggle').setAttribute('aria-expanded',state.inspection);$('#back').disabled=trailIndex<=0;$('#forward').disabled=trailIndex>=trail.length-1;if(DATA[t])renderSite();else{$('#view').replaceChildren($('#'+t+'-template').content.cloneNode(true));if(t==='predict')initPrediction();if(t==='crawl')initCrawl();if(t==='indexing')initIndexing()}}
+function render(){const t=state.tab;$$('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===t);b.tabIndex=b.dataset.tab===t?0:-1});$('#view').className=t+'-view';$('#url').textContent=DATA[t]?siteURL(t,state.paths[t]):'catcrawl.lab/'+t;$('#inspect-toggle').hidden=!DATA[t];$('#inspect-toggle').setAttribute('aria-expanded',state.inspection);$('#back').disabled=trailIndex<=0;$('#forward').disabled=trailIndex>=trail.length-1;if(DATA[t])renderSite();else{$('#view').replaceChildren($('#'+t+'-template').content.cloneNode(true));if(t==='predict')initPrediction();if(t==='crawl')initCrawl();if(t==='indexing')initIndexing()}applyPhaseUI()}
 function renderSite(){const site=state.tab,path=state.paths[site];$('#view').innerHTML='<div class="website-shell '+(state.inspection?'inspect-open':'')+'"><article class="website '+site+'">'+siteBody(site,path)+'</article>'+(state.inspection?'<aside class="inspector"><div class="inspect-head">⌘ DEVELOPER TOOLS <button id="close-inspect" aria-label="Inspect schließen">×</button></div><div class="inspect-tabs">'+[['html','HTML Source'],['robots','robots.txt'],['http','HTTP'],['links','Internal links']].map(([key,title])=>'<button data-inspect="'+key+'" class="'+(state.inspectType===key?'active':'')+'">'+title+'</button>').join('')+'</div><div class="hint" id="inspect-hint"></div><pre id="inspect-code"></pre><div id="inspect-links" class="linklist" hidden></div></aside>':'')+'</div>';if(state.inspection)renderInspector();const search=$('#shop-search');if(search){const input=search.querySelector('input');function filter(){const q=input.value.trim().toLowerCase();const cards=$$('.site-card');if(state.paths.meow!=='/'&&q){route('meow','/');$('#shop-search input').value=q;$('#shop-search input').dispatchEvent(new Event('input'));return}let found=0;cards.forEach(c=>{const show=c.textContent.toLowerCase().includes(q);c.hidden=!show;found+=show});if($('#search-message'))$('#search-message').hidden=found>0}search.addEventListener('submit',e=>{e.preventDefault();filter()});input.addEventListener('input',()=>{if(state.paths.meow==='/'&&$('.site-card'))filter()})}}
 function renderInspector(){const s=state.tab,p=state.paths[s],type=state.inspectType;$$('[data-inspect]').forEach(b=>b.classList.toggle('active',b.dataset.inspect===type));$('#inspect-code').hidden=type==='links';$('#inspect-links').hidden=type!=='links';const descriptions={html:'Realitätsnaher, generierter HTML-Quellcode des virtuellen Dokuments, inklusive Metadaten, Navigation und Inhaltslinks. Keine echte externe Website.',robots:'Virtuelle Datei auf Host-Ebene. Lest User-agent und Disallow für beide Bots.',http:'Simulierte Antwort des Servers auf einen menschlichen Browser-Abruf. Ein robots-Verbot ist kein HTTP-Fehler.',links:'Aus dem HTML extrahierte interne Links (ohne doppelte URLs).'};$('#inspect-hint').textContent=descriptions[type];if(type==='html')renderCode('#inspect-code',htmlSource(s,p));if(type==='robots')renderCode('#inspect-code',robotsFor(s));if(type==='http')renderCode('#inspect-code','GET '+p+' HTTP/1.1\nHost: '+DATA[s].host+'\nUser-Agent: Mozilla/5.0 (Demo-Browser)\nAccept: text/html,application/xhtml+xml\n\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Length: '+new TextEncoder().encode(htmlSource(s,p)).length+'\nCache-Control: max-age=300\n\n[HTML-Body siehe HTML Source]');if(type==='links')$('#inspect-links').innerHTML=extractLinks(s,p).map(x=>'<a href="'+x+'" data-path="'+x+'">'+escapeHTML(siteURL(s,x))+'</a>').join('')}
 const SLIDO_LINK='https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX';
@@ -192,8 +231,8 @@ function initIndexing(){
 
 // Global navigation; virtual website anchors never issue network requests.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-go],[data-path],[data-inspect],[data-fake-action],#inspect-toggle,#close-inspect');if(!b)return;if(b.matches('[data-tab],[data-go]')){route(b.dataset.tab||b.dataset.go);return}if(b.matches('[data-path]')){e.preventDefault();route(state.tab,b.dataset.path);return}if(b.matches('#inspect-toggle,#close-inspect')){state.inspection=!state.inspection;renderSite();$('#inspect-toggle').setAttribute('aria-expanded',state.inspection);return}if(b.matches('[data-inspect]')){state.inspectType=b.dataset.inspect;renderInspector();return}if(b.matches('[data-fake-action]')){$('#fake-message').hidden=false}});
-$('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const tabs=$$('[data-tab]');const i=tabs.findIndex(x=>x.dataset.tab===state.tab);const n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;route(tabs[n].dataset.tab);tabs[n].focus()});
+$('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const tabs=$$('[data-tab]').filter(b=>canOpen(b.dataset.tab));const i=tabs.findIndex(x=>x.dataset.tab===state.tab);const n=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;route(tabs[n].dataset.tab);tabs[n].focus()});
 $('#privacy-toggle').onclick=()=>{const panel=$('#privacy-info');panel.hidden=!panel.hidden;$('#privacy-toggle').setAttribute('aria-expanded',String(!panel.hidden))};
 $('#back').onclick=()=>virtualHistory(-1);$('#forward').onclick=()=>virtualHistory(1);$('#reload').onclick=()=>{stop();render()};
 $('#restart').onclick=()=>{if(confirm('Übung, Vorhersage und robots.txt zurücksetzen? Die Slido-Konfiguration bleibt erhalten.')){stop();state.paths={kitty:'/',meow:'/'};state.robots=ORIGINAL;state.prediction=null;save('prediction',null);state.frames=[];state.step=0;state.bot='OAI-SearchBot';state.inspection=false;state.experimentUnlocked=false;route('theory')}};
-fromHash();route(state.tab,state.paths[state.tab],true);
+fromHash();route(state.tab,state.paths[state.tab],true);if(!localPreview)syncPhase();

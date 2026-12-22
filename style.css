@@ -249,3 +249,9 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 .poster-gallery figcaption small{display:block;color:#805469;font:600 12px/1.5 'Quicksand',sans-serif;margin-top:5px}
 @media(max-width:760px){.poster-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(max-width:380px){.poster-gallery{grid-template-columns:1fr}}
+
+.phase-status{padding:9px 16px;line-height:1.35;background:#29251d;color:var(--amber);font:11px/1.5 var(--mono);border-bottom:1px solid #5b4933}
+.phase-status[data-phase="3"]{color:#b4d7ab;background:#222b20}
+.tabs button.phase-locked{opacity:.5;cursor:not-allowed}
+.tabs button.phase-locked::after{content:" 🔒";font-size:10px;display:inline}
+.theory button.phase-locked{opacity:.4;cursor:not-allowed}
