@@ -92,3 +92,21 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 .embedded-poll #poll-embed{margin:0}
 .embedded-poll #poll-embed iframe{display:block;height:clamp(460px,65vh,680px);border:0;border-radius:7px;background:white;width:100%}
 @media(max-width:760px){.embedded-poll{padding:12px}.embedded-poll #poll-embed iframe{height:570px}}
+/* Full-width tile rows, including filtered categories and search results. */
+.site-cards{display:flex;flex-wrap:wrap;gap:15px;align-items:stretch}
+.site-cards .site-card{flex:1 1 calc((100% - 45px)/4);display:flex;flex-direction:column;min-width:0;max-width:100%}
+.site-card-text{flex:1;display:flex;flex-direction:column}
+.site-card-text strong{margin-top:auto;padding-top:10px}
+.site-card img{height:clamp(170px,17vw,240px);object-position:center}
+.site-cards .site-card:only-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.site-cards .site-card:only-child img{height:clamp(190px,24vw,300px)}
+.site-cards .site-card:only-child .site-card-text{padding:24px}
+.kitty .site-header nav a[href="/katzen/rabauken"]{font-weight:800;color:#9e3b29}
+.kitty .site-header nav a[href="/katzen/rabauken"][aria-current="page"]{background:#9e3b29;color:white}
+.pet-tag.rascal-tag{background:#ffe5d9;color:#963820}
+.kitty .site-hero>div{padding:21px 28px}
+.kitty .site-hero img{min-height:180px;max-height:250px}
+.kitty .site-hero h1{font-size:clamp(38px,5.2vw,68px)}
+@media(max-width:1100px){.site-cards .site-card{flex-basis:calc((100% - 30px)/3)}}
+@media(max-width:760px){.site-cards .site-card{flex-basis:calc((100% - 15px)/2)}.site-card img{height:clamp(130px,32vw,200px)}}
+@media(max-width:420px){.site-cards .site-card{flex-basis:100%}.site-cards .site-card:only-child{display:flex}.site-card img{height:210px}.site-cards .site-card:only-child .site-card-text{padding:14px}}
