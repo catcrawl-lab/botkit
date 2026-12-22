@@ -17,8 +17,8 @@
 <div class="browser">
   <nav class="tabs" aria-label="Labor-Browser" role="tablist">
     <button role="tab" data-tab="theory"><span class="tab-icon">◈</span> Theory</button>
-    <button role="tab" data-tab="kitty"><span class="tab-icon kitty-icon">♥</span> Kittyhaben</button>
-    <button role="tab" data-tab="meow"><span class="tab-icon meow-icon">✳</span> Meowzon</button>
+    <button role="tab" data-tab="kitty"><span class="tab-icon kitty-icon">♥</span> kittyhaben</button>
+    <button role="tab" data-tab="meow"><span class="tab-icon meow-icon">✳</span> MeowZon</button>
     <button role="tab" data-tab="predict"><span class="tab-icon">◉</span> Predict</button>
     <button role="tab" data-tab="crawl"><span class="tab-icon">▣</span> Crawl & Fix</button>
   </nav>
@@ -29,7 +29,8 @@
   </div>
   <main id="view" tabindex="-1" aria-live="polite"></main>
 </div>
-<footer class="footer"><span>COMPUTER SCIENCE · DIGITAL BUSINESS · MIRIAM / JULIA / SIMON</span><span>SIMULIERTE WEBSITES · KEINE REALEN KÄUFE ODER CRAWL-REQUESTS</span></footer>
+<footer class="footer"><span>COMPUTER SCIENCE · DIGITAL BUSINESS · MIRIAM / JULIA / SIMON</span><span>SIMULIERTE WEBSITES · KEINE REALEN KÄUFE ODER CRAWL-REQUESTS</span><button id="privacy-toggle" type="button" class="quiet" aria-expanded="false" aria-controls="privacy-info">Datenschutz</button></footer>
+<aside id="privacy-info" class="privacy-info" hidden><h2>Datenschutz · Lehrprojekt</h2><p>Diese Website ist ein Lehrprojekt. Die beiden Katzenseiten und der Crawler sind reine Simulationen. Es werden keine echten Bestellungen oder Kontaktanfragen übermittelt. Die lokale Vorhersage wird nur im Browser gespeichert. GitHub Pages protokolliert technische Zugriffsdaten; externe Schriftarten können von Google geladen werden. Die Live-Abstimmung verwendet Slido, das erst beim Öffnen bzw. Einbetten geladen wird. Bitte keine persönlichen Angaben in Antworten eingeben.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub-Datenschutz</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google-Datenschutz</a> · <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido-Datenschutz</a></p></aside>
 <template id="theory-template">
 <section class="theory">
   <div class="hero">
@@ -47,10 +48,33 @@
 </section>
 </template>
 <template id="predict-template">
-<section class="predict lab-pane"><div class="eyebrow">PREDICT / VOTING</div><h1>Your verdict.</h1><p class="lead">Welche der beiden Websites darf <strong>OAI-SearchBot</strong> abrufen? Nutzt eure Erkenntnisse aus Inspect.</p>
-<div class="prediction-grid" id="choices"><button data-choice="a"><span>♥</span><b>Nur KITTYHABEN</b><small>Website A</small></button><button data-choice="b"><span>✳</span><b>Nur MEOWZON</b><small>Website B</small></button><button data-choice="both"><span>⊕</span><b>Beide Websites</b><small>A und B</small></button><button data-choice="none"><span>⊘</span><b>Keine Website</b><small>Weder A noch B</small></button></div>
-<div class="vote-footer"><p id="vote-status">Selbstlernmodus · noch keine Antwort gewählt.</p><button class="primary" data-go="crawl">Vorhersage überprüfen →</button></div>
-<details id="live-details" class="live"><summary>Live-Abstimmung für die Präsentation (Slido)</summary><p>Diese Online-Abstimmung ist optional. Erstellt in Slido eine Multiple-Choice-Umfrage mit denselben vier Antworten und fügt den Teilnehmer-/Embed-Link ein. Die Stimmen werden dort geräteübergreifend erfasst. Der lokale Selbstlernmodus wird nicht synchronisiert.</p><form id="poll-form"><label for="poll-url">Slido-Teilnehmerlink (https://app.sli.do/…)</label><div class="form-row"><input id="poll-url" type="url" placeholder="https://app.sli.do/event/…"><button class="outline" type="submit">Einbetten</button></div></form><p id="poll-error" role="alert"></p><div id="poll-embed"></div></details>
+<section class="predict lab-pane">
+  <div class="eyebrow">PREDICT / VOTING</div>
+  <h1>Your verdict.</h1>
+  <p class="lead">Untersucht kittyhaben und MeowZon. Was werden die beiden Crawler finden?</p>
+  <div class="live-poll">
+    <div class="poll-questions">
+      <h2>Live-Abstimmung</h2>
+      <ol>
+        <li>Welche Website kann der OAI-SearchBot crawlen?</li>
+        <li>Welche Website kann der Googlebot crawlen?</li>
+        <li>Hast du eine Vermutung, ob und warum sich die beiden Crawler unterschiedlich verhalten könnten?</li>
+      </ol>
+      <div class="actions">
+        <a class="primary" id="slido-external" href="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX" target="_blank" rel="noopener noreferrer">Jetzt abstimmen ↗</a>
+        <button class="outline" id="slido-load">Hier einbetten</button>
+      </div>
+      <p class="privacy-note">Die Teilnahme ist freiwillig und dient Lehrzwecken. Bitte ohne Namensangabe abstimmen und keine personenbezogenen Daten im Freitext eingeben. Beim Öffnen oder Einbetten wird der externe Dienst <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido</a> geladen.</p>
+    </div>
+    <div class="poll-qr"><img id="slido-qr" alt="QR-Code zum Slido-Event CAT &amp; CRAWL"><strong>Mit dem Smartphone scannen</strong><small>slido.com · #1850926</small></div>
+  </div>
+  <div id="poll-embed" hidden></div>
+  <div class="vote-footer"><p>Die Auflösung folgt in der Crawler-Simulation.</p><button class="primary" data-go="crawl">Zur Simulation →</button></div>
+  <details class="live" id="local-practice"><summary>Selbstlernmodus (ohne Live-Abstimmung)</summary>
+    <p>Welche der beiden Websites darf <strong>OAI-SearchBot</strong> abrufen?</p>
+    <div class="prediction-grid" id="choices"><button data-choice="a"><span>♥</span><b>Nur kittyhaben</b><small>Website A</small></button><button data-choice="b"><span>✳</span><b>Nur MeowZon</b><small>Website B</small></button><button data-choice="both"><span>⊕</span><b>Beide Websites</b><small>A und B</small></button><button data-choice="none"><span>⊘</span><b>Keine der beiden</b><small>Weder A noch B</small></button></div>
+    <div class="vote-footer"><p id="vote-status">Selbstlernmodus · noch keine Antwort gewählt.</p><button class="primary" data-go="crawl">Vorhersage überprüfen →</button></div>
+  </details>
 </section>
 </template>
 <template id="crawl-template">
@@ -65,7 +89,7 @@
   </div>
   <div class="controls"><div class="transport"><button id="reset-sim" class="outline" title="Reset">↺</button><button id="prev" class="outline">← Zurück</button><button id="play" class="primary">▶ Abspielen</button><button id="next" class="outline">Weiter →</button><button id="end-sim" class="outline" title="Zum Ende springen">⏭</button></div><label class="speed-label">Tempo <select id="speed"><option value="2200">Langsam</option><option value="1250">Mittel</option><option value="650">Schnell</option><option value="180">Turbo</option></select></label></div>
   <div id="result" class="result" hidden></div>
-  <details id="fix-panel" class="fix"><summary>FIX / MEOWZON robots.txt bearbeiten</summary><p>Ändere die Regel, ohne dabei den Googlebot zu sperren. Der nächste Crawl startet mit einem frischen, simulierten robots.txt-Cache.</p><label for="robots-editor">https://meowzon.test/robots.txt</label><textarea id="robots-editor" rows="8" spellcheck="false"></textarea><div class="actions"><button id="apply-fix" class="primary">Speichern & neu crawlen ↗</button><button id="restore" class="outline">Original wiederherstellen</button></div><p id="fix-status" role="status"></p></details>
+  <details id="fix-panel" class="fix"><summary>FIX / MeowZon robots.txt bearbeiten</summary><p>Ändere die Regel, ohne dabei den Googlebot zu sperren. Der nächste Crawl startet mit einem frischen, simulierten robots.txt-Cache.</p><label for="robots-editor">https://meowzon.test/robots.txt</label><textarea id="robots-editor" rows="8" spellcheck="false"></textarea><div class="actions"><button id="apply-fix" class="primary">Speichern & neu crawlen ↗</button><button id="restore" class="outline">Original wiederherstellen</button></div><p id="fix-status" role="status"></p></details>
 </section>
 </template>
 </body></html>

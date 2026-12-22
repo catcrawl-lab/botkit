@@ -12,20 +12,19 @@ Computer Science, FH Wien der WKW, Digital Business, Gruppe 12: Miriam, Julia & 
 
 ## Präsentationsablauf (Vorschlag, 10 Minuten)
 - 0:00–1:30 Theory: Grundprinzipien und die zwei Bots.
-- 1:30–3:30 Kittyhaben & Meowzon: Inspect öffnen; HTML, robots.txt, HTTP, Links vergleichen.
+- 1:30–3:30 kittyhaben & MeowZon: Inspect öffnen; HTML, robots.txt, HTTP, Links vergleichen.
 - 3:30–4:30 Predict: lokal oder über eine gemeinsame Slido-Umfrage.
 - 4:30–7:30 Crawl: OAI-SearchBot; mit Weiter/Pause einzelne Schritte erklären. Bei Bedarf Tempo ändern / zum Ende springen.
 - 7:30–8:30 Googlebot: auswählen, Vergleich mit OAI-SearchBot.
-- 8:30–10:00 Fix: OAI-SearchBot auswählen, Disallow: / in Meowzon durch Disallow: (leer) ersetzen, speichern, erneut starten.
+- 8:30–10:00 Fix: OAI-SearchBot auswählen, Disallow: / in MeowZon durch Disallow: (leer) ersetzen, speichern, erneut starten.
 
 ## Gemeinsame Abstimmung
-In Slido eine Multiple-Choice-Frage mit vier Antworten (Nur KITTYHABEN / Nur MEOWZON / Beide / Keine) erstellen. Den Teilnehmer-/Embed-Link in Predict einfügen. Link kopieren und an die Gruppe weitergeben. Bei blockierten iframes den separat angebotenen Link öffnen. Ergebnisse im Slido-Presenter-View zeigen. Die lokale Vorhersage ist nicht mit Slido synchronisiert und wird nicht geräteübergreifend erfasst. Eine echte gemeinsame Abstimmung muss vor dem Vortrag eingerichtet und getestet werden.
-
+Drei Fragen im Slido-Event CAT & CRAWL (OAI-SearchBot, Googlebot, Freitext). Teilnehmerlink: https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX. Der Predict-Tab enthält einen lokalen QR-Code und einen Teilnehmerlink; die Einbettung lädt erst nach Klick. Ergebnisse von Slido erscheinen je nach Einstellungen in der Teilnehmeransicht; die Moderation erfolgt separat über den Slido-Presenter-View. Eine anonym konfigurierte freiwillige Teilnahme und ein Test der Umfrage stehen vor dem Vortrag an. Der lokale Selbstlernmodus wird nicht mit Slido synchronisiert.
 ## Modell
 - Die zwei .test-Hosts sind simuliert, keine realen Domains oder HTTP-Anfragen.
 - HTML-Fix­turen und Navigationen liegen in app.js, die robots.txt ist je Host getrennt.
 - FIFO-Queue, bekannte Start-URLs, Deduplizierung, pro Host einmalige robots-Prüfung im Cache; Linkextraktion aus den HTML-Fixtures. Prüft die Regeln vor jedem HTML-Request.
-- Erwartung im Original: OAI-SearchBot liest 13 Kittyhaben-Seiten, überspringt die bekannte Meowzon-Startseite (die übrigen 12 Meowzon-Seiten werden nicht als blockierte Requests gezählt). Googlebot liest 26 Seiten. Nach der Korrektur kann OAI-SearchBot 26 Seiten lesen.
+- Erwartung im Original: OAI-SearchBot liest 13 kittyhaben-Seiten, überspringt die bekannte MeowZon-Startseite (die übrigen 12 MeowZon-Seiten werden nicht als blockierte Requests gezählt). Googlebot liest 26 Seiten. Nach der Korrektur kann OAI-SearchBot 26 Seiten lesen.
 - robots.txt ist keine Zugriffskontrolle für Menschen. Crawling-Erlaubnis ist keine Garantie für Indexierung oder Anzeige.
 - Parser ist auf die wichtigsten Demonstrationsregeln beschränkt; Netzwerkfehler, vollständige URL-Normalisierung, Cache-Ablauf, Rendering, Ranking, Sitemap etc. werden nicht nachgebildet. Der Simulator ist keine Implementierung der echten Bots.
 - Fiktive Kontakt-/Warenkorb-Schaltflächen übermitteln nichts.

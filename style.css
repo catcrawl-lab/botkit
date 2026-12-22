@@ -62,3 +62,20 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 .radar .cat-signal.b1{animation-delay:.70s}.radar .cat-signal.b2{animation-delay:5.59s}.radar .cat-signal.b3{animation-delay:3.17s}.radar .cat-signal.b4{left:30%;top:26%;animation-delay:7.11s}
 @keyframes cat-hit{0%,3%{opacity:1;filter:drop-shadow(0 0 7px currentColor) drop-shadow(0 0 12px currentColor);transform:translate(-50%,-50%) scale(1.17)}10%,100%{opacity:.43;filter:drop-shadow(0 0 0 transparent);transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.radar .cat-signal{animation:none;opacity:1}}
+/* Live session: participant link and locally generated QR. */
+.live-poll{display:grid;grid-template-columns:1fr minmax(200px,270px);gap:30px;align-items:center;padding:26px;border:1px solid #735438;border-radius:12px;background:#30261c}
+.live-poll h2{font-size:30px;color:var(--amber);margin:0 0 15px}
+.poll-questions ol{margin:0 0 24px;padding-left:23px;display:grid;gap:14px;font-size:19px;line-height:1.35}
+.poll-questions li::marker{font:700 13px var(--mono);color:var(--amber)}
+.poll-questions a.primary{text-decoration:none}
+.poll-qr{padding:16px;background:#fff;border-radius:9px;color:#2d261d;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;align-self:start}
+.poll-qr img{width:100%;height:auto;max-width:235px;image-rendering:pixelated}
+.poll-qr strong{font-size:19px;font-weight:700}
+.poll-qr small{font:12px var(--mono);color:#403527}
+.poll-questions .privacy-note{font:12px/1.6 var(--mono);color:var(--muted);max-width:720px;margin-top:18px}
+.poll-questions .privacy-note a{color:var(--amber)}
+#poll-embed{margin-top:20px}
+.footer{align-items:center}.footer #privacy-toggle{padding:0;font:10px var(--mono);text-decoration:underline;text-underline-offset:3px}
+.privacy-info{max-width:1568px;width:calc(100% - 72px);margin:0 auto 25px;border:1px solid var(--edge);background:#29231d;padding:20px;border-radius:8px;color:var(--muted)}
+.privacy-info h2{font-size:23px;color:var(--pale);margin-bottom:10px}.privacy-info p{font-size:15px;line-height:1.5;margin:6px 0}.privacy-info a{color:var(--amber)}
+@media(max-width:760px){.live-poll{grid-template-columns:1fr;padding:18px;gap:20px}.poll-qr{width:min(100%,260px);justify-self:start}.poll-questions ol{font-size:17px}.privacy-info{width:calc(100% - 24px)}.footer{align-items:flex-start}}
