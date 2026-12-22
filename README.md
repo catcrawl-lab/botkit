@@ -18,7 +18,7 @@ Die virtuellen Websites **kittyhaben** und **MeowZon** sind für dieses Lehrproj
 - Simulierte Browser-Tabs und lokale Navigation zwischen den fiktiven Websites.
 - Generierter, realitätsnaher HTML-Quellcode mit Metadaten, internen Links und virtuellen HTTP-Antworten.
 - Deterministische Crawl-Simulation mit URL-Warteschlange, Regelprüfung, Linkextraktion, Fortschritt und Einzel­schritten.
-- Ein externer Dienst (Supabase) synchronisiert ausschließlich den zentralen Präsentations-Freigabestatus. Die Navigation ist didaktisch gesteuert und keine Sicherheitsgrenze. Slido ermöglicht die freiwillige gemeinsame Abstimmung.
+- Supabase synchronisiert den Präsentations-Freigabestatus sowie die freiwillige Live-Abstimmung. Presenter Control steuert beide und moderiert Antworten nach Anmeldung über Supabase Auth. Die Navigation ist didaktisch gesteuert und keine Sicherheitsgrenze. Slido bleibt als optionales Backup.
 - Google Fonts für die Typografie, mit Systemschrift-Fallbacks.
 - Eigene KI-generierte Katzen-, Produkt- und Kunstbilder; Konzeption und technische Umsetzung in Zusammenarbeit mit ChatGPT.
 
@@ -50,3 +50,8 @@ Die Simulation verwendet lokale, fiktive Dokumente. Echte Crawler unterscheiden 
 - [MDN – HTTP Overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview)
 
 Weitere Hinweise zu fiktiven Inhalten, KI-Nutzung und externen Diensten: [Disclaimer](DISCLAIMER.md).
+
+
+## Live-Abstimmung
+
+Die freiwillige Freitextabstimmung ist direkt in das Lab integriert. Antworten werden vom Server erst nach zentraler Freigabe zur Anzeige bereitgestellt. Ausgeblendete Antworten bleiben für Teilnehmende verborgen. Die Präsentationsleitung kann eine neue Runde starten und bisherige Antworten löschen. Slido bleibt als Backup verfügbar. Bitte keine personenbezogenen Daten eingeben.
