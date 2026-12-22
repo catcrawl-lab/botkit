@@ -263,7 +263,7 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 /* Presentation-ready theory and optional extended reading. */
 .theory-brief{padding-top:27px}
 .theory-brief .hero{gap:34px;padding:0 0 23px}
-.theory-brief .hero h1{font-size:clamp(43px,6.1vw,76px)}
+.theory-brief .hero h1{font-size:clamp(40px,5.2vw,68px)}
 .theory-brief .hero p{margin:18px 0;font-size:20px}
 .theory-brief .hero-art{min-height:220px}
 .theory-brief .radar{width:min(190px,80%);height:auto;aspect-ratio:1}
@@ -312,7 +312,12 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 .investigation-checklist h2{font-size:23px;margin:0 0 12px}
 .investigation-checklist ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;list-style:none;padding:0;margin:0}
 .investigation-checklist li{display:flex;align-items:flex-start;gap:10px;line-height:1.45;font-size:15px;color:#c1d5e8}
-.investigation-checklist li::before{content:"";flex:none;width:13px;height:13px;margin-top:4px;border:1px solid #8abbe3;border-radius:3px}
+.checklist-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+#checklist-progress{font:12px var(--mono);color:#aac9e5}
+.checklist-item{display:flex;align-items:flex-start;gap:10px;cursor:pointer;width:100%;padding:5px 0}
+.checklist-item input{appearance:auto;flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:#9cccf8;cursor:pointer}
+.checklist-item input:checked+span{color:#a7d2ef;text-decoration:line-through;text-decoration-thickness:1px}
+.checklist-item input:focus-visible{outline:2px solid #f1dcb8;outline-offset:3px}
 @media(max-width:650px){.investigation-checklist ul{grid-template-columns:1fr}}
 .native-poll{background:#30251a;border:1px solid #76583a;border-radius:12px;padding:24px;max-width:920px;margin:0 auto 20px}
 .native-poll .poll-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;font:13px var(--mono);color:#e8c99a}
