@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAT & CRAWL — The Web Investigation Lab</title>
+<meta name="description" content="Interaktives Webcrawler-Lernlabor der Gruppe 12, Digital Business.">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="#theory" aria-label="CAT & CRAWL Start"><span class="brand-icon" aria-hidden="true">⌁</span><span>CAT<span class="amp">&</span>CRAWL<small>THE WEB INVESTIGATION LAB</small></span></a>
+  <div class="meta"><span class="signal"></span> LAB ONLINE <span class="meta-divider">/</span> FH WIEN · GRUPPE 12</div>
+  <button id="restart" class="quiet" title="Übung zurücksetzen">↺ <span>Neustart</span></button>
+</header>
+<div class="browser">
+  <nav class="tabs" aria-label="Labor-Browser" role="tablist">
+    <button role="tab" data-tab="theory"><span class="tab-icon">◈</span> Theory</button>
+    <button role="tab" data-tab="kitty"><span class="tab-icon kitty-icon">♥</span> Kittyhaben</button>
+    <button role="tab" data-tab="meow"><span class="tab-icon meow-icon">✳</span> Meowzon</button>
+    <button role="tab" data-tab="predict"><span class="tab-icon">◉</span> Predict</button>
+    <button role="tab" data-tab="crawl"><span class="tab-icon">▣</span> Crawl & Fix</button>
+  </nav>
+  <div class="addressbar">
+    <button id="back" title="Zurück" aria-label="Zurück">←</button><button id="forward" title="Vorwärts" aria-label="Vorwärts">→</button><button id="reload" title="Seite neu laden" aria-label="Seite neu laden">⟳</button>
+    <div class="address"><span id="lock">◇</span><span id="url">lab.test/theory</span><span class="virtual">SIMULATION</span></div>
+    <button id="inspect-toggle" class="inspect-toggle" hidden>⌘ Inspect</button>
+  </div>
+  <main id="view" tabindex="-1" aria-live="polite"></main>
+</div>
+<footer class="footer"><span>COMPUTER SCIENCE · DIGITAL BUSINESS · MIRIAM / JULIA / SIMON</span><span>SIMULIERTE WEBSITES · KEINE REALEN KÄUFE ODER CRAWL-REQUESTS</span></footer>
+<template id="theory-template">
+<section class="theory">
+  <div class="hero">
+    <div class="hero-content"><div class="eyebrow"><span class="signal amber"></span> INTERACTIVE INVESTIGATION</div><h1>Who can<br>crawl the <em>web?</em></h1><p>Zwei Katzenseiten. Zwei Webcrawler. Eine falsche Regel. Findet heraus, was eine Suchmaschine lesen darf – und was nicht.</p><div class="actions"><button class="primary" data-go="kitty">Investigation starten <span>↗</span></button><button class="outline" data-go="crawl">Zum Simulator</button></div></div>
+    <div class="hero-art" aria-hidden="true"><div class="radar"><div class="radar-sweep"></div><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-cross"></div><span class="radar-center">⌁</span><span class="blip b1"></span><span class="blip b2"></span><span class="blip b3"></span></div><div class="art-label">WEB SCAN / STANDBY<span>● ● ●</span></div></div>
+  </div>
+  <div class="theory-grid">
+    <article><span class="minor">01 / DISCOVER</span><h2>URLs entdecken</h2><p>Ein Crawler startet mit bekannten URLs. Er findet weitere Adressen beispielsweise über Links oder Sitemaps.</p></article>
+    <article><span class="minor">02 / CHECK</span><h2>Regeln lesen</h2><p>Vor dem Abruf prüft er die robots.txt des jeweiligen Hosts. Die Regeln gelten für bestimmte User Agents und Pfade.</p></article>
+    <article><span class="minor">03 / FETCH</span><h2>HTML abrufen</h2><p>Erlaubte Seiten werden abgerufen. Der Crawler analysiert den Inhalt, erkennt Links und plant weitere Abrufe.</p></article>
+    <article><span class="minor">04 / SEARCH</span><h2>Inhalte nutzen</h2><p>Crawling ist nicht dasselbe wie Indexierung oder Ranking. Eine erlaubte URL ist keine Garantie für einen Suchtreffer.</p></article>
+  </div>
+  <div class="bot-guide"><div><h2>Zwei Bots im Labor</h2><p><strong>OAI-SearchBot</strong> unterstützt die Suche in ChatGPT; <strong>Googlebot</strong> durchsucht Webseiten für Google Search. GPTBot ist davon getrennt und dient einem anderen Zweck.</p></div><div><h2>Was robots.txt nicht ist</h2><p>Kein Passwortschutz und keine serverseitige Zugriffssperre. Menschen und regelkonforme Crawler erhalten unterschiedliche Hinweise, aber die Webseite selbst kann weiterhin erreichbar sein.</p></div></div>
+  <details class="sources"><summary>Quellen & Modellgrenzen</summary><p>Die Demo verwendet fiktive Hosts und ein vereinfachtes, deterministisches Modell des Robots Exclusion Protocol. Reale Bots können andere Discovery-Strategien, Caches, Rendering und Zeitpläne verwenden. Eine Änderung wird im Labor sofort wirksam; in der Realität kann die Anpassung verzögert erfolgen.</p><a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI: Crawlers</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener">Google: robots.txt</a> · <a href="https://www.rfc-editor.org/rfc/rfc9309" target="_blank" rel="noopener">RFC 9309</a></details>
+</section>
+</template>
+<template id="predict-template">
+<section class="predict lab-pane"><div class="eyebrow">PREDICT / VOTING</div><h1>Your verdict.</h1><p class="lead">Welche der beiden Websites darf <strong>OAI-SearchBot</strong> abrufen? Nutzt eure Erkenntnisse aus Inspect.</p>
+<div class="prediction-grid" id="choices"><button data-choice="a"><span>♥</span><b>Nur KITTYHABEN</b><small>Website A</small></button><button data-choice="b"><span>✳</span><b>Nur MEOWZON</b><small>Website B</small></button><button data-choice="both"><span>⊕</span><b>Beide Websites</b><small>A und B</small></button><button data-choice="none"><span>⊘</span><b>Keine Website</b><small>Weder A noch B</small></button></div>
+<div class="vote-footer"><p id="vote-status">Selbstlernmodus · noch keine Antwort gewählt.</p><button class="primary" data-go="crawl">Vorhersage überprüfen →</button></div>
+<details id="live-details" class="live"><summary>Live-Abstimmung für die Präsentation (Slido)</summary><p>Diese Online-Abstimmung ist optional. Erstellt in Slido eine Multiple-Choice-Umfrage mit denselben vier Antworten und fügt den Teilnehmer-/Embed-Link ein. Die Stimmen werden dort geräteübergreifend erfasst. Der lokale Selbstlernmodus wird nicht synchronisiert.</p><form id="poll-form"><label for="poll-url">Slido-Teilnehmerlink (https://app.sli.do/…)</label><div class="form-row"><input id="poll-url" type="url" placeholder="https://app.sli.do/event/…"><button class="outline" type="submit">Einbetten</button></div></form><p id="poll-error" role="alert"></p><div id="poll-embed"></div></details>
+</section>
+</template>
+<template id="crawl-template">
+<section class="crawl lab-pane">
+  <div class="crawl-title"><div><div class="eyebrow">CRAWL / SIMULATION</div><h1>Follow the bot.</h1><p>Verfolge die Entscheidungen – Request für Request.</p></div><div class="bot-select"><label for="bot">USER AGENT</label><select id="bot"><option>OAI-SearchBot</option><option>Googlebot</option></select></div></div>
+  <div class="sim-top"><div class="stats"><div><small>WARTESCHLANGE</small><strong id="stat-queue">0</strong></div><div><small>HTML GELESEN</small><strong id="stat-read">0</strong></div><div><small>ÜBERSPRUNGEN</small><strong id="stat-block">0</strong></div></div><div class="step-number" id="step-number"></div></div>
+  <div class="progress-track"><div id="progress"></div></div>
+  <div class="sim-main">
+    <div class="sim-column"><div class="panel-heading">URL QUEUE <span id="queue-count"></span></div><div id="queue" class="queue"></div><div class="panel-heading map-heading">DISCOVERY MAP</div><div id="map" class="map"></div></div>
+    <div class="sim-center"><div class="panel-heading">CURRENT OPERATION <span id="phase" class="phase"></span></div><div id="operation" class="operation"></div><div class="panel-heading" id="code-heading">RESPONSE / SOURCE</div><pre id="code" class="code"></pre></div>
+    <div class="sim-column"><div class="panel-heading">REQUEST LOG <span>LIVE</span></div><div id="log" class="log"></div></div>
+  </div>
+  <div class="controls"><div class="transport"><button id="reset-sim" class="outline" title="Reset">↺</button><button id="prev" class="outline">← Zurück</button><button id="play" class="primary">▶ Abspielen</button><button id="next" class="outline">Weiter →</button><button id="end-sim" class="outline" title="Zum Ende springen">⏭</button></div><label class="speed-label">Tempo <select id="speed"><option value="2200">Langsam</option><option value="1250">Mittel</option><option value="650">Schnell</option></select></label></div>
+  <div id="result" class="result" hidden></div>
+  <details id="fix-panel" class="fix"><summary>FIX / MEOWZON robots.txt bearbeiten</summary><p>Ändere die Regel, ohne dabei den Googlebot zu sperren. Der nächste Crawl startet mit einem frischen, simulierten robots.txt-Cache.</p><label for="robots-editor">https://meowzon.test/robots.txt</label><textarea id="robots-editor" rows="8" spellcheck="false"></textarea><div class="actions"><button id="apply-fix" class="primary">Speichern & neu crawlen ↗</button><button id="restore" class="outline">Original wiederherstellen</button></div><p id="fix-status" role="status"></p></details>
+</section>
+</template>
+</body></html>

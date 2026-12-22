@@ -1,1 +1,36 @@
-# botkit
+# CAT & CRAWL — The Web Investigation Lab
+Computer Science, FH Wien der WKW, Digital Business, Gruppe 12: Miriam, Julia & Simon.
+
+## Starten
+`index.html` lokal im Browser öffnen oder den Ordner mit einem statischen HTTP-Server bereitstellen (z. B. `python -m http.server 8000`). Keine Installation und kein Backend nötig. Die Google Fonts werden, wenn Internet verfügbar ist, geladen; andernfalls greifen Systemschrift-Fallbacks.
+
+## GitHub Pages
+1. Neues öffentliches Repository (z. B. `cat-and-crawl`) erstellen.
+2. **Inhalt des Projektordners** (index.html, style.css, app.js, assets/, README.md, .nojekyll) in den Repository-Root committen.
+3. Settings → Pages → Deploy from a branch → main → / (root) → Save.
+4. Die angezeigte Pages-URL öffnen. Alle Assets haben relative Pfade, auch auf einer Projektseite.
+
+## Präsentationsablauf (Vorschlag, 10 Minuten)
+- 0:00–1:30 Theory: Grundprinzipien und die zwei Bots.
+- 1:30–3:30 Kittyhaben & Meowzon: Inspect öffnen; HTML, robots.txt, HTTP, Links vergleichen.
+- 3:30–4:30 Predict: lokal oder über eine gemeinsame Slido-Umfrage.
+- 4:30–7:30 Crawl: OAI-SearchBot; mit Weiter/Pause einzelne Schritte erklären. Bei Bedarf Tempo ändern / zum Ende springen.
+- 7:30–8:30 Googlebot: auswählen, Vergleich mit OAI-SearchBot.
+- 8:30–10:00 Fix: OAI-SearchBot auswählen, Disallow: / in Meowzon durch Disallow: (leer) ersetzen, speichern, erneut starten.
+
+## Gemeinsame Abstimmung
+In Slido eine Multiple-Choice-Frage mit vier Antworten (Nur KITTYHABEN / Nur MEOWZON / Beide / Keine) erstellen. Den Teilnehmer-/Embed-Link in Predict einfügen. Link kopieren und an die Gruppe weitergeben. Bei blockierten iframes den separat angebotenen Link öffnen. Ergebnisse im Slido-Presenter-View zeigen. Die lokale Vorhersage ist nicht mit Slido synchronisiert und wird nicht geräteübergreifend erfasst. Eine echte gemeinsame Abstimmung muss vor dem Vortrag eingerichtet und getestet werden.
+
+## Modell
+- Die zwei .test-Hosts sind simuliert, keine realen Domains oder HTTP-Anfragen.
+- HTML-Fix­turen und Navigationen liegen in app.js, die robots.txt ist je Host getrennt.
+- FIFO-Queue, bekannte Start-URLs, Deduplizierung, pro Host einmalige robots-Prüfung im Cache; Linkextraktion aus den HTML-Fixtures. Prüft die Regeln vor jedem HTML-Request.
+- Erwartung im Original: OAI-SearchBot liest 4 Kittyhaben-Seiten, überspringt die bekannte Meowzon-Startseite (drei nicht entdeckte Produktseiten werden nicht als blockierte Requests gezählt). Googlebot liest 8 Seiten. Nach der Korrektur kann OAI-SearchBot 8 Seiten lesen.
+- robots.txt ist keine Zugriffskontrolle für Menschen. Crawling-Erlaubnis ist keine Garantie für Indexierung oder Anzeige.
+- Parser ist auf die wichtigsten Demonstrationsregeln beschränkt; Netzwerkfehler, vollständige URL-Normalisierung, Cache-Ablauf, Rendering, Ranking, Sitemap etc. werden nicht nachgebildet. Der Simulator ist keine Implementierung der echten Bots.
+- Fiktive Kontakt-/Warenkorb-Schaltflächen übermitteln nichts.
+
+Quellen: [OpenAI Crawlers](https://developers.openai.com/api/docs/bots), [Google robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro), [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309), [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [Slido Embed](https://community.slido.com/live-video-embedding-250/embed-slido-into-a-website-408).
+
+## Bildmaterial
+Sechs eigene KI-generierte Katalogbilder, erzeugt aus einem gemeinsamen Kontaktbogen mit dem integrierten Bildgenerator. Prompt: dreispaltiger, zweireihiger Fotobogen; drei süße Katzenbabys (Creme, schwarzweiß, rot) und drei luxuriös inszenierte fiktive Produkte (vergoldeter Kratzbaum, Karton auf Marmor, Miau-Übersetzer aus Holz und Gold), ohne Text.
