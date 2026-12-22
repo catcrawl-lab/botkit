@@ -21,7 +21,7 @@ Computer Science, FH Wien der WKW, Digital Business, Gruppe 12: Miriam, Julia & 
 ## Gemeinsame Abstimmung
 Drei Fragen im Slido-Event CAT & CRAWL (OAI-SearchBot, Googlebot, Freitext). Teilnehmerlink: https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX. Der Predict-Tab lädt die Live-Abstimmung direkt beim Öffnen und bietet einen Teilnehmerlink als Alternative. Ergebnisse von Slido erscheinen je nach Einstellungen in der Teilnehmeransicht; die Moderation erfolgt separat über den Slido-Presenter-View. Eine anonym konfigurierte freiwillige Teilnahme und ein Test der Umfrage stehen vor dem Vortrag an. Der lokale Selbstlernmodus wird nicht mit Slido synchronisiert.
 ## Modell
-- Die zwei .test-Hosts sind simuliert, keine realen Domains oder HTTP-Anfragen.
+- Die angezeigten Adressen kittyhaben.at und meowzon.com sind ausschließlich virtuelle Laboradressen. Die Anwendung ruft diese Domains nie auf und behauptet nicht, mit etwaigen realen Websites verbunden zu sein.
 - HTML-Fix­turen und Navigationen liegen in app.js, die robots.txt ist je Host getrennt.
 - FIFO-Queue, bekannte Start-URLs, Deduplizierung, pro Host einmalige robots-Prüfung im Cache; Linkextraktion aus den HTML-Fixtures. Prüft die Regeln vor jedem HTML-Request.
 - Erwartung im Original: OAI-SearchBot liest 19 kittyhaben-Seiten, überspringt die bekannte MeowZon-Startseite (die übrigen 13 MeowZon-Seiten werden nicht als blockierte Requests gezählt). Googlebot liest 33 Seiten. Nach der Korrektur kann OAI-SearchBot 33 Seiten lesen.
@@ -37,3 +37,5 @@ Sechs eigene KI-generierte Katalogbilder, erzeugt aus einem gemeinsamen Kontaktb
 Version 0.2: Sieben Katzenprofile, sieben Produkte, je fünf Kategorien und vier Poster in einer Galerie; rote/grüne Katzen-Signale im Radar. Zwölf weitere KI-generierte Bilder aus einem Kontaktbogen mit vier Katzenporträts, vier absurden Luxusprodukten und vier Katzenkunst-Postern.
 
 Version 0.5: Zwölf Katzenprofile inklusive fünf neuer Straßenkatzen, sechs Rabauken-Profile in einem eigenen Menü, acht Produkte und flexible Kachelreihen. Sechs KI-generierte Fotos (fünf fiktive Straßenkatzen und eine dekorative Katzenkrone).
+
+Version 0.6: Neutraler Theorie-Einstieg ohne vorweggenommene Lösung; zusätzliche Erklärung zu HTTP, User-Agent, Crawling, Indexierung und Ranking. Realistisch dargestellte virtuelle URLs (.at/.com); der Experimentbereich wird erst nach Abschluss eines Crawls freigeschaltet.

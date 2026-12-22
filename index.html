@@ -20,11 +20,11 @@
     <button role="tab" data-tab="kitty"><span class="tab-icon kitty-icon">♥</span> kittyhaben</button>
     <button role="tab" data-tab="meow"><span class="tab-icon meow-icon">✳</span> MeowZon</button>
     <button role="tab" data-tab="predict"><span class="tab-icon">◉</span> Predict</button>
-    <button role="tab" data-tab="crawl"><span class="tab-icon">▣</span> Crawl & Fix</button>
+    <button role="tab" data-tab="crawl"><span class="tab-icon">▣</span> Crawl</button>
   </nav>
   <div class="addressbar">
     <button id="back" title="Zurück" aria-label="Zurück">←</button><button id="forward" title="Vorwärts" aria-label="Vorwärts">→</button><button id="reload" title="Seite neu laden" aria-label="Seite neu laden">⟳</button>
-    <div class="address"><span id="lock">◇</span><span id="url">lab.test/theory</span><span class="virtual">SIMULATION</span></div>
+    <div class="address"><span id="lock">◇</span><span id="url">catcrawl.lab/theory</span><span class="virtual">SIMULATION</span></div>
     <button id="inspect-toggle" class="inspect-toggle" hidden>⌘ Inspect</button>
   </div>
   <main id="view" tabindex="-1" aria-live="polite"></main>
@@ -34,16 +34,20 @@
 <template id="theory-template">
 <section class="theory">
   <div class="hero">
-    <div class="hero-content"><div class="eyebrow"><span class="signal amber"></span> INTERACTIVE INVESTIGATION</div><h1>Who can<br>crawl the <em>web?</em></h1><p>Zwei Katzenseiten. Zwei Webcrawler. Eine falsche Regel. Findet heraus, was eine Suchmaschine lesen darf – und was nicht.</p><div class="actions"><button class="primary" data-go="kitty">Investigation starten <span>↗</span></button><button class="outline" data-go="crawl">Zum Simulator</button></div></div>
+    <div class="hero-content"><div class="eyebrow"><span class="signal amber"></span> INTERACTIVE INVESTIGATION</div><h1>Who can<br>crawl the <em>web?</em></h1><p>Zwei Katzenseiten. Zwei Webcrawler. Findet heraus, welche Inhalte sie entdecken und wie sie dabei vorgehen.</p><div class="actions"><button class="primary" data-go="kitty">Investigation starten <span>↗</span></button><button class="outline" data-go="crawl">Zum Simulator</button></div></div>
     <div class="hero-art" aria-hidden="true"><div class="radar"><div class="radar-sweep"></div><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-cross"></div><span class="radar-center">⌁</span><span class="cat-signal green b1"><i></i></span><span class="cat-signal red b2"><i></i></span><span class="cat-signal green b3"><i></i></span><span class="cat-signal red b4"><i></i></span></div><div class="art-label">WEB SCAN / STANDBY<span>● ● ●</span></div></div>
   </div>
   <div class="theory-grid">
     <article><span class="minor">01 / DISCOVER</span><h2>URLs entdecken</h2><p>Ein Crawler startet mit bekannten URLs. Er findet weitere Adressen beispielsweise über Links oder Sitemaps.</p></article>
-    <article><span class="minor">02 / CHECK</span><h2>Regeln lesen</h2><p>Vor dem Abruf prüft er die robots.txt des jeweiligen Hosts. Die Regeln gelten für bestimmte User Agents und Pfade.</p></article>
-    <article><span class="minor">03 / FETCH</span><h2>HTML abrufen</h2><p>Erlaubte Seiten werden abgerufen. Der Crawler analysiert den Inhalt, erkennt Links und plant weitere Abrufe.</p></article>
-    <article><span class="minor">04 / SEARCH</span><h2>Inhalte nutzen</h2><p>Crawling ist nicht dasselbe wie Indexierung oder Ranking. Eine erlaubte URL ist keine Garantie für einen Suchtreffer.</p></article>
+    <article><span class="minor">02 / CHECK</span><h2>Regeln lesen</h2><p>Vor dem Abruf prüft ein regelkonformer Crawler die Regeln des jeweiligen Hosts. Sein User-Agent identifiziert den Bot.</p></article>
+    <article><span class="minor">03 / FETCH</span><h2>HTML abrufen</h2><p>Erlaubte Seiten werden per HTTP abgerufen. Der Crawler liest HTML, erkennt Links und ergänzt die URL-Warteschlange.</p></article>
+    <article><span class="minor">04 / SEARCH</span><h2>Inhalte nutzen</h2><p>Die gefundenen Inhalte können in Suchsysteme einfließen. Ob eine Seite angezeigt wird, hängt von weiteren Verarbeitungsschritten ab.</p></article>
   </div>
-  <div class="bot-guide"><div><h2>Zwei Bots im Labor</h2><p><strong>OAI-SearchBot</strong> unterstützt die Suche in ChatGPT; <strong>Googlebot</strong> durchsucht Webseiten für Google Search. GPTBot ist davon getrennt und dient einem anderen Zweck.</p></div><div><h2>Was robots.txt nicht ist</h2><p>Kein Passwortschutz und keine serverseitige Zugriffssperre. Menschen und regelkonforme Crawler erhalten unterschiedliche Hinweise, aber die Webseite selbst kann weiterhin erreichbar sein.</p></div></div>
+  <div class="theory-extra">
+    <article class="theory-panel"><h2>Vom Request zur Response</h2><p>Ein Bot sendet eine HTTP-Anfrage an einen Server. Der User-Agent kennzeichnet den anfragenden Client. Die Antwort enthält etwa einen Statuscode, Header und den Seiteninhalt.</p><div class="http-example"><span>GET /katalog HTTP/1.1</span><span>User-Agent: &lt;Crawler&gt;</span><span class="http-response">HTTP/1.1 200 OK</span><span>Content-Type: text/html</span></div></article>
+    <article class="theory-panel"><h2>Crawling ≠ Suchergebnis</h2><div class="search-flow"><div><strong>Crawling</strong><small>Inhalte entdecken und abrufen</small></div><i>→</i><div><strong>Indexierung</strong><small>Inhalte verarbeiten und speichern</small></div><i>→</i><div><strong>Ranking</strong><small>Passende Suchergebnisse auswählen</small></div></div><p>Nicht jede gecrawlte Seite wird indexiert oder als Treffer angezeigt. Der Fokus unseres Labors liegt auf dem ersten Schritt.</p></article>
+  </div>
+  <div class="bot-guide"><div><h2>Zwei Bots im Labor</h2><p><strong>OAI-SearchBot</strong> unterstützt die Suche in ChatGPT. <strong>Googlebot</strong> durchsucht Webseiten für die Google-Suche. GPTBot ist davon getrennt und dient dem Modelltraining.</p></div><div><h2>Was ist robots.txt?</h2><p>Eine standardisierte Textdatei auf Host-Ebene, die regelkonformen Crawlern Hinweise zum Abruf von Pfaden gibt. Sie ist kein Passwortschutz. Welche Auswirkungen Regeln haben, untersuchen wir anschließend im Labor.</p></div></div>
   <details class="sources"><summary>Quellen & Modellgrenzen</summary><p>Die Demo verwendet fiktive Hosts und ein vereinfachtes, deterministisches Modell des Robots Exclusion Protocol. Reale Bots können andere Discovery-Strategien, Caches, Rendering und Zeitpläne verwenden. Eine Änderung wird im Labor sofort wirksam; in der Realität kann die Anpassung verzögert erfolgen.</p><a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI: Crawlers</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener">Google: robots.txt</a> · <a href="https://www.rfc-editor.org/rfc/rfc9309" target="_blank" rel="noopener">RFC 9309</a></details>
 </section>
 </template>
@@ -77,7 +81,7 @@
   </div>
   <div class="controls"><div class="transport"><button id="reset-sim" class="outline" title="Reset">↺</button><button id="prev" class="outline">← Zurück</button><button id="play" class="primary">▶ Abspielen</button><button id="next" class="outline">Weiter →</button><button id="end-sim" class="outline" title="Zum Ende springen">⏭</button></div><label class="speed-label">Tempo <select id="speed"><option value="2200">Langsam</option><option value="1250">Mittel</option><option value="650">Schnell</option><option value="180">Turbo</option></select></label></div>
   <div id="result" class="result" hidden></div>
-  <details id="fix-panel" class="fix"><summary>FIX / MeowZon robots.txt bearbeiten</summary><p>Ändere die Regel, ohne dabei den Googlebot zu sperren. Der nächste Crawl startet mit einem frischen, simulierten robots.txt-Cache.</p><label for="robots-editor">https://meowzon.test/robots.txt</label><textarea id="robots-editor" rows="8" spellcheck="false"></textarea><div class="actions"><button id="apply-fix" class="primary">Speichern & neu crawlen ↗</button><button id="restore" class="outline">Original wiederherstellen</button></div><p id="fix-status" role="status"></p></details>
+  <details id="fix-panel" class="fix" hidden><summary>EXPERIMENT / robots.txt bearbeiten</summary><p>Ändere die Regel, ohne dabei den Googlebot zu sperren. Der nächste Crawl startet mit einem frischen, simulierten robots.txt-Cache.</p><label for="robots-editor">https://meowzon.com/robots.txt</label><textarea id="robots-editor" rows="8" spellcheck="false"></textarea><div class="actions"><button id="apply-fix" class="primary">Speichern & neu crawlen ↗</button><button id="restore" class="outline">Original wiederherstellen</button></div><p id="fix-status" role="status"></p></details>
 </section>
 </template>
 </body></html>
