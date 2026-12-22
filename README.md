@@ -1,55 +1,50 @@
 # CAT & CRAWL — The Web Investigation Lab
-Computer Science, FH Wien der WKW, Digital Business, Gruppe 12: Miriam, Julia & Simon.
 
-## Starten
-`index.html` lokal im Browser öffnen oder den Ordner mit einem statischen HTTP-Server bereitstellen (z. B. `python -m http.server 8000`). Keine Installation und kein Backend nötig. Die Google Fonts werden, wenn Internet verfügbar ist, geladen; andernfalls greifen Systemschrift-Fallbacks.
+Ein interaktives Lehrprojekt im Fach Computer Science, Studiengang Digital Business, FH Wien der WKW. Gruppe 12: Miriam, Julia und Simon.
 
-## GitHub Pages
-1. Neues öffentliches Repository (z. B. `cat-and-crawl`) erstellen.
-2. **Inhalt des Projektordners** (index.html, style.css, app.js, assets/, README.md, .nojekyll) in den Repository-Root committen.
-3. Settings → Pages → Deploy from a branch → main → / (root) → Save.
-4. Die angezeigte Pages-URL öffnen. Alle Assets haben relative Pfade, auch auf einer Projektseite.
+**[Webanwendung öffnen](https://catcrawl-lab.github.io/botkit/)** · [Projekt-Disclaimer](DISCLAIMER.md)
 
-## Präsentationsablauf (Vorschlag, 10 Minuten)
-- 0:00–1:30 Theory: Grundprinzipien und die zwei Bots.
-- 1:30–3:30 kittyhaben & MeowZon: Inspect öffnen; HTML, robots.txt, HTTP, Links vergleichen.
-- 3:30–4:30 Predict: lokal oder über eine gemeinsame Slido-Umfrage.
-- 4:30–7:30 Crawl: OAI-SearchBot; mit Weiter/Pause einzelne Schritte erklären. Bei Bedarf Tempo ändern / zum Ende springen.
-- 7:30–8:30 Googlebot: auswählen, Vergleich mit OAI-SearchBot.
-- 8:30–10:00 Fix: OAI-SearchBot auswählen, Disallow: / in MeowZon durch Disallow: (leer) ersetzen, speichern, erneut starten.
+## Über das Projekt
 
-## Gemeinsame Abstimmung
-Drei Fragen im Slido-Event CAT & CRAWL (OAI-SearchBot, Googlebot, Freitext). Teilnehmerlink: https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX. Der Predict-Tab lädt die Live-Abstimmung direkt beim Öffnen und bietet einen Teilnehmerlink als Alternative. Ergebnisse von Slido erscheinen je nach Einstellungen in der Teilnehmeransicht; die Moderation erfolgt separat über den Slido-Presenter-View. Eine anonym konfigurierte freiwillige Teilnahme und ein Test der Umfrage stehen vor dem Vortrag an. Der lokale Selbstlernmodus wird nicht mit Slido synchronisiert.
-## Modell
-- Die angezeigten Adressen kittyhaben.at und meowzon.com sind ausschließlich virtuelle Laboradressen. Die Anwendung ruft diese Domains nie auf und behauptet nicht, mit etwaigen realen Websites verbunden zu sein.
-- HTML-Fix­turen und Navigationen liegen in app.js, die robots.txt ist je Host getrennt.
-- FIFO-Queue, bekannte Start-URLs, Deduplizierung, pro Host einmalige robots-Prüfung im Cache; Linkextraktion aus den HTML-Fixtures. Prüft die Regeln vor jedem HTML-Request.
-- Erwartung im Original: OAI-SearchBot liest 19 kittyhaben-Seiten, überspringt die bekannte MeowZon-Startseite (die übrigen 17 MeowZon-Seiten werden nicht als blockierte Requests gezählt). Googlebot liest 37 Seiten. Nach der Korrektur kann OAI-SearchBot 37 Seiten lesen.
-- robots.txt ist keine Zugriffskontrolle für Menschen. Crawling-Erlaubnis ist keine Garantie für Indexierung oder Anzeige.
-- Parser ist auf die wichtigsten Demonstrationsregeln beschränkt; Netzwerkfehler, vollständige URL-Normalisierung, Cache-Ablauf, Rendering, Ranking, Sitemap etc. werden nicht nachgebildet. Der Simulator ist keine Implementierung der echten Bots.
-- Fiktive Kontakt-/Warenkorb-Schaltflächen übermitteln nichts.
+CAT & CRAWL vermittelt, wie Webcrawler Webseiten entdecken und abrufen, wie HTTP-Kommunikation funktioniert und welche Rolle die robots.txt spielt. Das Labor kombiniert eine Theorie-Einführung, zwei fiktive Katzenseiten, eine interaktive Untersuchung technischer Informationen, eine Crawler-Simulation, eine Abstimmung und einen optionalen Indexierungs-Selbstlernmodus.
 
-Quellen: [OpenAI Crawlers](https://developers.openai.com/api/docs/bots), [Google robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro), [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309), [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [Slido Embed](https://community.slido.com/live-video-embedding-250/embed-slido-into-a-website-408).
+Die virtuellen Websites **kittyhaben** und **MeowZon** sind für dieses Lehrprojekt erfunden. Der Crawler-Simulator illustriert allgemeine Prinzipien am Beispiel von OAI-SearchBot und Googlebot. Der Bonus-Bereich zeigt ein eigenständiges, vereinfachtes Modell der Google-Indexierung. Die Investigation kann eigenständig gelöst werden; die Readme nimmt die Lösung bewusst nicht vorweg.
 
-## Bildmaterial
-Sechs eigene KI-generierte Katalogbilder, erzeugt aus einem gemeinsamen Kontaktbogen mit dem integrierten Bildgenerator. Prompt: dreispaltiger, zweireihiger Fotobogen; drei süße Katzenbabys (Creme, schwarzweiß, rot) und drei luxuriös inszenierte fiktive Produkte (vergoldeter Kratzbaum, Karton auf Marmor, Miau-Übersetzer aus Holz und Gold), ohne Text.
+## Technische Umsetzung
 
-Version 0.2: Sieben Katzenprofile, sieben Produkte, je fünf Kategorien und vier Poster in einer Galerie; rote/grüne Katzen-Signale im Radar. Zwölf weitere KI-generierte Bilder aus einem Kontaktbogen mit vier Katzenporträts, vier absurden Luxusprodukten und vier Katzenkunst-Postern.
+- HTML, CSS und JavaScript; statisch über GitHub Pages bereitgestellt.
+- Simulierte Browser-Tabs und lokale Navigation zwischen den fiktiven Websites.
+- Generierter, realitätsnaher HTML-Quellcode mit Metadaten, internen Links und virtuellen HTTP-Antworten.
+- Deterministische Crawl-Simulation mit URL-Warteschlange, Regelprüfung, Linkextraktion, Fortschritt und Einzel­schritten.
+- Ein externer Dienst (Supabase) synchronisiert ausschließlich den zentralen Präsentations-Freigabestatus. Die Navigation ist didaktisch gesteuert und keine Sicherheitsgrenze. Slido ermöglicht die freiwillige gemeinsame Abstimmung.
+- Google Fonts für die Typografie, mit Systemschrift-Fallbacks.
+- Eigene KI-generierte Katzen-, Produkt- und Kunstbilder; Konzeption und technische Umsetzung in Zusammenarbeit mit ChatGPT.
 
-Version 0.5: Zwölf Katzenprofile inklusive fünf neuer Straßenkatzen, sechs Rabauken-Profile in einem eigenen Menü, acht Produkte und flexible Kachelreihen. Sechs KI-generierte Fotos (fünf fiktive Straßenkatzen und eine dekorative Katzenkrone).
+## Nutzung und Betrieb
 
-Version 0.6: Neutraler Theorie-Einstieg ohne vorweggenommene Lösung; zusätzliche Erklärung zu HTTP, User-Agent, Crawling, Indexierung und Ranking. Realistisch dargestellte virtuelle URLs (.at/.com); der Experimentbereich wird erst nach Abschluss eines Crawls freigeschaltet.
+Die Webanwendung benötigt keine Installation. Für eine lokale Ausführung den gesamten Projektordner herunterladen und index.html öffnen; der lokale Vorschaumodus gibt alle Tabs frei. Für das veröffentlichte Labor ist Internetzugang erforderlich, um den zentralen Freigabestatus und die Live-Abstimmung abzurufen.
 
-Version 0.7: Neues, vereinfachtes Katzenlogo im orangefarbenen Labor-Header.
+Die Anwendung ist kein reales Shopsystem, keine echte Kleinanzeigenplattform und kein Zugriff auf die internen Systeme der genannten Suchanbieter.
 
-Version 0.8: Freiwilliger Indexing-Bonus im Stil der Crawl-Simulation. Google-bezogenes Lernmodell mit fünf Beispieldokumenten, noindex/Crawl-Sperre, invertiertem Wortindex und einfacher Suchtreffer-Sortierung. Unabhängig vom Haupt-Experiment. Quellen: [Google Search: Funktionsweise](https://developers.google.com/search/docs/fundamentals/how-search-works), [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing).
+## Projektstruktur
 
-Version 0.9: Erweiterte Theory mit Crawler-Gruppen, Ablauf vom URL-Discovery über HTTP-Request und Response, Statuscodes, robots.txt und neutraler Einführung in Indexierung. Browser-Tabs bleiben beim Scrollen sichtbar. Bonus · Indexing verwendet MeowZon-Produktseiten.
+| Datei | Zweck |
+| --- | --- |
+| index.html | Labor, Theorie und Seitenvorlagen |
+| style.css | Layout, visuelle Identitäten und Animationen |
+| app.js | Virtuelle Websites, Navigation, Simulation und Freigabe |
+| assets/ | KI-generierte Illustrationen und Produktbilder |
+| DISCLAIMER.md | Projekt- und Datenschutzhinweise |
 
-Realitätsnäherer virtueller HTML-Source mit Metadaten, Navigation, Katalogeinträgen und Detailinhalt; HTTP-Darstellung mit Headern. Der virtuelle Quellcode wird aus denselben Daten erzeugt und dient nicht als Live-Website.
+## Modellgrenzen und fachliche Quellen
 
-Version 1.0: MeowZon-Nahrung – eigene Kategorie, drei fiktive Luxus-Katzenfutterprodukte mit KI-generierten Produktfotos, eigene Produktseiten und interne Links.
+Die Simulation verwendet lokale, fiktive Dokumente. Echte Crawler unterscheiden sich in Planung, Caching, Parsing, Rendering, Fehlertoleranz und Indexierung. Die Anwendung erhebt keinen Anspruch auf eine vollständige Implementierung von Googlebot oder OAI-SearchBot. Die Indexierung und das Ranking im Bonusbereich sind bewusst vereinfachte Lernmodelle.
 
-Version 1.1: Katzenposter-Galerie mit neun Werken. Überarbeitete Meowna Lisa nach der Renaissance-Komposition von Leonardo da Vinci, neue KI-generierte Werke im Jugendstil, Impressionismus, Expressionismus, Barock und Ukiyo-e.
+- [OpenAI – Overview of OpenAI Crawlers](https://developers.openai.com/api/docs/bots)
+- [Google Search Central – Funktionsweise der Google-Suche](https://developers.google.com/search/docs/fundamentals/how-search-works)
+- [Google Search Central – robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
+- [Google Search Central – noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- [RFC 9309 – Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309)
+- [MDN – HTTP Overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview)
 
-Version 1.2: Zentraler, reversibler Präsentationsmodus (Supabase, öffentlicher Lesezugriff auf presentation_control). Phasen: 1 = Theory, 2 = Theory + kittyhaben + MeowZon + Predict + Crawl, 3 = alle inklusive Bonus. Im Supabase-Table-Editor den Wert phase der einzigen Zeile (id=1) auf 1, 2 oder 3 setzen; Besucher fragen die Freigabe etwa jede Sekunde ab, ohne überlappende Anfragen. Rücknahme leitet gesperrte Tabs zur Theory um. Bei Fehler bleibt der letzte bekannte Stand aktiv; ohne erfolgreiche Verbindung startet die veröffentlichte Website mit Phase 1. Lokal geöffnete HTML-Dateien sind für die Vorschau frei, mit ?live=1 wird auch dort die Live-Synchronisation aktiviert. Die Sperre dient nur der didaktischen Navigation; der öffentliche Quellcode ist weiterhin einsehbar.
+Weitere Hinweise zu fiktiven Inhalten, KI-Nutzung und externen Diensten: [Disclaimer](DISCLAIMER.md).
