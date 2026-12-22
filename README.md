@@ -25,7 +25,7 @@ In Slido eine Multiple-Choice-Frage mit vier Antworten (Nur KITTYHABEN / Nur MEO
 - Die zwei .test-Hosts sind simuliert, keine realen Domains oder HTTP-Anfragen.
 - HTML-Fix­turen und Navigationen liegen in app.js, die robots.txt ist je Host getrennt.
 - FIFO-Queue, bekannte Start-URLs, Deduplizierung, pro Host einmalige robots-Prüfung im Cache; Linkextraktion aus den HTML-Fixtures. Prüft die Regeln vor jedem HTML-Request.
-- Erwartung im Original: OAI-SearchBot liest 4 Kittyhaben-Seiten, überspringt die bekannte Meowzon-Startseite (drei nicht entdeckte Produktseiten werden nicht als blockierte Requests gezählt). Googlebot liest 8 Seiten. Nach der Korrektur kann OAI-SearchBot 8 Seiten lesen.
+- Erwartung im Original: OAI-SearchBot liest 13 Kittyhaben-Seiten, überspringt die bekannte Meowzon-Startseite (die übrigen 12 Meowzon-Seiten werden nicht als blockierte Requests gezählt). Googlebot liest 26 Seiten. Nach der Korrektur kann OAI-SearchBot 26 Seiten lesen.
 - robots.txt ist keine Zugriffskontrolle für Menschen. Crawling-Erlaubnis ist keine Garantie für Indexierung oder Anzeige.
 - Parser ist auf die wichtigsten Demonstrationsregeln beschränkt; Netzwerkfehler, vollständige URL-Normalisierung, Cache-Ablauf, Rendering, Ranking, Sitemap etc. werden nicht nachgebildet. Der Simulator ist keine Implementierung der echten Bots.
 - Fiktive Kontakt-/Warenkorb-Schaltflächen übermitteln nichts.
@@ -34,3 +34,5 @@ Quellen: [OpenAI Crawlers](https://developers.openai.com/api/docs/bots), [Google
 
 ## Bildmaterial
 Sechs eigene KI-generierte Katalogbilder, erzeugt aus einem gemeinsamen Kontaktbogen mit dem integrierten Bildgenerator. Prompt: dreispaltiger, zweireihiger Fotobogen; drei süße Katzenbabys (Creme, schwarzweiß, rot) und drei luxuriös inszenierte fiktive Produkte (vergoldeter Kratzbaum, Karton auf Marmor, Miau-Übersetzer aus Holz und Gold), ohne Text.
+
+Version 0.2: Sieben Katzenprofile, sieben Produkte, je fünf Kategorien und vier Poster in einer Galerie; rote/grüne Katzen-Signale im Radar. Zwölf weitere KI-generierte Bilder aus einem Kontaktbogen mit vier Katzenporträts, vier absurden Luxusprodukten und vier Katzenkunst-Postern.
