@@ -64,7 +64,7 @@ for(const [site,d] of Object.entries(DATA)){
  for(const cat of d.categories){const items=cat.gallery?[]:d.items.filter(cat.filter);pages[site][cat.path]={title:cat.title,desc:cat.desc,category:cat,items,links:items.map(i=>i.path)}}
  for(let i=0;i<d.items.length;i++){const it=d.items[i];pages[site][it.path]={title:it.name,links:['/',d.items[(i+1)%d.items.length].path],item:it}}
 }
-const state={tab:'theory',paths:{kitty:'/',meow:'/'},inspection:false,inspectType:'html',robots:ORIGINAL,prediction:null,bot:'OAI-SearchBot',step:0,frames:[],playing:false,timer:null,speed:2200,experimentUnlocked:false};
+const state={tab:'theory',paths:{kitty:'/',meow:'/'},inspection:false,inspectType:'html',robots:ORIGINAL,prediction:null,bot:'OAI-SearchBot',step:0,frames:[],playing:false,timer:null,crawlMode:"manual",includeSubpages:false,experimentUnlocked:false};
 function load(key){try{return localStorage.getItem('cat-crawl-'+key)}catch{return null}}
 function save(key,value){try{value===null?localStorage.removeItem('cat-crawl-'+key):localStorage.setItem('cat-crawl-'+key,value)}catch{}}
 state.prediction=load('prediction');
@@ -202,32 +202,52 @@ window.addEventListener('hashchange',()=>{
 function render(){const t=state.tab;$$('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',b.dataset.tab===t);b.tabIndex=b.dataset.tab===t?0:-1});$('#view').className=t+'-view';$('#url').textContent=DATA[t]?siteURL(t,state.paths[t]):'catcrawl.lab/'+t;$('#inspect-toggle').hidden=!DATA[t];$('#inspect-toggle').setAttribute('aria-expanded',state.inspection);$('#back').disabled=trailIndex<=0;$('#forward').disabled=trailIndex>=trail.length-1;if(DATA[t])renderSite();else{$('#view').replaceChildren($('#'+t+'-template').content.cloneNode(true));if(t==='theory')initInvestigationChecklist();if(t==='predict')initPrediction();if(t==='crawl')initCrawl();if(t==='indexing')initIndexing()}applyPhaseUI()}
 function renderSite(){const site=state.tab,path=state.paths[site];$('#view').innerHTML='<div class="website-shell '+(state.inspection?'inspect-open':'')+'"><article class="website '+site+'">'+siteBody(site,path)+'</article>'+(state.inspection?'<aside class="inspector"><div class="inspect-head">⌘ DEVELOPER TOOLS <button id="close-inspect" aria-label="Inspect schließen">×</button></div><div class="inspect-tabs">'+[['html','HTML Source'],['robots','robots.txt'],['http','HTTP'],['links','Internal links']].map(([key,title])=>'<button data-inspect="'+key+'" class="'+(state.inspectType===key?'active':'')+'">'+title+'</button>').join('')+'</div><div class="hint" id="inspect-hint"></div><pre id="inspect-code"></pre><div id="inspect-links" class="linklist" hidden></div></aside>':'')+'</div>';if(state.inspection)renderInspector();const search=$('#shop-search');if(search){const input=search.querySelector('input');function filter(){const q=input.value.trim().toLowerCase();const cards=$$('.site-card');if(state.paths.meow!=='/'&&q){route('meow','/');$('#shop-search input').value=q;$('#shop-search input').dispatchEvent(new Event('input'));return}let found=0;cards.forEach(c=>{const show=c.textContent.toLowerCase().includes(q);c.hidden=!show;found+=show});if($('#search-message'))$('#search-message').hidden=found>0}search.addEventListener('submit',e=>{e.preventDefault();filter()});input.addEventListener('input',()=>{if(state.paths.meow==='/'&&$('.site-card'))filter()})}}
 function renderInspector(){const s=state.tab,p=state.paths[s],type=state.inspectType;$$('[data-inspect]').forEach(b=>b.classList.toggle('active',b.dataset.inspect===type));$('#inspect-code').hidden=type==='links';$('#inspect-links').hidden=type!=='links';const descriptions={html:'Realitätsnaher, generierter HTML-Quellcode des virtuellen Dokuments, inklusive Metadaten, Navigation und Inhaltslinks. Keine echte externe Website.',robots:'Virtuelle robots.txt-Datei auf Host-Ebene.',http:'Simulierte Antwort des Servers auf einen menschlichen Browser-Abruf. Ein robots-Verbot ist kein HTTP-Fehler.',links:'Aus dem HTML extrahierte interne Links (ohne doppelte URLs).'};$('#inspect-hint').textContent=descriptions[type];if(type==='html')renderCode('#inspect-code',htmlSource(s,p));if(type==='robots')renderCode('#inspect-code',robotsFor(s));if(type==='http')renderCode('#inspect-code','GET '+p+' HTTP/1.1\nHost: '+DATA[s].host+'\nUser-Agent: Mozilla/5.0 (Demo-Browser)\nAccept: text/html,application/xhtml+xml\n\nHTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Length: '+new TextEncoder().encode(htmlSource(s,p)).length+'\nCache-Control: max-age=300\n\n[HTML-Body siehe HTML Source]');if(type==='links')$('#inspect-links').innerHTML=extractLinks(s,p).map(x=>'<a href="'+x+'" data-path="'+x+'">'+escapeHTML(siteURL(s,x))+'</a>').join('')}
-const SLIDO_LINK='https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX';
 function initPrediction(){
  const update=()=>{$$('[data-choice]').forEach(b=>{b.classList.toggle('selected',b.dataset.choice===state.prediction);b.setAttribute('aria-pressed',String(b.dataset.choice===state.prediction))});$('#vote-status').textContent=state.prediction?'Vorhersage gespeichert · nur auf diesem Gerät.':'Selbstlernmodus · noch keine Antwort gewählt.'};
  update();$$('[data-choice]').forEach(b=>b.onclick=()=>{state.prediction=b.dataset.choice;save('prediction',state.prediction);update()});
- $('#slido-external').href=SLIDO_LINK;
  initNativePoll();
 }
 // Simplified REP parser: exact product token or wildcard selection, path rules,
 // longest matching pattern wins; Allow wins ties. No network/cache errors simulated.
 function ruleDecision(raw,bot,path){const groups=[];let g=null,hasRules=false;raw.split(/\r?\n/).forEach((line,i)=>{const txt=line.split('#')[0].trim();const m=txt.match(/^([\w-]+)\s*:\s*(.*)$/);if(!m)return;const key=m[1].toLowerCase(),val=m[2].trim();if(key==='user-agent'){if(!g||hasRules){g={agents:[],rules:[]};groups.push(g);hasRules=false}g.agents.push({name:val.toLowerCase(),line:i+1})}else if(g&&(key==='allow'||key==='disallow')){hasRules=true;if(val)g.rules.push({allow:key==='allow',path:val,line:i+1})}});const token=bot.toLowerCase();let selected=groups.filter(g=>g.agents.some(a=>a.name===token));if(!selected.length)selected=groups.filter(g=>g.agents.some(a=>a.name==='*'));const getRegex=s=>new RegExp('^'+s.replace(/[.+?^{}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*'));const candidates=selected.flatMap(g=>g.rules).filter(r=>getRegex(r.path).test(path)).sort((a,b)=>b.path.replace(/[\*$]/g,'').length-a.path.replace(/[\*$]/g,'').length||Number(b.allow)-Number(a.allow));const match=candidates[0];return {allowed:!match||match.allow,highlight:[...selected.flatMap(g=>g.agents.filter(a=>a.name===token||a.name==='*').map(a=>a.line)),...(match?[match.line]:[])],rule:match?((match.allow?'Allow: ':'Disallow: ')+match.path):'Keine passende Disallow-Regel'}}
-function buildFrames(bot){const q=[{site:'kitty',path:'/'},{site:'meow',path:'/'}],seen=new Set(q.map(x=>x.site+x.path)),map={},cache={},logs=[],frames=[];let reads=0,blocks=0;const key=x=>x.site+x.path;const all=[...q];for(const x of q)map[key(x)]='wait';
+function buildFrames(bot,includeSubpages=state.includeSubpages){const q=[{site:'kitty',path:'/'},{site:'meow',path:'/'}],seen=new Set(q.map(x=>x.site+x.path)),map={},cache={},logs=[],frames=[];let reads=0,blocks=0;const key=x=>x.site+x.path;const all=[...q];for(const x of q)map[key(x)]='wait';
 function add(phase,title,desc,cur=null,source='',hot=[],kind='',heading='RESPONSE / SOURCE',log=''){if(log)logs.push({text:log,kind});frames.push({phase,title,desc,cur:cur?{...cur}:null,source,hot,kind,heading,queue:q.map(x=>({...x})),map:{...map},all:all.map(x=>({...x})),logs:logs.map(x=>({...x})),reads,blocks})}
-add('READY','Bot bereit','Zwei bekannte Start-URLs liegen in der Queue. Starte die Simulation.',null,'// crawl queue\nhttps://kittyhaben.at/\nhttps://meowzon.com/',[], '', 'SEED URLS','Zwei Seed-URLs entdeckt');
+add('READY','Bot bereit','Zwei bekannte Start-URLs liegen in der Queue. '+(includeSubpages?'Entdeckte interne Links werden verfolgt.':'Im Demo-Modus werden nur die Startseiten abgerufen.'),null,'// crawl queue\nhttps://kittyhaben.at/\nhttps://meowzon.com/',[], '', 'SEED URLS','Zwei Seed-URLs entdeckt');
 while(q.length){const cur=q[0],id=key(cur),site=cur.site,url=siteURL(site,cur.path);add('DEQUEUE','Nächste URL auswählen','Der Bot verarbeitet die erste Adresse in der Warteschlange.',cur,'// URL aus Warteschlange\n'+url+'\n// Noch kein HTTP-Request gesendet',[],'','NEXT URL','QUEUE: '+url);
 if(!cache[site]){cache[site]=true;add('ROBOTS','robots.txt abrufen','Vor dem ersten HTML-Abruf auf diesem Host lädt der Bot die Regeln.',cur,robotsFor(site),[],'','GET /robots.txt · 200 OK','GET '+siteURL(site,'/robots.txt')+' → 200')}
 const decision=ruleDecision(robotsFor(site),bot,cur.path);add('CHECK',decision.allowed?'Abruf erlaubt':'Abruf nicht erlaubt',bot+': '+decision.rule+(decision.allowed?'. HTML darf abgerufen werden.':'. Der Bot soll diese URL nicht abrufen.'),cur,robotsFor(site),decision.highlight,decision.allowed?'allow':'deny','ROBOTS.TXT · REGELPRÜFUNG',(decision.allowed?'ALLOW ':'DISALLOW ')+url);
 if(!decision.allowed){q.shift();map[id]='blocked';blocks++;add('SKIP','HTML übersprungen','Es gibt keinen HTML-Request für diese URL. Unbekannte Links auf dieser Seite werden nicht entdeckt.',cur,'// GET '+url+'\n// nicht gesendet',[], 'deny','NO HTML REQUEST','SKIP '+url);continue}
-map[id]='read';reads++;const html=htmlSource(site,cur.path);add('FETCH','HTML empfangen','Der Server liefert in der Simulation HTTP 200 OK. Der Bot kann den HTML-Inhalt lesen.',cur,html,[html.split('\n').findIndex(l=>l.includes('<h1>'))+1],'allow','GET HTML · 200 OK','GET '+url+' → 200');const links=extractLinks(site,cur.path),newLinks=[];for(const path of links){const next={site,path};if(!seen.has(key(next))){seen.add(key(next));q.push(next);all.push(next);map[key(next)]='wait';newLinks.push(path)}}q.shift();const highlighted=html.split('\n').map((line,i)=>line.includes('<a href=')?i+1:null).filter(Boolean);add('DISCOVER',newLinks.length?'Neue Links entdeckt':'Links bereits bekannt',newLinks.length?newLinks.length+' neue URL(s) in die Queue gelegt.':'Keine neuen internen URLs. Doppelte Adressen werden nicht erneut eingeplant.',cur,html,highlighted,'','HTML · LINKEXTRAKTION','LINKS: '+newLinks.length+' neu');
+map[id]='read';reads++;const html=htmlSource(site,cur.path);add('FETCH','HTML empfangen','Der Server liefert in der Simulation HTTP 200 OK. Der Bot kann den HTML-Inhalt lesen.',cur,html,[html.split('\n').findIndex(l=>l.includes('<h1>'))+1],'allow','GET HTML · 200 OK','GET '+url+' → 200');const links=extractLinks(site,cur.path),newLinks=[];for(const path of links){const next={site,path};if(!seen.has(key(next))){newLinks.push(path);if(includeSubpages){seen.add(key(next));q.push(next);all.push(next);map[key(next)]='wait'}}}q.shift();const highlighted=html.split('\n').map((line,i)=>line.includes('<a href=')?i+1:null).filter(Boolean);add('DISCOVER',newLinks.length?'Neue Links entdeckt':'Links bereits bekannt',includeSubpages?(newLinks.length?newLinks.length+' neue URL(s) in die Queue gelegt.':'Keine neuen internen URLs. Doppelte Adressen werden nicht erneut eingeplant.'):(newLinks.length+' weitere URL(s) erkannt. Im Demo-Modus werden diese Links nicht in die Warteschlange aufgenommen.'),cur,html,highlighted,'','HTML · LINKEXTRAKTION',includeSubpages?'LINKS: '+newLinks.length+' neu':'LINKS: '+newLinks.length+' erkannt · DEMO');
 }
-add('DONE','Crawl abgeschlossen',reads+' HTML-Seiten gelesen, '+blocks+' bekannte URL(s) nicht abgerufen. Nicht entdeckte Seiten sind keine übersprungenen URLs.',null,'// queue empty\n// '+reads+' fetched · '+blocks+' skipped',[],'allow','SUMMARY','DONE');return frames}
-function stop(){state.playing=false;clearInterval(state.timer);state.timer=null;if($('#play'))$('#play').textContent='▶ Abspielen'}
+add('DONE','Crawl abgeschlossen',reads+' HTML-Seiten gelesen, '+blocks+' URL(s) durch robots.txt nicht abgerufen. '+(includeSubpages?'Nicht entdeckte Seiten sind keine übersprungenen URLs.':'Unterseiten wurden bewusst nicht eingeplant und zählen nicht als übersprungen.'),null,'// queue empty\n// '+reads+' fetched · '+blocks+' skipped',[],'allow','SUMMARY','DONE');return frames}
+const crawlSpeeds={slow:2400,fast:650};
+function drawCrawlMode(){
+ $$('[data-crawl-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.crawlMode===state.crawlMode)));
+ const button=$('#play');if(button){button.hidden=state.crawlMode==='manual';button.textContent=state.playing?'Ⅱ Pause':'▶ Abspielen'}
+}
+function stop(){state.playing=false;clearInterval(state.timer);state.timer=null;drawCrawlMode()}
 function changeStep(n){state.step=Math.max(0,Math.min(state.frames.length-1,n));renderFrame();if(state.step===state.frames.length-1)stop()}
-function play(){if(state.playing){stop();return}if(state.step>=state.frames.length-1)changeStep(0);state.playing=true;$('#play').textContent='Ⅱ Pause';state.timer=setInterval(()=>changeStep(state.step+1),state.speed)}
-function newRun(){stop();state.frames=buildFrames(state.bot);state.step=0;renderFrame()}
-function initCrawl(){if(!state.frames.length)state.frames=buildFrames(state.bot);$('#bot').value=state.bot;$('#speed').value=String(state.speed);$('#robots-editor').value=state.robots;$('#bot').onchange=e=>{state.bot=e.target.value;newRun()};$('#speed').onchange=e=>{state.speed=+e.target.value;if(state.playing){stop();play()}};$('#play').onclick=play;$('#next').onclick=()=>{stop();changeStep(state.step+1)};$('#prev').onclick=()=>{stop();changeStep(state.step-1)};$('#end-sim').onclick=()=>{stop();changeStep(state.frames.length-1)};$('#reset-sim').onclick=newRun;$('#apply-fix').onclick=()=>{state.robots=$('#robots-editor').value;newRun();$('#fix-status').textContent='Regeln gespeichert. Neuer Crawl bereit. Prüfe, wie sich die Entscheidungen ändern.'};$('#restore').onclick=()=>{state.robots=ORIGINAL;$('#robots-editor').value=ORIGINAL;newRun();$('#fix-status').textContent='Originalregeln wiederhergestellt.'};renderFrame()}
-function renderFrame(){const f=state.frames[state.step];if(!f||!$('#queue'))return;$('#stat-queue').textContent=f.queue.length;$('#stat-read').textContent=f.reads;$('#stat-block').textContent=f.blocks;$('#step-number').textContent='STEP '+String(state.step+1).padStart(2,'0')+' / '+String(state.frames.length).padStart(2,'0');$('#progress').style.width=((state.step/(state.frames.length-1))*100)+'%';$('#queue-count').textContent=f.queue.length+' URLS';$('#queue').innerHTML=f.queue.length?f.queue.map((u,i)=>'<div class="queue-item '+(i===0&&f.phase!=='READY'?'current':'')+'">'+escapeHTML(siteURL(u.site,u.path))+'</div>').join(''):'<div class="empty">Keine offenen URLs.</div>';$('#map').innerHTML=Object.keys(DATA).map(s=>'<div class="map-domain">'+escapeHTML(DATA[s].host)+'</div>'+f.all.filter(u=>u.site===s).map(u=>{const status=f.map[u.site+u.path];return '<div class="map-node '+status+'">'+({read:'✓',blocked:'×',wait:'○'}[status])+' '+escapeHTML(u.path)+'</div>'}).join('')).join('');$('#phase').textContent=f.phase;$('#operation').className='operation '+f.kind;$('#operation').innerHTML='<span class="op-icon" aria-hidden="true">'+({READY:'▣',DEQUEUE:'→',ROBOTS:'▤',CHECK:'◇',FETCH:'⇣',DISCOVER:'⊕',SKIP:'⊘',DONE:'✓'}[f.phase])+'</span><h2>'+escapeHTML(f.title)+'</h2><p>'+escapeHTML(f.desc)+'</p>'+(f.cur?'<div class="op-url">'+escapeHTML(siteURL(f.cur.site,f.cur.path))+'</div>':'');$('#code-heading').textContent=f.heading;renderCode('#code',f.source,f.hot);$('#log').innerHTML=f.logs.map((l,i)=>'<div class="log-entry '+l.kind+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+escapeHTML(l.text)+'</span></div>').join('');$('#log').scrollTop=$('#log').scrollHeight;$('#prev').disabled=state.step===0;$('#next').disabled=state.step===state.frames.length-1;const result=$('#result');result.hidden=f.phase!=='DONE';if(!result.hidden)state.experimentUnlocked=true;$('#fix-panel').hidden=!state.experimentUnlocked;if(!result.hidden){let readable=Object.keys(DATA).filter(s=>f.all.some(u=>u.site===s&&u.path==='/'&&f.map[u.site+u.path]==='read'));let actual=readable.length===2?'both':readable.length===0?'none':readable[0]==='kitty'?'a':'b';let currentOriginal=state.robots===ORIGINAL;let feedback=state.prediction&&state.bot==='OAI-SearchBot'&&currentOriginal?'<p>'+ (state.prediction===actual?'✓ Deine ursprüngliche Vorhersage war richtig.':'Deine ursprüngliche Vorhersage war nicht richtig. Schau dir die robots.txt-Regeln noch einmal an.')+'</p>':'';result.innerHTML='<h2>'+escapeHTML(state.bot)+' · '+f.reads+' Seiten gelesen</h2><p>'+readable.map(s=>escapeHTML(DATA[s].brand)).join(' + ')+(readable.length?' erreichbar':'Keine Startseite erlaubt')+'. '+f.blocks+' bekannte URL(s) übersprungen.</p>'+feedback+'<p>Jetzt: Googlebot auswählen oder MeowZons robots.txt im Fix-Bereich verändern und erneut crawlen.</p>'}}
+function play(){if(state.crawlMode==='manual')return;if(state.playing){stop();return}if(state.step>=state.frames.length-1)changeStep(0);state.playing=true;drawCrawlMode();state.timer=setInterval(()=>changeStep(state.step+1),crawlSpeeds[state.crawlMode])}
+function setCrawlMode(mode,autoStart=false){if(mode!=='manual'&&!Object.hasOwn(crawlSpeeds,mode))return;stop();state.crawlMode=mode;drawCrawlMode();if(autoStart&&mode!=='manual')play()}
+function newRun(){stop();state.frames=buildFrames(state.bot);state.step=0;const scope=$('#crawl-scope');if(scope)scope.textContent=state.includeSubpages?'Vollständiger Crawl · erreichbare interne Links':'Demo · nur Startseiten';renderFrame()}
+function initCrawl(){if(!state.frames.length)state.frames=buildFrames(state.bot);$('#bot').value=state.bot;$('#crawl-subpages').checked=state.includeSubpages;$('#crawl-scope').textContent=state.includeSubpages?'Vollständiger Crawl · erreichbare interne Links':'Demo · nur Startseiten';$('#crawl-subpages').onchange=e=>{state.includeSubpages=e.target.checked;newRun()};$('#robots-editor').value=state.robots;$('#bot').onchange=e=>{state.bot=e.target.value;newRun()};$$('[data-crawl-mode]').forEach(b=>b.onclick=()=>setCrawlMode(b.dataset.crawlMode,true));$('#play').onclick=play;$('#next').onclick=()=>{setCrawlMode('manual');changeStep(state.step+1)};$('#prev').onclick=()=>{setCrawlMode('manual');changeStep(state.step-1)};$('#end-sim').onclick=()=>{setCrawlMode('manual');changeStep(state.frames.length-1)};$('#reset-sim').onclick=newRun;$('#apply-fix').onclick=()=>{state.robots=$('#robots-editor').value;newRun();$('#fix-status').textContent='Regeln gespeichert. Neuer Crawl bereit. Prüfe, wie sich die Entscheidungen ändern.'};$('#restore').onclick=()=>{state.robots=ORIGINAL;$('#robots-editor').value=ORIGINAL;newRun();$('#fix-status').textContent='Originalregeln wiederhergestellt.'};drawCrawlMode();renderFrame()}
+function crawlBlockNotice(f){
+ const denied=f.kind==='deny'&&f.cur;
+ const blocked=f.all.filter(u=>f.map[u.site+u.path]==='blocked');
+ const target=denied?f.cur:blocked.at(-1);
+ if(!target)return null;
+ const rule=ruleDecision(robotsFor(target.site),state.bot,target.path).rule;
+ return {current:Boolean(denied),title:denied?'ABRUF BLOCKIERT':(f.blocks===1?'1 URL blockiert':f.blocks+' URLs blockiert'),url:siteURL(target.site,target.path),reason:'robots.txt · '+rule+' – Der Crawler darf das HTML nicht abrufen. Es wird keine HTML-Anfrage gesendet.'};
+}
+function drawCrawlBlock(f){
+ const info=crawlBlockNotice(f),alert=$('#crawl-block-alert');
+ $('.crawl').classList.toggle('is-denied',Boolean(info?.current));
+ $('#block-stat').classList.toggle('has-block',Boolean(info));
+ alert.hidden=!info;
+ if(!info)return;
+ for(const [id,value] of [['#crawl-block-title',info.title],['#crawl-block-url',info.url],['#crawl-block-reason',info.reason]])if($(id).textContent!==value)$(id).textContent=value;
+}
+function renderFrame(){const f=state.frames[state.step];if(!f||!$('#queue'))return;drawCrawlBlock(f);$('#stat-queue').textContent=f.queue.length;$('#stat-read').textContent=f.reads;$('#stat-block').textContent=f.blocks;$('#step-number').textContent='STEP '+String(state.step+1).padStart(2,'0')+' / '+String(state.frames.length).padStart(2,'0');$('#progress').style.width=((state.step/(state.frames.length-1))*100)+'%';$('#queue-count').textContent=f.queue.length+' URLS';$('#queue').innerHTML=f.queue.length?f.queue.map((u,i)=>'<div class="queue-item '+(i===0&&f.phase!=='READY'?'current':'')+'">'+escapeHTML(siteURL(u.site,u.path))+'</div>').join(''):'<div class="empty">Keine offenen URLs.</div>';$('#map').innerHTML=Object.keys(DATA).map(s=>'<div class="map-domain">'+escapeHTML(DATA[s].host)+'</div>'+f.all.filter(u=>u.site===s).map(u=>{const status=f.map[u.site+u.path];return '<div class="map-node '+status+'">'+({read:'✓',blocked:'×',wait:'○'}[status])+' '+escapeHTML(u.path)+'</div>'}).join('')).join('');$('#phase').textContent=f.phase;$('#operation').className='operation '+f.kind;$('#operation').innerHTML='<span class="op-icon" aria-hidden="true">'+({READY:'▣',DEQUEUE:'→',ROBOTS:'▤',CHECK:'◇',FETCH:'⇣',DISCOVER:'⊕',SKIP:'⊘',DONE:'✓'}[f.phase])+'</span><h2>'+escapeHTML(f.title)+'</h2><p>'+escapeHTML(f.desc)+'</p>'+(f.cur?'<div class="op-url">'+escapeHTML(siteURL(f.cur.site,f.cur.path))+'</div>':'');$('#code-heading').textContent=f.heading;renderCode('#code',f.source,f.hot);$('#log').innerHTML=f.logs.map((l,i)=>'<div class="log-entry '+l.kind+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+escapeHTML(l.text)+'</span></div>').join('');$('#log').scrollTop=$('#log').scrollHeight;$('#prev').disabled=state.step===0;$('#next').disabled=state.step===state.frames.length-1;const result=$('#result');result.hidden=f.phase!=='DONE';if(!result.hidden)state.experimentUnlocked=true;$('#fix-panel').hidden=!state.experimentUnlocked;if(!result.hidden){let readable=Object.keys(DATA).filter(s=>f.all.some(u=>u.site===s&&u.path==='/'&&f.map[u.site+u.path]==='read'));let actual=readable.length===2?'both':readable.length===0?'none':readable[0]==='kitty'?'a':'b';let currentOriginal=state.robots===ORIGINAL;let feedback=state.prediction&&state.bot==='OAI-SearchBot'&&currentOriginal?'<p>'+ (state.prediction===actual?'✓ Deine ursprüngliche Vorhersage war richtig.':'Deine ursprüngliche Vorhersage war nicht richtig. Schau dir die robots.txt-Regeln noch einmal an.')+'</p>':'';result.innerHTML='<h2>'+escapeHTML(state.bot)+' · '+f.reads+' Seiten gelesen</h2><p>'+readable.map(s=>escapeHTML(DATA[s].brand)).join(' + ')+(readable.length?' erreichbar':'Keine Startseite erlaubt')+'. '+f.blocks+' URL(s) durch robots.txt übersprungen. '+(state.includeSubpages?'':'Demo: Unterseiten bewusst nicht eingeplant.')+'</p>'+feedback+'<p>Jetzt: Googlebot auswählen oder MeowZons robots.txt im Fix-Bereich verändern und erneut crawlen.</p>'}}
 // Independent Google indexing exercise. This is intentionally not the real Google index.
 const INDEX_DOCS=[['meow',0],['meow',2],['meow',3],['meow',1],['meow',4]].map(([site,n],i)=>{
  const item=DATA[site].items[n];return {id:'D'+(i+1),site,path:item.path,url:siteURL(site,item.path),title:item.name,text:item.teaser+' · '+item.desc}
@@ -257,7 +277,7 @@ $('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','
 $('#privacy-toggle').onclick=()=>{const panel=$('#privacy-info');panel.hidden=!panel.hidden;$('#privacy-toggle').setAttribute('aria-expanded',String(!panel.hidden))};
 $('#disclaimer-toggle').onclick=()=>{const panel=$('#disclaimer-info');panel.hidden=!panel.hidden;$('#disclaimer-toggle').setAttribute('aria-expanded',String(!panel.hidden))};
 $('#back').onclick=()=>virtualHistory(-1);$('#forward').onclick=()=>virtualHistory(1);$('#reload').onclick=()=>{stop();render()};
-$('#restart').onclick=()=>{if(confirm('Übung, Checkliste, Vorhersage und robots.txt auf diesem Gerät zurücksetzen? Die Live-Abstimmung bleibt erhalten.')){stop();state.paths={kitty:'/',meow:'/'};state.robots=ORIGINAL;state.prediction=null;save('prediction',null);state.investigationChecks=[false,false,false,false];save('investigation-checklist',null);state.frames=[];state.step=0;state.bot='OAI-SearchBot';state.inspection=false;state.experimentUnlocked=false;route('theory')}};
+$('#restart').onclick=()=>{if(confirm('Übung, Checkliste, Vorhersage und robots.txt auf diesem Gerät zurücksetzen? Die Live-Abstimmung bleibt erhalten.')){stop();state.paths={kitty:'/',meow:'/'};state.robots=ORIGINAL;state.prediction=null;save('prediction',null);state.investigationChecks=[false,false,false,false];save('investigation-checklist',null);state.frames=[];state.step=0;state.bot='OAI-SearchBot';state.crawlMode='manual';state.includeSubpages=false;state.inspection=false;state.experimentUnlocked=false;route('theory')}};
 // CAT & CRAWL native poll. Only the server can release submitted text.
 const POLL_BASE=new URL(PHASE_URL).origin;
 const pollHeaders=token=>({apikey:PHASE_KEY,'Content-Type':'application/json',Accept:'application/json',...(token?{Authorization:'Bearer '+token}:{})});
@@ -277,21 +297,45 @@ function hasReceipt(round){try{return pollReceipts.has(round)||localStorage.getI
 function markReceipt(round){pollReceipts.add(round);try{localStorage.setItem('cat-crawl-poll-receipt-'+round,'1')}catch{}}
 let activePoll=null,pollTimer=null,pollEpoch=0;
 const pollLabels={waiting:'Bereit · wartet auf Freigabe',open:'Abstimmung offen',closed:'Abstimmung geschlossen',reveal:'Ergebnisse freigegeben'};
+// A single versioned response preserves the existing SQL contract (600 characters).
+const pollChoices={a:'Nur kittyhaben',b:'Nur MeowZon',c:'Beide Websites',d:'Keine der beiden'};
+const pollQuestions=['Welche Website kann der OAI-SearchBot crawlen?','Welche Website kann der Googlebot crawlen?'];
+function decodeBallot(raw){
+ const value=String(raw),m=/^CC2\|([a-d])\|([a-d])\|([\s\S]+)$/.exec(value);
+ return m&&m[3].trim()&&m[3].length<=590?{oai:m[1],google:m[2],text:m[3]}:{text:value};
+}
+function drawPollResults(answers,target,cards){
+ const ballots=answers.map(decodeBallot),valid=ballots.filter(b=>b.oai);
+ target.replaceChildren(...['oai','google'].map((key,i)=>{
+  const panel=document.createElement('section');panel.className='poll-chart';
+  const heading=document.createElement('h4');heading.textContent=pollQuestions[i];panel.append(heading);
+  const base=document.createElement('p');base.className='poll-chart-note';base.textContent=valid.length+' gültige Stimmen';panel.append(base);
+  for(const [code,label] of Object.entries(pollChoices)){
+   const n=valid.filter(b=>b[key]===code).length,percent=valid.length?Math.round(100*n/valid.length):0;
+   const row=document.createElement('div');row.className='poll-chart-row';
+   const line=document.createElement('div');line.className='poll-chart-label';
+   const name=document.createElement('span');name.textContent=label;
+   const stat=document.createElement('strong');stat.textContent=n+' · '+percent+' %';line.append(name,stat);
+   const bar=document.createElement('div');bar.className='poll-chart-track';bar.setAttribute('aria-hidden','true');
+   const fill=document.createElement('div');fill.style.width=percent+'%';bar.append(fill);row.append(line,bar);panel.append(row);
+  }
+  return panel;
+ }));
+ cards.replaceChildren(...ballots.map(b=>{const el=document.createElement('article');el.className='poll-response';el.textContent=b.text;return el}));
+ if(!ballots.length)cards.textContent='Noch keine freigegebenen Antworten.';
+}
 function renderPoll(data){
  const panel=$('#native-poll');if(!panel)return;
  const count=Number(data.count)||0;
  $('#poll-state').textContent=pollLabels[data.status]||'Status unbekannt';$('#poll-state').dataset.status=data.status;
- $('#poll-count').textContent=count+' '+(count===1?'Antwort':'Antworten');
+ $('#poll-count').textContent=count+' '+(count===1?'Abgabe':'Abgaben');
  $('#poll-answer-form').hidden=data.status!=='open'||hasReceipt(data.round_id);
  $('#poll-wait').hidden=data.status==='reveal'||(data.status==='open'&&!hasReceipt(data.round_id));
- $('#poll-wait').textContent=data.status==='waiting'?'Die Abstimmung wird von der Präsentationsleitung geöffnet.':data.status==='closed'?'Die Antworten werden gleich gemeinsam freigegeben.':'Danke! Deine Antwort wurde übermittelt.';
+ $('#poll-wait').textContent=data.status==='waiting'?'Die Abstimmung wird von der Präsentationsleitung geöffnet.':data.status==='closed'?'Die Antworten werden gleich gemeinsam freigegeben.':'Danke! Deine drei Antworten wurden übermittelt.';
  $('#poll-results').hidden=data.status!=='reveal';
- const cards=$('#poll-cards');
- if(data.status==='reveal'){
-  const answers=Array.isArray(data.answers)?data.answers:[];
-  cards.replaceChildren(...answers.map(answer=>{const el=document.createElement('article');el.className='poll-response';el.textContent=String(answer);return el}));
-  if(!answers.length)cards.textContent='Noch keine freigegebenen Antworten.';
- }else cards.replaceChildren();
+ const cards=$('#poll-cards'),charts=$('#poll-charts');
+ if(data.status==='reveal')drawPollResults(Array.isArray(data.answers)?data.answers:[],charts,cards);
+ else{cards.replaceChildren();charts.replaceChildren();}
 }
 async function refreshPoll(epoch){
  const panel=$('#native-poll');if(!panel||epoch!==pollEpoch)return;
@@ -299,27 +343,29 @@ async function refreshPoll(epoch){
   const data=await pollRPC('catcrawl_poll_state');
   if(epoch!==pollEpoch||panel!==$('#native-poll'))return;
   if(!data||!pollLabels[data.status]||typeof data.round_id!=='string')throw new Error('Invalid poll');
-  if(activePoll&&activePoll.round_id!==data.round_id){$('#poll-answer').value='';$('#poll-feedback').textContent=''}
+  if(activePoll&&activePoll.round_id!==data.round_id){$('#poll-answer-form').reset();$('#poll-feedback').textContent=''}
   activePoll=data;renderPoll(data);$('#poll-connection').textContent='Live verbunden';
  }catch(e){
   if(epoch!==pollEpoch||panel!==$('#native-poll'))return;
   activePoll=null;$('#poll-state').textContent='Keine Verbindung';$('#poll-state').dataset.status='waiting';$('#poll-count').textContent='– Antworten';
-  $('#poll-answer-form').hidden=true;$('#poll-results').hidden=true;$('#poll-cards').replaceChildren();$('#poll-wait').hidden=false;
-  $('#poll-wait').textContent='Live-Abstimmung noch nicht eingerichtet oder derzeit nicht erreichbar. Slido-Backup verfügbar.';
+  $('#poll-answer-form').hidden=true;$('#poll-results').hidden=true;$('#poll-cards').replaceChildren();$('#poll-charts').replaceChildren();$('#poll-wait').hidden=false;
+  $('#poll-wait').textContent='Live-Abstimmung derzeit nicht erreichbar. Bitte auf die Präsentationsleitung warten.';
   $('#poll-connection').textContent='Verbindung wird erneut versucht';
  }finally{if(epoch===pollEpoch&&panel===$('#native-poll'))pollTimer=setTimeout(()=>refreshPoll(epoch),document.hidden?6000:2500)}
 }
 function initNativePoll(){
  clearTimeout(pollTimer);const epoch=++pollEpoch;activePoll=null;
  $('#poll-answer-form').onsubmit=async e=>{
-  e.preventDefault();const p=activePoll,answer=$('#poll-answer').value.trim(),button=$('#poll-send'),feedback=$('#poll-feedback');
-  if(!p||p.status!=='open'||!answer||answer.length>600)return;
+  e.preventDefault();const p=activePoll,form=e.currentTarget,fields=new FormData(form),text=$('#poll-answer').value.trim(),button=$('#poll-send'),feedback=$('#poll-feedback');
+  const oai=fields.get('oai'),google=fields.get('google');
+  if(!p||p.status!=='open')return;
+  if(!Object.hasOwn(pollChoices,oai)||!Object.hasOwn(pollChoices,google)||!text||text.length>590){feedback.textContent='Bitte alle drei Fragen beantworten.';return;}
+  const answer='CC2|'+oai+'|'+google+'|'+text;
   button.disabled=true;feedback.textContent='Wird gesendet …';
-  try{const accepted=await pollRPC('catcrawl_poll_submit',{p_round:p.round_id,p_browser:pollBrowser,p_answer:answer});if(accepted!==true)throw new Error('Poll submission not accepted');markReceipt(p.round_id);if(epoch===pollEpoch&&button.isConnected){$('#poll-answer').value='';feedback.textContent='Antwort gespeichert.';if(activePoll)renderPoll(activePoll)}}
+  try{const accepted=await pollRPC('catcrawl_poll_submit',{p_round:p.round_id,p_browser:pollBrowser,p_answer:answer});if(accepted!==true)throw new Error('Poll submission not accepted');markReceipt(p.round_id);if(epoch===pollEpoch&&button.isConnected){form.reset();feedback.textContent='Alle Antworten gespeichert.';if(activePoll)renderPoll(activePoll)}}
   catch(e){if(button.isConnected)feedback.textContent='Nicht gesendet. Bitte erneut versuchen, solange die Abstimmung offen ist.'}
   finally{if(button.isConnected)button.disabled=false}
  };
- $('#backup-poll').addEventListener('toggle',()=>{if($('#backup-poll').open&&!$('#slido-frame').src)$('#slido-frame').src=SLIDO_LINK});
  refreshPoll(epoch);
 }
 let presenterToken=null,presenterState=null,presenterTimer=null,presenterBusy=false,presenterEpoch=0;
@@ -335,7 +381,7 @@ function drawPresenter(s){
  $$('[data-presenter-action=phase]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.value)===s.phase)));
  $$('[data-presenter-action=status]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===s.status)));
  const list=$('#presenter-answers');
- list.replaceChildren(...s.responses.map(r=>{const el=document.createElement('article');el.className='presenter-response';const p=document.createElement('p');p.textContent=String(r.answer);const btn=document.createElement('button');btn.className='outline';btn.type='button';btn.dataset.presenterAction=r.visible?'hide':'show';btn.dataset.value=r.id;btn.textContent=r.visible?'Ausblenden':'Freigeben';el.classList.toggle('moderated',!r.visible);el.append(p,btn);return el}));
+ list.replaceChildren(...s.responses.map(r=>{const el=document.createElement('article');el.className='presenter-response';const p=document.createElement('p');const b=decodeBallot(r.answer);p.textContent=b.oai?'OAI-SearchBot: '+pollChoices[b.oai]+'\nGooglebot: '+pollChoices[b.google]+'\nVermutung: '+b.text:b.text;const btn=document.createElement('button');btn.className='outline';btn.type='button';btn.dataset.presenterAction=r.visible?'hide':'show';btn.dataset.value=r.id;btn.textContent=r.visible?'Ausblenden':'Freigeben';el.classList.toggle('moderated',!r.visible);el.append(p,btn);return el}));
  if(!s.responses.length)list.textContent='Noch keine Antworten.';
 }
 async function presenterRefresh(epoch){
