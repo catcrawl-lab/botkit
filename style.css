@@ -297,12 +297,13 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 @media(max-width:850px){.brief-panels{grid-template-columns:1fr}.theory-brief .hero{gap:18px}.brief-footer{flex-wrap:wrap}}
 @media(max-width:420px){.brief-bots{grid-template-columns:1fr}.brief-http strong{font-size:10px}.brief-http>div{font-size:10px}}
 
-/* Single binary scan line, matching the Crawl bot symbol. */
+/* Narrow binary radar sector with a monochrome central bot. */
 .theory-brief .radar{width:min(252px,80%);height:auto;aspect-ratio:1}
 .theory-brief .hero-art{min-height:278px}
-.theory .radar-sweep{z-index:2;background:conic-gradient(transparent 0deg,transparent 270deg,#85c5ff05 285deg,#85c5ff30 359deg,#85c5ff30 360deg)}
-.binary-ray{position:absolute;left:50%;top:4px;bottom:calc(50% + 17px);width:13px;transform:translateX(-50%);display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:#a6f6ff;font:700 9px/1 var(--mono);text-shadow:0 0 7px #62d9ff}
+.theory .radar-sweep{z-index:2;background:conic-gradient(transparent 0deg,transparent 295deg,#85c5ff08 300deg,#85c5ff3a 359deg,#85c5ff3a 360deg)}
+.binary-spoke{position:absolute;inset:0;transform:rotate(var(--angle));opacity:var(--alpha)}
+.binary-ray{position:absolute;left:50%;top:4px;bottom:calc(50% + 29px);width:13px;transform:translateX(-50%);display:flex;flex-direction:column;justify-content:space-between;align-items:center;color:#a6f6ff;font:700 9px/1 var(--mono);text-shadow:0 0 7px #62d9ff}
 .binary-ray span{display:block;flex:none}
-.radar-center{z-index:4;font:27px/1 system-ui,sans-serif;transform:translate(-50%,-50%);text-shadow:0 0 9px #81c9fa}
+.radar-center{z-index:4;font:27px/1 system-ui,sans-serif;transform:translate(-50%,-50%);text-shadow:0 0 9px #81c9fa;filter:grayscale(1) brightness(1.2)}
 @media(max-width:760px){.theory-brief .radar{width:min(224px,80%)}.theory-brief .hero-art{min-height:245px}.binary-ray{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.radar-sweep{animation:none!important}}
