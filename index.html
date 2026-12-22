@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAT & CRAWL — The Web Investigation Lab</title>
 <meta name="description" content="Interaktives Webcrawler-Lernlabor der Gruppe 12, Digital Business.">
-<link rel="stylesheet" href="style.css?v=1.11">
-<script src="app.js?v=1.11" defer></script>
+<link rel="stylesheet" href="style.css?v=1.12">
+<script src="app.js?v=1.12" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -36,7 +36,7 @@
 </div>
 <footer class="footer"><span>COMPUTER SCIENCE · DIGITAL BUSINESS · GRUPPE 12<br>KONZEPT &amp; IDEE: Simon Almássy · Julia Geiter · Miriam Baumgartner</span><span>SIMULIERTE WEBSITES · KEINE REALEN KÄUFE ODER CRAWL-REQUESTS</span><div class="footer-links"><a href="https://github.com/catcrawl-lab/botkit#readme" target="_blank" rel="noopener noreferrer">README</a><button id="disclaimer-toggle" type="button" class="quiet" aria-expanded="false" aria-controls="disclaimer-info">Disclaimer</button><button id="privacy-toggle" type="button" class="quiet" aria-expanded="false" aria-controls="privacy-info">Datenschutz</button></div></footer>
 <aside id="disclaimer-info" class="privacy-info" hidden><h2>Projekt-Disclaimer</h2><p>CAT &amp; CRAWL ist ein nichtkommerzielles studentisches Lehrprojekt im Rahmen von Computer Science, Digital Business, FH Wien der WKW (Gruppe 12). <strong>Konzept &amp; Idee:</strong> Simon Almássy, Julia Geiter, Miriam Baumgartner. kittyhaben und MeowZon sind fiktive Websites. Katzen, Anzeigen, Produkte, Preise und Bilder dienen ausschließlich der Veranschaulichung. Es werden keine echten Bestellungen, Zahlungen, Kontaktanfragen oder Crawl-Requests an die simulierten Domains übermittelt.</p><p>Der Crawler und die Indexierung sind vereinfachte Lernmodelle, keine echten Implementierungen von Googlebot oder OAI-SearchBot. Es besteht keine Verbindung zu den genannten Suchanbietern oder zu etwaigen realen Websites. Die Bilder sind KI-generiert; die Konzeption und technische Umsetzung wurden durch ChatGPT unterstützt.</p><p><a href="https://github.com/catcrawl-lab/botkit/blob/main/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">Vollständiger Projekt-Disclaimer</a></p></aside>
-<aside id="privacy-info" class="privacy-info" hidden><h2>Datenschutz · Lehrprojekt</h2><p>Diese Website ist ein Lehrprojekt. Die beiden Katzenseiten und der Crawler sind reine Simulationen. Es werden keine echten Bestellungen oder Kontaktanfragen übermittelt. Die lokale Vorhersage wird nur im Browser gespeichert. GitHub Pages protokolliert technische Zugriffsdaten; externe Schriftarten können von Google geladen werden. Beim Aufruf der veröffentlichten Anwendung wird der Freigabestatus über Supabase (Region EU) abgerufen. Dabei werden technisch notwendige Verbindungsdaten übertragen. Die Live-Abstimmung speichert Freitextantworten und eine zufällige Browserkennung bei Supabase (Region EU laut Projektkonfiguration). Nur nach zentraler Freigabe werden nicht ausgeblendete Antworten angezeigt. Die Präsentationsleitung kann Antworten moderieren und löschen. Slido wird nur beim Öffnen des optionalen Backups geladen. Bitte keine persönlichen Angaben in Antworten eingeben. Eine vollständig anonyme oder cookie-freie Nutzung sämtlicher externer Dienste wird nicht zugesichert.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub-Datenschutz</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google-Datenschutz</a> · <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase-Datenschutz</a> · <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido-Datenschutz</a></p></aside>
+<aside id="privacy-info" class="privacy-info" hidden><h2>Datenschutz · Lehrprojekt</h2><p>Diese Website ist ein Lehrprojekt. Die beiden Katzenseiten und der Crawler sind reine Simulationen. Es werden keine echten Bestellungen oder Kontaktanfragen übermittelt. Die lokale Vorhersage wird nur im Browser gespeichert. GitHub Pages protokolliert technische Zugriffsdaten; externe Schriftarten können von Google geladen werden. Beim Aufruf der veröffentlichten Anwendung wird der Freigabestatus über Supabase (Region EU) abgerufen. Dabei werden technisch notwendige Verbindungsdaten übertragen. Die Live-Abstimmung speichert Auswahl- und Freitextantworten sowie eine zufällige Browserkennung bei Supabase (Region EU laut Projektkonfiguration). Nur nach zentraler Freigabe werden nicht ausgeblendete Antworten angezeigt. Die Präsentationsleitung kann Antworten moderieren und löschen. Slido wird nur beim Öffnen des separaten Backup-Links geladen. Bitte keine persönlichen Angaben in Antworten eingeben. Eine vollständig anonyme oder cookie-freie Nutzung sämtlicher externer Dienste wird nicht zugesichert.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub-Datenschutz</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google-Datenschutz</a> · <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase-Datenschutz</a> · <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido-Datenschutz</a></p></aside>
 <template id="presenter-template">
 <main class="presenter-page">
   <header class="presenter-header"><a class="brand" href="#theory">CAT&amp;CRAWL</a><a href="#theory" class="outline" target="_blank" rel="noopener">Lab öffnen ↗</a></header>
@@ -55,10 +55,11 @@
        <button class="outline control-button" data-presenter-action="phase" data-value="2">2 · Investigation, Predict &amp; Crawl</button>
        <button class="outline control-button" data-presenter-action="phase" data-value="3">3 · Alle Tabs</button>
       </section>
-      <section class="presenter-panel"><h2>Live-Abstimmung</h2><p id="presenter-poll-status"></p>
+      <section class="presenter-panel"><h2>Live-Abstimmung</h2><p id="presenter-poll-status"></p><p>2 Auswahlfragen + 1 Freitextfrage · gemeinsame Abgabe</p>
         <div class="presenter-buttons"><button class="outline control-button" data-presenter-action="status" data-value="waiting">Warten</button><button class="outline control-button" data-presenter-action="status" data-value="open">Öffnen</button><button class="outline control-button" data-presenter-action="status" data-value="closed">Schließen</button><button class="outline control-button" data-presenter-action="status" data-value="reveal">Reveal</button></div>
       </section>
     </div>
+    <section class="presenter-panel"><h2>Slido-Backup</h2><p>Nur bei Bedarf den externen Abstimmungslink an die Gruppe weitergeben.</p><a class="outline" href="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX" target="_blank" rel="noopener noreferrer">Slido öffnen ↗</a></section>
     <section class="presenter-panel"><div class="poll-topline"><h2>Antworten moderieren</h2><span id="presenter-total"></span></div><div id="presenter-answers"></div></section>
     <div class="presenter-footer"><button class="outline" id="presenter-logout">Abmelden</button><button class="outline" data-presenter-action="reset">Neue Runde (Antworten löschen)</button></div>
   </div>
@@ -152,26 +153,23 @@ Content-Type: text/html
 </template>
 <template id="predict-template">
 <section class="predict lab-pane">
-  <div class="eyebrow">PREDICT / VOTING</div>
-  <h1>Your verdict.</h1>
-  <p class="lead">Untersucht kittyhaben und MeowZon. Was werden die beiden Crawler finden?</p>
+  <h1>Deine Einschätzung.</h1>
+  <p class="lead">Was hast du bei der Untersuchung von kittyhaben und MeowZon herausgefunden?</p>
   <div id="native-poll" class="native-poll">
     <div class="poll-topline"><span id="poll-state" class="poll-state" data-status="waiting" role="status">Verbindung wird aufgebaut …</span><strong id="poll-count">– Antworten</strong></div>
-    <h2>Werden sich die beiden Crawler unterschiedlich verhalten?</h2>
-    <p>Wenn ja, warum?</p>
+    <p>Beantworte alle drei Fragen und sende deine Antworten gemeinsam ab.</p>
     <form id="poll-answer-form" hidden>
-      <label for="poll-answer">Eure Vermutung</label>
-      <textarea id="poll-answer" maxlength="600" required rows="4" placeholder="Ich vermute, dass …"></textarea>
-      <div class="poll-submit"><small>Ohne Namensangabe · max. 600 Zeichen</small><button class="primary" id="poll-send" type="submit">Antwort senden →</button></div>
+      <div class="poll-question-grid"><fieldset class="poll-question"><legend>Welche Website kann der OAI-SearchBot crawlen?</legend><div class="poll-options"><label class="poll-option"><input type="radio" name="oai" value="a" required><span>Nur kittyhaben</span></label><label class="poll-option"><input type="radio" name="oai" value="b" required><span>Nur MeowZon</span></label><label class="poll-option"><input type="radio" name="oai" value="c" required><span>Beide Websites</span></label><label class="poll-option"><input type="radio" name="oai" value="d" required><span>Keine der beiden</span></label></div></fieldset><fieldset class="poll-question"><legend>Welche Website kann der Googlebot crawlen?</legend><div class="poll-options"><label class="poll-option"><input type="radio" name="google" value="a" required><span>Nur kittyhaben</span></label><label class="poll-option"><input type="radio" name="google" value="b" required><span>Nur MeowZon</span></label><label class="poll-option"><input type="radio" name="google" value="c" required><span>Beide Websites</span></label><label class="poll-option"><input type="radio" name="google" value="d" required><span>Keine der beiden</span></label></div></fieldset></div>
+      <fieldset class="poll-question poll-text-question"><legend>Wenn ein Crawler eine Website nicht abruft: Was könnte der Grund dafür sein und woran erkennst du das?</legend>
+        <label for="poll-answer">Deine Begründung</label>
+        <textarea id="poll-answer" maxlength="590" required rows="4" placeholder="Ich vermute, dass …"></textarea>
+      </fieldset>
+      <div class="poll-submit"><small>Ohne Namensangabe · max. 590 Zeichen im Freitext</small><button class="primary" id="poll-send" type="submit">Alle Antworten senden →</button></div>
     </form>
     <p id="poll-feedback" role="status"></p><p id="poll-wait" role="status">Warte auf den Live-Status …</p>
-    <div id="poll-results" hidden><h3>The collective verdict.</h3><div id="poll-cards" class="poll-cards"></div></div>
+    <div id="poll-results" hidden><h3>Ergebnisse der Abstimmung</h3><div id="poll-charts" class="poll-question-grid"></div><h4>Eure Begründungen</h4><div id="poll-cards" class="poll-cards"></div></div>
     <p class="privacy-note">Teilnahme freiwillig. Bitte keine personenbezogenen Daten eingeben. Antworten werden in Supabase gespeichert und erst nach Freigabe angezeigt. <span id="poll-connection"></span></p>
   </div>
-  <details class="live" id="backup-poll"><summary>Slido-Backup (nur bei Bedarf)</summary>
-    <p>Alternativer externer Dienst: <a id="slido-external" href="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX" target="_blank" rel="noopener noreferrer">Slido in neuem Tab öffnen ↗</a></p>
-    <div id="poll-embed"><iframe id="slido-frame" title="CAT &amp; CRAWL — Backup-Abstimmung"></iframe></div>
-  </details>
   <div class="vote-footer"><p>Die Auflösung folgt in der Crawler-Simulation.</p><button class="primary" data-go="crawl">Zur Simulation →</button></div>
   <details class="live" id="local-practice"><summary>Selbstlernmodus (ohne Live-Abstimmung)</summary>
     <p>Welche der beiden Websites darf <strong>OAI-SearchBot</strong> abrufen?</p>
@@ -182,15 +180,19 @@ Content-Type: text/html
 </template>
 <template id="crawl-template">
 <section class="crawl lab-pane">
-  <div class="crawl-title"><div><div class="eyebrow">CRAWL / SIMULATION</div><h1>Follow the bot.</h1><p>Verfolge die Entscheidungen – Request für Request.</p></div><div class="bot-select"><label for="bot">USER AGENT</label><select id="bot"><option>OAI-SearchBot</option><option>Googlebot</option></select></div></div>
-  <div class="sim-top"><div class="stats"><div><small>WARTESCHLANGE</small><strong id="stat-queue">0</strong></div><div><small>HTML GELESEN</small><strong id="stat-read">0</strong></div><div><small>ÜBERSPRUNGEN</small><strong id="stat-block">0</strong></div></div><div class="step-number" id="step-number"></div></div>
+  <div class="crawl-title"><div><div class="eyebrow">CRAWL / SIMULATION</div><h1>Follow the bot.</h1><p>Verfolge die Entscheidungen – Request für Request.</p></div><div class="crawl-settings"><div class="bot-select"><label for="bot">USER AGENT</label><select id="bot"><option>OAI-SearchBot</option><option>Googlebot</option></select></div><label class="crawl-scope-option"><input id="crawl-subpages" type="checkbox"><span>Alle Unterseiten einschließen</span></label><p id="crawl-scope" class="crawl-scope" role="status">Demo · nur Startseiten</p></div></div>
+  <div class="sim-top"><div class="stats"><div><small>WARTESCHLANGE</small><strong id="stat-queue">0</strong></div><div><small>HTML GELESEN</small><strong id="stat-read">0</strong></div><div id="block-stat"><small>BLOCKIERT</small><strong id="stat-block">0</strong></div></div><div class="step-number" id="step-number"></div></div>
   <div class="progress-track"><div id="progress"></div></div>
+  <aside id="crawl-block-alert" class="crawl-block-alert" role="status" aria-live="polite" hidden>
+    <div class="crawl-block-symbol" aria-hidden="true">!</div>
+    <div class="crawl-block-copy"><strong id="crawl-block-title"></strong><p id="crawl-block-url"></p><p id="crawl-block-reason"></p></div>
+  </aside>
   <div class="sim-main">
     <div class="sim-column"><div class="panel-heading">URL QUEUE <span id="queue-count"></span></div><div id="queue" class="queue"></div><div class="panel-heading map-heading">DISCOVERY MAP</div><div id="map" class="map"></div></div>
     <div class="sim-center"><div class="panel-heading">CURRENT OPERATION <span id="phase" class="phase"></span></div><div id="operation" class="operation"></div><div class="panel-heading" id="code-heading">RESPONSE / SOURCE</div><pre id="code" class="code"></pre></div>
     <div class="sim-column"><div class="panel-heading">REQUEST LOG <span>LIVE</span></div><div id="log" class="log"></div></div>
   </div>
-  <div class="controls"><div class="transport"><button id="reset-sim" class="outline" title="Reset">↺</button><button id="prev" class="outline">← Zurück</button><button id="play" class="primary">▶ Abspielen</button><button id="next" class="outline">Weiter →</button><button id="end-sim" class="outline" title="Zum Ende springen">⏭</button></div><label class="speed-label">Tempo <select id="speed"><option value="2200">Langsam</option><option value="1250">Mittel</option><option value="650">Schnell</option><option value="180">Turbo</option></select></label></div>
+  <div class="controls"><div class="transport"><button id="reset-sim" class="outline" title="Reset">↺</button><button id="prev" class="outline">← Zurück</button><button id="play" class="primary" hidden>▶ Abspielen</button><button id="next" class="outline">Weiter →</button><button id="end-sim" class="outline" title="Zum Ende springen">⏭</button></div><div class="crawl-playback" role="group" aria-label="Wiedergabemodus"><span>Wiedergabe</span><div class="crawl-mode-options"><button type="button" class="outline" data-crawl-mode="manual" aria-pressed="true">Manuell</button><button type="button" class="outline" data-crawl-mode="slow" aria-pressed="false">Langsam</button><button type="button" class="outline" data-crawl-mode="fast" aria-pressed="false">Schnell</button></div></div></div>
   <div id="result" class="result" hidden></div>
   <details id="fix-panel" class="fix" hidden><summary>EXPERIMENT / robots.txt bearbeiten</summary><p>Ändere die Regel, ohne dabei den Googlebot zu sperren. Der nächste Crawl startet mit einem frischen, simulierten robots.txt-Cache.</p><label for="robots-editor">https://meowzon.com/robots.txt</label><textarea id="robots-editor" rows="8" spellcheck="false"></textarea><div class="actions"><button id="apply-fix" class="primary">Speichern & neu crawlen ↗</button><button id="restore" class="outline">Original wiederherstellen</button></div><p id="fix-status" role="status"></p></details>
 </section>
