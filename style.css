@@ -344,3 +344,52 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 #presenter-answers{display:grid;gap:10px;margin-top:14px}.presenter-response{display:flex;gap:16px;justify-content:space-between;align-items:center}.presenter-response p{min-width:0;flex:1}.presenter-response button{flex:none}.presenter-response.moderated{opacity:.62}
 .presenter-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.presenter-link{margin-left:auto}
 @media(max-width:700px){.poll-cards,.presenter-grid{grid-template-columns:1fr}.native-poll{padding:16px}.presenter-response{align-items:flex-start;flex-direction:column}.presenter-link{font-size:10px}.presenter-page{padding:20px 14px}}
+
+/* Combined ballot, V1.12 */
+.poll-question-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.poll-question{min-width:0;margin:0;padding:16px;border:1px solid #76583a;border-radius:10px}
+.poll-question legend{padding:0 6px;font-size:clamp(16px,1.8vw,20px);font-weight:750;color:#fae9c7;line-height:1.35}
+.poll-options{display:grid;gap:8px}
+.native-poll .poll-option{display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;border:1px solid #76583a;border-radius:7px;cursor:pointer;background:#211b16;font:15px/1.35 var(--head);color:#f5e1bc}
+.poll-option input{accent-color:#f4bd63;flex:none;width:17px;height:17px;margin:0}
+.native-poll .poll-option:has(input:checked){background:#493521;border-color:#f4bd63}
+.poll-text-question label{margin-top:0}
+.poll-chart{min-width:0;padding:15px;border:1px solid #76583a;border-radius:9px;background:#211b16}
+.poll-chart h4{font-size:17px;line-height:1.3;margin:0 0 6px;color:#fae9c7}
+.poll-chart-note{font:12px var(--mono);color:#c1ac8d;margin:0 0 14px}
+.poll-chart-row{margin:12px 0}
+.poll-chart-label{display:flex;gap:6px;align-items:baseline;justify-content:space-between;font-size:13px;color:#f5e1bc}
+.poll-chart-label strong{white-space:nowrap;font:12px var(--mono)}
+.poll-chart-track{height:8px;border-radius:5px;background:#493a2b;margin-top:6px;overflow:hidden}
+.poll-chart-track>div{height:100%;background:#f4bd63;border-radius:5px}
+#poll-results>h4{margin:20px 0 12px;font-size:19px}
+@media(max-width:700px){.poll-question-grid{grid-template-columns:1fr}}
+
+.crawl-playback{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.crawl-playback>span{font:11px var(--mono);color:var(--muted)}
+.crawl-mode-options{display:flex;gap:5px;flex-wrap:wrap}
+.crawl-mode-options button[aria-pressed="true"]{background:var(--amber);color:#292016;border-color:var(--amber);font-weight:700}
+
+.crawl-settings{display:grid;gap:8px;min-width:220px}
+.crawl-scope-option{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--pale);cursor:pointer}
+.crawl-scope-option input{width:16px;height:16px;accent-color:var(--amber);margin:0}
+.crawl-title .crawl-scope{font:11px/1.35 var(--mono);color:var(--muted);margin:0}
+
+/* Make denied HTML retrieval visually unmistakable in the teaching demo. */
+.crawl-block-alert{display:flex;align-items:flex-start;gap:14px;background:#561c23;border:2px solid #ff6b73;border-radius:10px;padding:14px 18px;margin:12px 0 16px;color:#ffe4e5;box-shadow:0 0 0 3px #ff5b621f}
+.crawl-block-symbol{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#ff646d;color:#391218;font-size:26px;font-weight:900}
+.crawl-block-copy{min-width:0}
+.crawl-block-copy strong{display:block;color:#ffb5b8;font-size:clamp(20px,2.4vw,27px);font-weight:900;line-height:1.15;letter-spacing:.025em}
+.crawl-block-copy p{margin:5px 0 0;line-height:1.45;overflow-wrap:anywhere}
+#crawl-block-url{font:700 14px/1.5 var(--mono);color:#fff1f1}
+#crawl-block-reason{font-size:15px}
+.crawl .stats>#block-stat.has-block{background:#561c23;border:2px solid #ff6b73}
+.crawl #block-stat.has-block small,.crawl #block-stat.has-block strong{color:#ffb5b8;font-weight:800}
+.crawl .operation.deny{background:#481d21;border:2px solid #ff6b73;border-radius:8px}
+.crawl .operation.deny h2,.crawl .operation.deny .op-icon{color:#ff9da3;font-weight:900}
+.crawl .operation.deny p,.crawl .operation.deny .op-url{color:#ffe1e2}
+.crawl .map-node.blocked{background:#561c23;color:#ffb5b8;border-left:3px solid #ff6b73;border-radius:4px;padding:7px;font-weight:800}
+.crawl .log-entry.deny{background:#561c23;color:#ffbabd;border-left:3px solid #ff6b73;padding:8px 6px;font-weight:800}
+.crawl .log-entry.deny b{color:#ffb5b8}
+.crawl.is-denied .line.hot{background:#9e303b65;border-left-color:#ff6b73;color:#ffe0e2}
+.crawl.is-denied .queue-item.current{background:#561c23;color:#ffb5b8;border-color:#ff6b73}
