@@ -8,9 +8,9 @@ Ein interaktives Lehrprojekt im Fach Computer Science, Studiengang Digital Busin
 
 ## Über das Projekt
 
-CAT & CRAWL vermittelt, wie Webcrawler Webseiten entdecken und abrufen, wie HTTP-Kommunikation funktioniert und welche Rolle die robots.txt spielt. Das Labor kombiniert eine Theorie-Einführung, zwei fiktive Katzenseiten, eine interaktive Untersuchung technischer Informationen, eine Crawler-Simulation, eine Abstimmung und einen optionalen Indexierungs-Selbstlernmodus.
+CAT & CRAWL vermittelt, wie Webcrawler Webseiten entdecken und abrufen, wie HTTP-Kommunikation funktioniert und welche Rolle die robots.txt spielt. Das Labor kombiniert eine Theorie-Einführung, zwei fiktive Katzenseiten, eine interaktive Untersuchung technischer Informationen, eine Crawler-Simulation, eine Abstimmung und zwei freiwillige Vertiefungsbereiche für Theorie und Indexierung.
 
-Die virtuellen Websites **kittyhaben** und **MeowZon** sind für dieses Lehrprojekt erfunden. Der Crawler-Simulator illustriert allgemeine Prinzipien am Beispiel von OAI-SearchBot und Googlebot. Der Bonus-Bereich zeigt ein eigenständiges, vereinfachtes Modell der Google-Indexierung. Die Investigation kann eigenständig gelöst werden; die Readme nimmt die Lösung bewusst nicht vorweg.
+Die virtuellen Websites **kittyhaben** und **MeowZon** sind für dieses Lehrprojekt erfunden. Der Crawler-Simulator illustriert allgemeine Prinzipien am Beispiel von OAI-SearchBot und Googlebot. Die Bonus-Bereiche vertiefen Theorie und ein vereinfachtes Modell der Google-Indexierung. Die Investigation kann eigenständig gelöst werden; die Readme nimmt die Lösung bewusst nicht vorweg.
 
 ## Technische Umsetzung
 

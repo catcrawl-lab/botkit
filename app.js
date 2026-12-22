@@ -137,7 +137,7 @@ function renderCode(id,src,highlight=[]){const el=$(id);if(!el)return;el.innerHT
 // The public client can read only the presentation phase. Write access remains in the Supabase dashboard.
 const PHASE_URL='https://usnyckggmvnsninjoiwl.supabase.co/rest/v1/presentation_control?id=eq.1&select=phase';
 const PHASE_KEY='sb_publishable_zCDUwcofKu2FOKusw4BLGw_ZGx-4F8a';
-const TAB_PHASE={theory:1,kitty:2,meow:2,predict:2,crawl:2,indexing:3};
+const TAB_PHASE={theory:1,kitty:2,meow:2,predict:2,crawl:2,detail:3,indexing:3};
 const localPreview=location.protocol==='file:'&&!new URLSearchParams(location.search).has('live');
 let currentPhase=localPreview?3:1,phaseConnected=false,phasePending=!localPreview,firstPhaseResponse=true,phaseTimer=null;
 const canOpen=(tab,phase=currentPhase)=>Boolean(TAB_PHASE[tab])&&phase>=TAB_PHASE[tab];

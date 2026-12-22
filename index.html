@@ -22,7 +22,8 @@
     <button role="tab" data-tab="meow"><span class="tab-icon meow-icon">✳</span> MeowZon</button>
     <button role="tab" data-tab="predict"><span class="tab-icon">◉</span> Predict</button>
     <button role="tab" data-tab="crawl"><span class="tab-icon">▣</span> Crawl</button>
-    <button role="tab" data-tab="indexing" class="bonus-tab"><span class="tab-icon">▤</span> <small>Bonus ·</small> Indexing</button>
+    <button role="tab" data-tab="detail" class="bonus-tab"><span class="tab-icon">▧</span> <small>Bonus 1 ·</small> Theory Detail</button>
+    <button role="tab" data-tab="indexing" class="bonus-tab"><span class="tab-icon">▤</span> <small>Bonus 2 ·</small> Indexing</button>
   </nav>
   <div class="addressbar">
     <button id="back" title="Zurück" aria-label="Zurück">←</button><button id="forward" title="Vorwärts" aria-label="Vorwärts">→</button><button id="reload" title="Seite neu laden" aria-label="Seite neu laden">⟳</button>
@@ -37,11 +38,29 @@
 <aside id="disclaimer-info" class="privacy-info" hidden><h2>Projekt-Disclaimer</h2><p>CAT &amp; CRAWL ist ein nichtkommerzielles studentisches Lehrprojekt im Rahmen von Computer Science, Digital Business, FH Wien der WKW (Gruppe 12). <strong>Konzept &amp; Idee:</strong> Simon Almássy, Julia Geiter, Miriam Baumgartner. kittyhaben und MeowZon sind fiktive Websites. Katzen, Anzeigen, Produkte, Preise und Bilder dienen ausschließlich der Veranschaulichung. Es werden keine echten Bestellungen, Zahlungen, Kontaktanfragen oder Crawl-Requests an die simulierten Domains übermittelt.</p><p>Der Crawler und die Indexierung sind vereinfachte Lernmodelle, keine echten Implementierungen von Googlebot oder OAI-SearchBot. Es besteht keine Verbindung zu den genannten Suchanbietern oder zu etwaigen realen Websites. Die Bilder sind KI-generiert; die Konzeption und technische Umsetzung wurden durch ChatGPT unterstützt.</p><p><a href="https://github.com/catcrawl-lab/botkit/blob/main/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">Vollständiger Projekt-Disclaimer</a></p></aside>
 <aside id="privacy-info" class="privacy-info" hidden><h2>Datenschutz · Lehrprojekt</h2><p>Diese Website ist ein Lehrprojekt. Die beiden Katzenseiten und der Crawler sind reine Simulationen. Es werden keine echten Bestellungen oder Kontaktanfragen übermittelt. Die lokale Vorhersage wird nur im Browser gespeichert. GitHub Pages protokolliert technische Zugriffsdaten; externe Schriftarten können von Google geladen werden. Beim Aufruf der veröffentlichten Anwendung wird der Freigabestatus über Supabase (Region EU) abgerufen. Dabei werden technisch notwendige Verbindungsdaten übertragen. Die Live-Abstimmung verwendet Slido, das beim Öffnen des Predict-Tabs geladen wird. Bitte keine persönlichen Angaben in Antworten eingeben. Eine vollständig anonyme oder cookie-freie Nutzung sämtlicher externer Dienste wird nicht zugesichert.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub-Datenschutz</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google-Datenschutz</a> · <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase-Datenschutz</a> · <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido-Datenschutz</a></p></aside>
 <template id="theory-template">
-<section class="theory">
+<section class="theory theory-brief">
   <div class="hero">
-    <div class="hero-content"><div class="eyebrow"><span class="signal amber"></span> INTERACTIVE INVESTIGATION</div><h1>Who can<br>crawl the <em>web?</em></h1><p>Zwei Katzenseiten. Zwei Webcrawler. Findet heraus, welche Inhalte sie entdecken und wie sie dabei vorgehen.</p><div class="actions"><button class="primary" data-go="kitty">Investigation starten <span>↗</span></button><button class="outline" data-go="crawl">Zum Simulator</button></div></div>
+    <div class="hero-content"><div class="eyebrow"><span class="signal amber"></span> INTERACTIVE INVESTIGATION</div><h1>Who can<br>crawl the <em>web?</em></h1><p>Zwei Katzenseiten. Zwei Webcrawler. Findet heraus, welche Inhalte sie entdecken und wie sie dabei vorgehen.</p><div class="actions"><button class="primary" data-go="kitty">Investigation starten <span>↗</span></button></div></div>
     <div class="hero-art" aria-hidden="true"><div class="radar"><div class="radar-sweep"></div><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-cross"></div><span class="radar-center">⌁</span><span class="cat-signal green b1"><i></i></span><span class="cat-signal red b2"><i></i></span><span class="cat-signal green b3"><i></i></span><span class="cat-signal red b4"><i></i></span></div><div class="art-label">WEB SCAN / STANDBY<span>● ● ●</span></div></div>
   </div>
+
+  <div class="brief-definition"><h2>Was macht ein Webcrawler?</h2><p>Ein automatisiertes Programm, das Webseiten abruft, Inhalte liest und neue URLs entdeckt.</p></div>
+  <div class="theory-grid brief-process">
+    <article><span class="minor">01 / DISCOVER</span><h2>URLs entdecken</h2><p>Bekannte Adressen und Links sammeln.</p></article>
+    <article><span class="minor">02 / CHECK</span><h2>Regeln prüfen</h2><p>URL auswählen und die robots.txt des Hosts prüfen.</p></article>
+    <article><span class="minor">03 / FETCH</span><h2>HTML abrufen</h2><p>Erlaubte Webseiten per HTTP anfragen.</p></article>
+    <article><span class="minor">04 / REPEAT</span><h2>Links verfolgen</h2><p>Neue URLs in die Warteschlange aufnehmen.</p></article>
+  </div>
+  <div class="brief-panels">
+    <article class="theory-panel"><h2>Zwei Crawler, zwei Aufgaben</h2><div class="brief-bots"><div><strong>Googlebot</strong><small>Webseiten für Google Search entdecken.</small></div><div><strong>OAI-SearchBot</strong><small>Webquellen für ChatGPT Search erschließen.</small></div></div><p>Davon getrennt: GPTBot für KI-Training.</p></article>
+    <article class="theory-panel"><h2>HTTP: Anfrage &amp; Antwort</h2><div class="brief-http"><strong>Crawler</strong><div><span>GET /robots.txt →</span><span>← HTTP Response</span></div><strong>Server</strong></div><p>Der Crawler startet den Request, sobald er eine URL abrufen will. Der Server liefert eine Antwort, z. B. Regeln oder HTML. Die <code>robots.txt</code> steuert, welche Abrufe ein regelkonformer Bot vornehmen darf.</p></article>
+  </div>
+  <div class="brief-footer"><p>Crawling ist nicht dasselbe wie Indexierung oder Ranking.</p><button class="outline" data-go="detail">Bonus 1 · Theory Detail</button></div>
+</section>
+</template>
+<template id="detail-template">
+<section class="theory theory-detail">
+  <header class="detail-intro"><div class="eyebrow">BONUS 1 / THEORY DETAIL</div><h1>Understand the web.</h1><p>Die technischen Grundlagen ausführlicher erklärt: Crawler, HTTP, robots.txt und Suchsysteme.</p><button class="outline" data-go="theory">← Zur kompakten Theory</button></header>
   <section class="theory-section">
     <div class="theory-section-heading"><h2>Was ist ein Webcrawler?</h2><p>Ein automatisiertes Programm, auch Spider oder Bot genannt. Es ruft Webseiten ab, liest deren Inhalte und entdeckt neue Adressen. Anders als ein Mensch muss es nicht auf jede Seite klicken. Der Betreiber legt fest, welche Daten es sammelt und wozu sie verwendet werden.</p></div>
     <div class="theory-grid">
@@ -89,7 +108,7 @@ Content-Type: text/html
     <div class="theory-section-heading"><h2>Vom Crawl zum Suchergebnis</h2><p>Am Beispiel von Google: Der Crawler sammelt die Inhalte. Andere Teile des Suchsystems analysieren sie und entscheiden, ob sie in den Suchindex aufgenommen werden und wann sie als Ergebnis erscheinen.</p></div>
     <div class="search-flow"><div><strong>Crawling</strong><small>URLs entdecken und Inhalte abrufen</small></div><i>→</i><div><strong>Indexierung</strong><small>Inhalte verarbeiten und speichern</small></div><i>→</i><div><strong>Ranking</strong><small>Bei einer Suchanfrage passende Ergebnisse auswählen und sortieren</small></div></div>
     <p class="theory-footnote">Ein erfolgreicher Crawl garantiert weder Indexierung noch Sichtbarkeit bei einer konkreten Suche. Das Bonus-Labor vertieft diesen Prozess ausschließlich am Beispiel Google.</p>
-    <div class="actions"><button class="primary" data-go="kitty">Jetzt selbst untersuchen →</button><button class="outline" data-go="indexing">Bonus · Indexing</button></div>
+    <div class="actions"><button class="primary" data-go="kitty">Jetzt selbst untersuchen →</button><button class="outline" data-go="indexing">Bonus 2 · Indexing</button></div>
   </section>
   <details class="sources"><summary>Quellen & Modellgrenzen</summary><p>Die Demo verwendet fiktive Hosts und ein vereinfachtes, deterministisches Modell des Robots Exclusion Protocol. Reale Bots können andere Discovery-Strategien, Caches, Rendering und Zeitpläne verwenden. Eine Änderung wird im Labor sofort wirksam; in der Realität kann die Anpassung verzögert erfolgen.</p><a href="https://developers.openai.com/api/docs/bots" target="_blank" rel="noopener">OpenAI: Crawlers</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro" target="_blank" rel="noopener">Google: robots.txt</a> · <a href="https://www.rfc-editor.org/rfc/rfc9309" target="_blank" rel="noopener">RFC 9309</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener">MDN: HTTP</a> · <a href="https://developers.google.com/search/docs/fundamentals/how-search-works" target="_blank" rel="noopener">Google: Suchprozess</a> · <a href="https://www.bing.com/webmasters/help/help/which-crawlers-does-bing-use-8c184ec0" target="_blank" rel="noopener">Bing: Crawlers</a> · <a href="https://ahrefs.com/robot" target="_blank" rel="noopener">Ahrefs: Bots</a></details>
 </section>
@@ -130,7 +149,7 @@ Content-Type: text/html
 
 <template id="indexing-template">
 <section class="crawl lab-pane indexing">
-  <div class="crawl-title"><div><div class="eyebrow">DEEP DIVE / SELBSTLERNEN · OPTIONAL</div><h1>Inside the index.</h1><p>Wie Google aus Webseiten Suchergebnisse macht. Nur für Interessierte – nicht Teil der 10-Minuten-Präsentation.</p></div><div class="index-engine">◈ GOOGLE SEARCH<br><small>VEREINFACHTES LERNMODELL</small></div></div>
+  <div class="crawl-title"><div><div class="eyebrow">BONUS 2 / INDEXING · SELBSTLERNEN</div><h1>Inside the index.</h1><p>Wie Google aus Webseiten Suchergebnisse macht. Freiwillige Vertiefung zum Selbstlernen.</p></div><div class="index-engine">◈ GOOGLE SEARCH<br><small>VEREINFACHTES LERNMODELL</small></div></div>
   <div class="index-pipeline">
     <article><span>01 / CRAWL</span><h2>HTML abrufen</h2><p>Googlebot liefert Dokumente und Statuscodes.</p></article>
     <article><span>02 / PROCESS</span><h2>Inhalte analysieren</h2><p>Google verarbeitet Text, Titel, Bilder und weitere Signale; ähnliche Seiten können gruppiert werden.</p></article>
