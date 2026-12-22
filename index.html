@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAT & CRAWL — The Web Investigation Lab</title>
 <meta name="description" content="Interaktives Webcrawler-Lernlabor der Gruppe 12, Digital Business.">
-<link rel="stylesheet" href="style.css?v=1.7">
-<script src="app.js?v=1.7" defer></script>
+<link rel="stylesheet" href="style.css?v=1.10">
+<script src="app.js?v=1.10" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -36,7 +36,35 @@
 </div>
 <footer class="footer"><span>COMPUTER SCIENCE · DIGITAL BUSINESS · GRUPPE 12<br>KONZEPT &amp; IDEE: Simon Almássy · Julia Geiter · Miriam Baumgartner</span><span>SIMULIERTE WEBSITES · KEINE REALEN KÄUFE ODER CRAWL-REQUESTS</span><div class="footer-links"><a href="https://github.com/catcrawl-lab/botkit#readme" target="_blank" rel="noopener noreferrer">README</a><button id="disclaimer-toggle" type="button" class="quiet" aria-expanded="false" aria-controls="disclaimer-info">Disclaimer</button><button id="privacy-toggle" type="button" class="quiet" aria-expanded="false" aria-controls="privacy-info">Datenschutz</button></div></footer>
 <aside id="disclaimer-info" class="privacy-info" hidden><h2>Projekt-Disclaimer</h2><p>CAT &amp; CRAWL ist ein nichtkommerzielles studentisches Lehrprojekt im Rahmen von Computer Science, Digital Business, FH Wien der WKW (Gruppe 12). <strong>Konzept &amp; Idee:</strong> Simon Almássy, Julia Geiter, Miriam Baumgartner. kittyhaben und MeowZon sind fiktive Websites. Katzen, Anzeigen, Produkte, Preise und Bilder dienen ausschließlich der Veranschaulichung. Es werden keine echten Bestellungen, Zahlungen, Kontaktanfragen oder Crawl-Requests an die simulierten Domains übermittelt.</p><p>Der Crawler und die Indexierung sind vereinfachte Lernmodelle, keine echten Implementierungen von Googlebot oder OAI-SearchBot. Es besteht keine Verbindung zu den genannten Suchanbietern oder zu etwaigen realen Websites. Die Bilder sind KI-generiert; die Konzeption und technische Umsetzung wurden durch ChatGPT unterstützt.</p><p><a href="https://github.com/catcrawl-lab/botkit/blob/main/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">Vollständiger Projekt-Disclaimer</a></p></aside>
-<aside id="privacy-info" class="privacy-info" hidden><h2>Datenschutz · Lehrprojekt</h2><p>Diese Website ist ein Lehrprojekt. Die beiden Katzenseiten und der Crawler sind reine Simulationen. Es werden keine echten Bestellungen oder Kontaktanfragen übermittelt. Die lokale Vorhersage wird nur im Browser gespeichert. GitHub Pages protokolliert technische Zugriffsdaten; externe Schriftarten können von Google geladen werden. Beim Aufruf der veröffentlichten Anwendung wird der Freigabestatus über Supabase (Region EU) abgerufen. Dabei werden technisch notwendige Verbindungsdaten übertragen. Die Live-Abstimmung verwendet Slido, das beim Öffnen des Predict-Tabs geladen wird. Bitte keine persönlichen Angaben in Antworten eingeben. Eine vollständig anonyme oder cookie-freie Nutzung sämtlicher externer Dienste wird nicht zugesichert.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub-Datenschutz</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google-Datenschutz</a> · <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase-Datenschutz</a> · <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido-Datenschutz</a></p></aside>
+<aside id="privacy-info" class="privacy-info" hidden><h2>Datenschutz · Lehrprojekt</h2><p>Diese Website ist ein Lehrprojekt. Die beiden Katzenseiten und der Crawler sind reine Simulationen. Es werden keine echten Bestellungen oder Kontaktanfragen übermittelt. Die lokale Vorhersage wird nur im Browser gespeichert. GitHub Pages protokolliert technische Zugriffsdaten; externe Schriftarten können von Google geladen werden. Beim Aufruf der veröffentlichten Anwendung wird der Freigabestatus über Supabase (Region EU) abgerufen. Dabei werden technisch notwendige Verbindungsdaten übertragen. Die Live-Abstimmung speichert Freitextantworten und eine zufällige Browserkennung bei Supabase (Region EU laut Projektkonfiguration). Nur nach zentraler Freigabe werden nicht ausgeblendete Antworten angezeigt. Die Präsentationsleitung kann Antworten moderieren und löschen. Slido wird nur beim Öffnen des optionalen Backups geladen. Bitte keine persönlichen Angaben in Antworten eingeben. Eine vollständig anonyme oder cookie-freie Nutzung sämtlicher externer Dienste wird nicht zugesichert.</p><p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub-Datenschutz</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google-Datenschutz</a> · <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase-Datenschutz</a> · <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido-Datenschutz</a></p></aside>
+<template id="presenter-template">
+<main class="presenter-page">
+  <header class="presenter-header"><a class="brand" href="#theory">CAT&amp;CRAWL</a><a href="#theory" class="outline" target="_blank" rel="noopener">Lab öffnen ↗</a></header>
+  <div class="eyebrow">PRESENTER CONTROL</div><h1>Mission control.</h1>
+  <p id="presenter-notice" role="status" class="presenter-notice"></p>
+  <form id="presenter-login" class="presenter-panel">
+    <h2>Presenter anmelden</h2><label for="presenter-email">E-Mail</label><input id="presenter-email" type="email" autocomplete="username" required>
+    <label for="presenter-password">Passwort</label><input type="password" id="presenter-password" autocomplete="current-password" required>
+    <button id="presenter-signin" class="primary" type="submit">Anmelden →</button>
+    <p class="privacy-note">Zugriff nur für freigeschaltete Supabase-Auth-Konten.</p>
+  </form>
+  <div id="presenter-console" hidden>
+    <div class="presenter-grid">
+      <section class="presenter-panel"><h2>Tab-Freigabe <span id="presenter-phase"></span></h2>
+       <button class="outline control-button" data-presenter-action="phase" data-value="1">1 · Theory</button>
+       <button class="outline control-button" data-presenter-action="phase" data-value="2">2 · Investigation, Predict &amp; Crawl</button>
+       <button class="outline control-button" data-presenter-action="phase" data-value="3">3 · Alle Tabs</button>
+      </section>
+      <section class="presenter-panel"><h2>Live-Abstimmung</h2><p id="presenter-poll-status"></p>
+        <div class="presenter-buttons"><button class="outline control-button" data-presenter-action="status" data-value="waiting">Warten</button><button class="outline control-button" data-presenter-action="status" data-value="open">Öffnen</button><button class="outline control-button" data-presenter-action="status" data-value="closed">Schließen</button><button class="outline control-button" data-presenter-action="status" data-value="reveal">Reveal</button></div>
+      </section>
+    </div>
+    <section class="presenter-panel"><div class="poll-topline"><h2>Antworten moderieren</h2><span id="presenter-total"></span></div><div id="presenter-answers"></div></section>
+    <div class="presenter-footer"><button class="outline" id="presenter-logout">Abmelden</button><button class="outline" data-presenter-action="reset">Neue Runde (Antworten löschen)</button></div>
+  </div>
+</main>
+</template>
+
 <template id="theory-template">
 <section class="theory theory-brief">
   <div class="hero">
@@ -55,6 +83,15 @@
     <article class="theory-panel"><h2>Zwei Crawler, zwei Aufgaben</h2><div class="brief-bots"><div><strong>Googlebot</strong><small>Webseiten für Google Search entdecken.</small></div><div><strong>OAI-SearchBot</strong><small>Webquellen für ChatGPT Search erschließen.</small></div></div><p>Davon getrennt: GPTBot für KI-Training.</p></article>
     <article class="theory-panel"><h2>HTTP: Anfrage &amp; Antwort</h2><div class="brief-http"><strong>Crawler</strong><div><span>GET /robots.txt →</span><span>← HTTP Response</span></div><strong>Server</strong></div><p>Der Crawler startet den Request, sobald er eine URL abrufen will. Der Server liefert eine Antwort, z. B. Regeln oder HTML. Die <code>robots.txt</code> steuert, welche Abrufe ein regelkonformer Bot vornehmen darf.</p></article>
   </div>
+  <article class="theory-panel investigation-checklist">
+    <h2>Checkliste für die Investigation</h2>
+    <ul>
+      <li>Beide Websites und ihre Unterseiten erkunden.</li>
+      <li>Technische Informationen mit Inspect untersuchen.</li>
+      <li>Googlebot und OAI-SearchBot vergleichen.</li>
+      <li>Eine begründete Vermutung für die Abstimmung formulieren.</li>
+    </ul>
+  </article>
   <div class="brief-footer"><p>Crawling ist nicht dasselbe wie Indexierung oder Ranking.</p><button class="outline" data-go="detail">Bonus 1 · Theory Detail</button></div>
 </section>
 </template>
@@ -118,11 +155,23 @@ Content-Type: text/html
   <div class="eyebrow">PREDICT / VOTING</div>
   <h1>Your verdict.</h1>
   <p class="lead">Untersucht kittyhaben und MeowZon. Was werden die beiden Crawler finden?</p>
-  <div class="live-poll embedded-poll">
-    <div class="poll-topline"><h2>Live-Abstimmung</h2><a id="slido-external" href="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX" target="_blank" rel="noopener noreferrer">Alternativ in neuem Tab öffnen ↗</a></div>
-    <p class="privacy-note">Teilnahme freiwillig und ohne Namensangabe. Bitte keine personenbezogenen Daten im Freitext eingeben. Beim Öffnen dieses Tabs wird der externe Dienst <a href="https://www.slido.com/privacy" target="_blank" rel="noopener noreferrer">Slido</a> geladen.</p>
-    <div id="poll-embed"><iframe id="slido-frame" title="CAT &amp; CRAWL — Live-Abstimmung über Slido" src="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX"></iframe></div>
+  <div id="native-poll" class="native-poll">
+    <div class="poll-topline"><span id="poll-state" class="poll-state" data-status="waiting" role="status">Verbindung wird aufgebaut …</span><strong id="poll-count">– Antworten</strong></div>
+    <h2>Werden sich die beiden Crawler unterschiedlich verhalten?</h2>
+    <p>Wenn ja, warum?</p>
+    <form id="poll-answer-form" hidden>
+      <label for="poll-answer">Eure Vermutung</label>
+      <textarea id="poll-answer" maxlength="600" required rows="4" placeholder="Ich vermute, dass …"></textarea>
+      <div class="poll-submit"><small>Ohne Namensangabe · max. 600 Zeichen</small><button class="primary" id="poll-send" type="submit">Antwort senden →</button></div>
+    </form>
+    <p id="poll-feedback" role="status"></p><p id="poll-wait" role="status">Warte auf den Live-Status …</p>
+    <div id="poll-results" hidden><h3>The collective verdict.</h3><div id="poll-cards" class="poll-cards"></div></div>
+    <p class="privacy-note">Teilnahme freiwillig. Bitte keine personenbezogenen Daten eingeben. Antworten werden in Supabase gespeichert und erst nach Freigabe angezeigt. <span id="poll-connection"></span></p>
   </div>
+  <details class="live" id="backup-poll"><summary>Slido-Backup (nur bei Bedarf)</summary>
+    <p>Alternativer externer Dienst: <a id="slido-external" href="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX" target="_blank" rel="noopener noreferrer">Slido in neuem Tab öffnen ↗</a></p>
+    <div id="poll-embed"><iframe id="slido-frame" title="CAT &amp; CRAWL — Backup-Abstimmung"></iframe></div>
+  </details>
   <div class="vote-footer"><p>Die Auflösung folgt in der Crawler-Simulation.</p><button class="primary" data-go="crawl">Zur Simulation →</button></div>
   <details class="live" id="local-practice"><summary>Selbstlernmodus (ohne Live-Abstimmung)</summary>
     <p>Welche der beiden Websites darf <strong>OAI-SearchBot</strong> abrufen?</p>
