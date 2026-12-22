@@ -145,3 +145,55 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 .cat-whiskers.left:after{left:0;transform:rotate(-17deg)}
 .cat-whiskers.right{right:0;transform:rotate(-8deg)}
 .cat-whiskers.right:after{right:0;transform:rotate(17deg)}
+
+/* Optional indexing lab — same terminal workspace as Crawl. */
+.tabs button.bonus-tab{margin-left:10px;border-left:1px dashed #846846}
+.tabs button.bonus-tab small{font:inherit;color:#b9ad91}
+.tabs button[data-tab=indexing][aria-selected=true]{box-shadow:inset 0 2px #d8e335}
+.index-engine{font:700 13px/1.65 var(--mono);color:#d8e335;border:1px solid #6c7332;padding:13px;border-radius:8px;white-space:nowrap;align-self:flex-start}
+.index-engine small{font-size:9px;color:var(--muted)}
+.index-pipeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}
+.index-pipeline article,.index-notes article{border:1px solid #514c30;border-radius:8px;background:#28271d;padding:15px}
+.index-pipeline article span{font:11px var(--mono);color:#d8e335}
+.index-pipeline h2{font-size:23px;margin:9px 0 6px}
+.index-pipeline p,.index-notes p{font-size:15px;line-height:1.45;color:#d4c9ac;margin:0}
+.index-workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}
+.index-workbench>div{min-width:0}
+.index-help{font-size:14px;line-height:1.45;color:var(--muted);margin:12px 0}
+.index-docs{display:grid;gap:7px}
+.index-document{display:grid;grid-template-columns:1fr auto;text-align:left;gap:5px 8px;padding:10px;background:#191a14;border:1px solid #46482e;border-radius:6px;color:var(--pale);font:12px/1.3 var(--mono);width:100%}
+.index-document[aria-pressed=true]{border-color:#d8e335;background:#30321e}
+.index-document small{grid-column:1/-1;color:var(--muted);overflow-wrap:anywhere;font-size:10px}
+.index-document .doc-status{font-size:10px;align-self:start;color:var(--muted)}
+.index-document .doc-status.good{color:#99d9a5}
+.index-document .doc-status.bad{color:#f5998c}
+.index-options{display:grid;gap:10px;margin:16px 0;font-size:14px;color:var(--pale)}
+.index-options label{display:flex;align-items:center;gap:7px;line-height:1.35;flex-wrap:wrap}
+.index-options input{accent-color:#d8e335;flex:none}
+.index-source,.index-terms,.index-results{background:#12150f;border:1px solid #43482c;border-radius:6px;padding:12px;min-height:110px;margin:10px 0 15px;overflow-wrap:anywhere;color:#d8e5bb;font-size:14px;line-height:1.45}
+.index-source pre{white-space:pre-wrap;font:11px/1.6 var(--mono);margin:8px 0;color:#d6e5ad}
+.index-source p,.index-terms p,.index-results p{margin:5px 0 10px}
+.index-terms{max-height:300px;overflow:auto}
+.index-term{display:grid;grid-template-columns:minmax(65px,.8fr) 1.7fr;gap:8px;padding:6px 0;border-bottom:1px solid #303824;font:11px/1.4 var(--mono)}
+.index-term b{color:#d8e335}
+.indexing form{margin:0}
+.indexing input{min-width:0}
+.index-search{display:flex;gap:6px;margin:7px 0}
+.index-search input{min-width:0;width:100%;background:#15180f;border:1px solid #6a713b;color:var(--pale);border-radius:5px;padding:10px}
+.index-search button{padding:9px 15px}
+.index-suggestions{display:flex;flex-wrap:wrap;gap:5px}
+.index-suggestions button{font:11px var(--mono);color:#d8e335;background:#272b19;border:1px solid #545b2b;border-radius:5px;padding:6px}
+.index-result{padding:11px 0;border-bottom:1px solid #41472e}
+.index-result:last-child{border-bottom:0}
+.index-result strong{display:block;color:#e5efb9;font-size:17px}
+.index-result small{display:block;color:#a7ad7f;font:10px/1.4 var(--mono);overflow-wrap:anywhere}
+.index-result p{font-size:13px}
+.index-notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.index-notes h2{font-size:22px;margin:0 0 8px}
+@media(max-width:1100px){.index-workbench{grid-template-columns:1fr 1.25fr}.index-workbench>.sim-column:last-child{grid-column:1/-1}}
+@media(max-width:760px){.index-pipeline{grid-template-columns:1fr 1fr}.index-workbench,.index-notes{grid-template-columns:1fr}.index-engine{white-space:normal}.index-workbench>.sim-column:last-child{grid-column:auto}.index-options label{display:block}}
+
+.index-workbench>.sim-column,.index-workbench>.sim-center{padding:12px}
+.index-workbench .panel-heading{margin:-12px -12px 12px}
+.index-workbench .panel-heading:not(:first-child){margin-top:16px}
+.index-workbench .actions{flex-wrap:wrap}

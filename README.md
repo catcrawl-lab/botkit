@@ -41,3 +41,5 @@ Version 0.5: Zwölf Katzenprofile inklusive fünf neuer Straßenkatzen, sechs Ra
 Version 0.6: Neutraler Theorie-Einstieg ohne vorweggenommene Lösung; zusätzliche Erklärung zu HTTP, User-Agent, Crawling, Indexierung und Ranking. Realistisch dargestellte virtuelle URLs (.at/.com); der Experimentbereich wird erst nach Abschluss eines Crawls freigeschaltet.
 
 Version 0.7: Neues, vereinfachtes Katzenlogo im orangefarbenen Labor-Header.
+
+Version 0.8: Freiwilliger Indexing-Bonus im Stil der Crawl-Simulation. Google-bezogenes Lernmodell mit fünf Beispieldokumenten, noindex/Crawl-Sperre, invertiertem Wortindex und einfacher Suchtreffer-Sortierung. Unabhängig vom Haupt-Experiment. Quellen: [Google Search: Funktionsweise](https://developers.google.com/search/docs/fundamentals/how-search-works), [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing).

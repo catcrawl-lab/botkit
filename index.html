@@ -21,6 +21,7 @@
     <button role="tab" data-tab="meow"><span class="tab-icon meow-icon">✳</span> MeowZon</button>
     <button role="tab" data-tab="predict"><span class="tab-icon">◉</span> Predict</button>
     <button role="tab" data-tab="crawl"><span class="tab-icon">▣</span> Crawl</button>
+    <button role="tab" data-tab="indexing" class="bonus-tab"><span class="tab-icon">▤</span> Indexing <small>· Bonus</small></button>
   </nav>
   <div class="addressbar">
     <button id="back" title="Zurück" aria-label="Zurück">←</button><button id="forward" title="Vorwärts" aria-label="Vorwärts">→</button><button id="reload" title="Seite neu laden" aria-label="Seite neu laden">⟳</button>
@@ -82,6 +83,28 @@
   <div class="controls"><div class="transport"><button id="reset-sim" class="outline" title="Reset">↺</button><button id="prev" class="outline">← Zurück</button><button id="play" class="primary">▶ Abspielen</button><button id="next" class="outline">Weiter →</button><button id="end-sim" class="outline" title="Zum Ende springen">⏭</button></div><label class="speed-label">Tempo <select id="speed"><option value="2200">Langsam</option><option value="1250">Mittel</option><option value="650">Schnell</option><option value="180">Turbo</option></select></label></div>
   <div id="result" class="result" hidden></div>
   <details id="fix-panel" class="fix" hidden><summary>EXPERIMENT / robots.txt bearbeiten</summary><p>Ändere die Regel, ohne dabei den Googlebot zu sperren. Der nächste Crawl startet mit einem frischen, simulierten robots.txt-Cache.</p><label for="robots-editor">https://meowzon.com/robots.txt</label><textarea id="robots-editor" rows="8" spellcheck="false"></textarea><div class="actions"><button id="apply-fix" class="primary">Speichern & neu crawlen ↗</button><button id="restore" class="outline">Original wiederherstellen</button></div><p id="fix-status" role="status"></p></details>
+</section>
+</template>
+
+<template id="indexing-template">
+<section class="crawl lab-pane indexing">
+  <div class="crawl-title"><div><div class="eyebrow">DEEP DIVE / SELBSTLERNEN · OPTIONAL</div><h1>Inside the index.</h1><p>Wie Google aus Webseiten Suchergebnisse macht. Nur für Interessierte – nicht Teil der 10-Minuten-Präsentation.</p></div><div class="index-engine">◈ GOOGLE SEARCH<br><small>VEREINFACHTES LERNMODELL</small></div></div>
+  <div class="index-pipeline">
+    <article><span>01 / CRAWL</span><h2>HTML abrufen</h2><p>Googlebot liefert Dokumente und Statuscodes.</p></article>
+    <article><span>02 / PROCESS</span><h2>Inhalte analysieren</h2><p>Google verarbeitet Text, Titel, Bilder und weitere Signale; ähnliche Seiten können gruppiert werden.</p></article>
+    <article><span>03 / INDEX</span><h2>Index erstellen</h2><p>Ausgewählte Informationen werden für spätere Suchanfragen gespeichert.</p></article>
+    <article><span>04 / SERVE</span><h2>Treffer auswählen</h2><p>Zur Suchanfrage passende Dokumente werden ausgewählt und geordnet.</p></article>
+  </div>
+  <div class="index-workbench">
+    <div class="sim-column"><div class="panel-heading">DOCUMENT QUEUE <span>GOOGLEBOT</span></div><p class="index-help">Fünf bekannte URLs aus unseren Katzenseiten. Unabhängige Beispielregeln, keine Änderung am Crawl-Experiment.</p><div id="idx-docs" class="index-docs"></div><div class="index-options"><label><input id="idx-noindex" type="checkbox" checked> <code>noindex</code> für Designer-Karton</label><label><input id="idx-block" type="checkbox" checked> Abruf von Pixel per robots.txt sperren</label></div><div class="actions"><button id="idx-build" class="primary">▶ Index erstellen</button><button id="idx-reset" class="outline">↺ Reset</button></div></div>
+    <div class="sim-center"><div class="panel-heading">PROCESSING / DOCUMENT SOURCE</div><div id="idx-source" class="index-source"><p>Wähle ein Dokument, um seine Verarbeitung zu untersuchen.</p></div><div class="panel-heading">INVERTED INDEX <span id="idx-count">0 DOKUMENTE</span></div><div id="idx-terms" class="index-terms"><p>Starte die Indexierung, um die Zuordnung von Wörtern zu Dokumenten zu sehen.</p></div></div>
+    <div class="sim-column"><div class="panel-heading">SEARCH / RANKING</div><p class="index-help">Suche in deinem eigenen Mini-Index. Die Suche crawlt die Seiten nicht erneut.</p><form id="idx-form"><label for="idx-query">Suchanfrage</label><div class="index-search"><input id="idx-query" type="search" placeholder="z. B. Karton" maxlength="100"><button class="primary" type="submit" id="idx-search" disabled>⌕</button></div></form><div class="index-suggestions"><button type="button" data-index-query="Karton">Karton</button><button type="button" data-index-query="Miau">Miau</button><button type="button" data-index-query="Pixel">Pixel</button></div><div id="idx-results" class="index-results" aria-live="polite"><p>Erstelle zuerst den Index.</p></div><p class="index-help">Demo-Ranking: Titel-Treffer zählen doppelt, Text-Treffer einfach. Das ist nicht der reale Ranking-Algorithmus von Google.</p></div>
+  </div>
+  <div class="index-notes">
+    <article><h2>Crawling ≠ Indexierung</h2><p>Ein HTTP-200-Abruf garantiert keinen Indexeintrag. <code>noindex</code> kann Google von der Aufnahme abhalten, wenn Googlebot die Anweisung abrufen kann. Eine robots.txt-Sperre verhindert hingegen den Abruf, nicht zwingend jeden URL-Treffer. In dieser Demo landen nur gelesene, indexierbare Inhalte im Mini-Index.</p></article>
+    <article><h2>Was wird gespeichert?</h2><p>Das Modell zeigt einen invertierten Index: Ein Wort verweist auf die Dokumente, in denen es vorkommt. Reale Suchsysteme verarbeiten zusätzlich weitere Inhalte, Bedeutungen, Duplikate und Signale. Nicht jede bekannte URL wird indexiert. Der genaue interne Aufbau des Google-Index ist nicht öffentlich.</p></article>
+  </div>
+  <details class="sources"><summary>Quellen & Modellgrenzen</summary><p>Das Labor verwendet eine vereinfachte Simulation für Google Search, keine echten Googlebot-Anfragen und keinen echten Google-Index. Es macht keine Aussagen über interne Indexierungsverfahren von ChatGPT Search.</p><a href="https://developers.google.com/search/docs/fundamentals/how-search-works" target="_blank" rel="noopener">Google: So funktioniert die Suche</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" target="_blank" rel="noopener">Google: noindex</a></details>
 </section>
 </template>
 </body></html>
