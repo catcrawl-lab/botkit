@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAT & CRAWL — The Web Investigation Lab</title>
 <meta name="description" content="Interaktives Webcrawler-Lernlabor der Gruppe 12, Digital Business.">
-<link rel="stylesheet" href="style.css?v=1.14">
-<script src="app.js?v=1.14" defer></script>
+<link rel="stylesheet" href="style.css?v=1.15">
+<script src="app.js?v=1.15" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -53,10 +53,11 @@
       <section class="presenter-panel"><h2>Tab-Freigabe <span id="presenter-phase"></span></h2>
        <button class="outline control-button" data-presenter-action="phase" data-value="1">1 · Theorie</button>
        <button class="outline control-button" data-presenter-action="phase" data-value="2">2 · Untersuchung &amp; Hypothese</button>
-       <button class="outline control-button" data-presenter-action="phase" data-value="3">3 · Bonus &amp; alle Tabs</button>
+       <div class="presenter-crawl-control"><h3>Crawl separat steuern <span id="presenter-crawl-status"></span></h3><button class="outline control-button" data-presenter-action="crawl" data-value="true">Crawl freigeben</button><button class="outline control-button" data-presenter-action="crawl" data-value="false">Crawl sperren</button><p class="privacy-note">Nur in Phase 2 · unabhängig von der Abstimmung.</p></div>
+       <button class="outline control-button" data-presenter-action="phase" data-value="3">3 · Bonus &amp; alle Tabs (nach dem Crawl)</button>
       </section>
       <section class="presenter-panel"><h2>Live-Abstimmung</h2><p id="presenter-poll-status"></p><p>2 Auswahlfragen + 1 Freitextfrage · gemeinsame Abgabe. Vor dem Start eine neue Runde anlegen.</p>
-        <div class="presenter-buttons"><button class="outline control-button" data-presenter-action="status" data-value="waiting">Warten</button><button class="outline control-button" data-presenter-action="status" data-value="open">Öffnen</button><button class="outline control-button" data-presenter-action="status" data-value="closed">Schließen &amp; Crawl freigeben</button><button class="outline control-button" data-presenter-action="status" data-value="reveal">Reveal</button></div>
+        <div class="presenter-buttons"><button class="outline control-button" data-presenter-action="status" data-value="waiting">Warten</button><button class="outline control-button" data-presenter-action="status" data-value="open">Öffnen</button><button class="outline control-button" data-presenter-action="status" data-value="closed">Schließen</button><button class="outline control-button" data-presenter-action="status" data-value="reveal">Ergebnisse freigeben</button></div>
       </section>
     </div>
     <section class="presenter-panel"><h2>Slido-Backup</h2><p>Nur bei Bedarf den externen Abstimmungslink an die Gruppe weitergeben. Fragen vor Nutzung an das aktuelle Szenario anpassen.</p><a class="outline" href="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX" target="_blank" rel="noopener noreferrer">Slido öffnen ↗</a></section>
@@ -170,7 +171,7 @@ Content-Type: text/html
     <p>Beantworte alle drei Fragen und sende deine Antworten gemeinsam ab.</p>
     <form id="poll-answer-form" hidden>
       <div class="poll-question-grid"><fieldset class="poll-question"><legend>Welche Website kann der OAI-SearchBot crawlen?</legend><div class="poll-options"><label class="poll-option"><input type="radio" name="oai" value="a" required><span>Nur kittyhaben</span></label><label class="poll-option"><input type="radio" name="oai" value="b" required><span>Nur MeowZon</span></label><label class="poll-option"><input type="radio" name="oai" value="c" required><span>Beide Websites</span></label><label class="poll-option"><input type="radio" name="oai" value="d" required><span>Keine der beiden</span></label></div></fieldset><fieldset class="poll-question"><legend>Welche Startseite darf Google indexieren?</legend><div class="poll-options"><label class="poll-option"><input type="radio" name="google" value="a" required><span>Nur kittyhaben</span></label><label class="poll-option"><input type="radio" name="google" value="b" required><span>Nur MeowZon</span></label><label class="poll-option"><input type="radio" name="google" value="c" required><span>Beide Websites</span></label><label class="poll-option"><input type="radio" name="google" value="d" required><span>Keine der beiden</span></label></div></fieldset></div>
-      <fieldset class="poll-question poll-text-question"><legend>Welche technischen Regeln hast du entdeckt? Begründe kurz deine Einschätzung.</legend>
+      <fieldset class="poll-question poll-text-question"><legend>Welche technischen Regeln hast du entdeckt? Notiere alles, was dir auffällt.</legend>
         <label for="poll-answer">Deine Begründung</label>
         <textarea id="poll-answer" maxlength="590" required rows="4" placeholder="Ich vermute, dass …"></textarea>
       </fieldset>
