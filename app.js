@@ -142,22 +142,22 @@ function htmlSource(site,path){
 function extractLinks(site,path){const src=htmlSource(site,path);return [...new Set([...src.matchAll(/<a\s+href="([^"]+)"/g)].map(m=>m[1]))].filter(x=>pages[site][x])}
 function robotsFor(site){return site==='kitty'?KITTY_ROBOTS:state.robots}
 function renderCode(id,src,highlight=[]){const el=$(id);if(!el)return;el.innerHTML=String(src||'').split('\n').map((line,i)=>'<span class="line '+(highlight.includes(i+1)?'hot':'')+'"><i>'+(i+1)+'</i><span>'+escapeHTML(line)+'</span></span>').join('');el.scrollTop=0;const hot=el.querySelector('.hot');if(hot)el.scrollTop=Math.max(0,hot.offsetTop-el.offsetTop-45)}
-// The public client can read only the presentation phase. Write access remains in the Supabase dashboard.
-const PHASE_URL='https://usnyckggmvnsninjoiwl.supabase.co/rest/v1/presentation_control?id=eq.1&select=phase';
+// Participant clients read presentation control; authenticated presenters write through RPC.
+const PHASE_URL='https://usnyckggmvnsninjoiwl.supabase.co/rest/v1/presentation_control?id=eq.1&select=phase,crawl_unlocked';
 const PHASE_KEY='sb_publishable_zCDUwcofKu2FOKusw4BLGw_ZGx-4F8a';
 const TAB_PHASE={theory:1,kitty:2,meow:2,predict:2,crawl:2,detail:3,indexing:3};
 const localPreview=location.protocol==='file:'&&!new URLSearchParams(location.search).has('live');
 // The presenter is a separate, authenticated view, entered only via the exact hash.
 const isPresenterHash=()=>location.hash==='#presenter';
 const presenterMode=isPresenterHash();
-let currentPhase=localPreview?3:1,phaseConnected=false,phasePending=!localPreview,firstPhaseResponse=true,phaseTimer=null,crawlPollStatus=null;
-const canOpen=(tab,phase=currentPhase)=>Boolean(TAB_PHASE[tab])&&phase>=TAB_PHASE[tab]&&(tab!=='crawl'||phase===3||['closed','reveal'].includes(crawlPollStatus));
+let currentPhase=localPreview?3:1,phaseConnected=false,phasePending=!localPreview,firstPhaseResponse=true,phaseTimer=null,crawlUnlocked=false;
+const canOpen=(tab,phase=currentPhase)=>Boolean(TAB_PHASE[tab])&&phase>=TAB_PHASE[tab]&&(tab!=='crawl'||phase===3||crawlUnlocked);
 function applyPhaseUI(){
- const labels={1:'Phase 1 · Theorie',2:'Phase 2 · Untersuchung & Hypothese'+(canOpen('crawl')?' · Crawl freigegeben':' · Crawl folgt nach Abstimmung'),3:'Selbstlernmodus · Alle Tabs freigegeben'};
+ const labels={1:'Phase 1 · Theorie',2:'Phase 2 · Untersuchung & Hypothese'+(canOpen('crawl')?' · Crawl freigegeben':' · Crawl gesperrt'),3:'Selbstlernmodus · Alle Tabs freigegeben'};
  const status=localPreview?'Lokale Vorschau · Alle Tabs freigegeben':phasePending?'Freigabestatus wird geladen …':phaseConnected?labels[currentPhase]:'Keine Verbindung · '+labels[currentPhase]+' (letzter bekannter Stand)';
  const badge=$('#phase-status');if(badge&&badge.textContent!==status)badge.textContent=status;
  if(badge)badge.dataset.phase=String(currentPhase);
- $$('[data-tab],[data-go]').forEach(b=>{const target=b.dataset.tab||b.dataset.go,locked=!canOpen(target);b.disabled=locked;b.setAttribute('aria-disabled',String(locked));b.classList.toggle('phase-locked',locked);if(locked)b.title=target==='crawl'&&currentPhase===2?'Wird nach Schließen der Abstimmung freigegeben':'Wird in Phase '+TAB_PHASE[target]+' freigegeben';else b.removeAttribute('title')});
+ $$('[data-tab],[data-go]').forEach(b=>{const target=b.dataset.tab||b.dataset.go,locked=!canOpen(target);b.disabled=locked;b.setAttribute('aria-disabled',String(locked));b.classList.toggle('phase-locked',locked);if(locked)b.title=target==='crawl'&&currentPhase===2?'Wird vom Presenter separat freigegeben':'Wird in Phase '+TAB_PHASE[target]+' freigegeben';else b.removeAttribute('title')});
 }
 function applyPhase(phase){
  const changed=phase!==currentPhase;currentPhase=phase;
@@ -176,14 +176,14 @@ async function syncPhase(){
  try{
   const response=await fetch(PHASE_URL,{headers:{apikey:PHASE_KEY,Accept:'application/json'},cache:'no-store',signal:controller.signal});
   if(!response.ok)throw new Error('Phase API '+response.status);
-  const phase=decodePhase(await response.json());
-  if(phase===2){try{const poll=await pollRPC('catcrawl_poll_state');crawlPollStatus=pollLabels[poll?.status]?poll.status:null}catch{crawlPollStatus=null}}else crawlPollStatus=null;
+  const rows=await response.json();const phase=decodePhase(rows);
+  crawlUnlocked=rows[0].crawl_unlocked===true;
   if(isPresenterHash())return; // do not overwrite a newly requested presenter URL
   phaseConnected=true;phasePending=false;applyPhase(phase);
   // A direct link is restored on first load, but only when the server permits it.
   if(firstPhaseResponse&&initialHash&&canOpen(initialHash.slice(1).split('/')[0])){firstPhaseResponse=false;history.replaceState(null,'',initialHash);fromHash();route(state.tab,state.paths[state.tab],true)}
   else firstPhaseResponse=false;
- }catch(error){phaseConnected=false;phasePending=false;crawlPollStatus=null;if(!canOpen(state.tab))route(canOpen('predict')?'predict':'theory',undefined,true)}
+ }catch(error){phaseConnected=false;phasePending=false;crawlUnlocked=false;if(!canOpen(state.tab))route(canOpen('predict')?'predict':'theory',undefined,true)}
  finally{clearTimeout(timeout);if(!isPresenterHash()&&!presenterMode){applyPhaseUI();phaseTimer=setTimeout(syncPhase,document.hidden?5000:1000)}}
 }
 let trail=[],trailIndex=-1;
@@ -374,9 +374,10 @@ function presenterLoggedOut(message=''){
 }
 function drawPresenter(s){
  if(!s||!Array.isArray(s.responses)||!pollLabels[s.status])throw new Error('Invalid presenter state');
- presenterState=s;$('#presenter-phase').textContent='Phase '+s.phase;$('#presenter-poll-status').textContent=pollLabels[s.status];
+ presenterState=s;$('#presenter-phase').textContent='Phase '+s.phase;$('#presenter-crawl-status').textContent=s.phase===3||s.phase===2&&s.crawl_unlocked===true?'Freigegeben':'Gesperrt';$('#presenter-poll-status').textContent=pollLabels[s.status];
  $('#presenter-total').textContent=s.responses.length+' eingegangen · '+s.responses.filter(r=>r.visible).length+' sichtbar bei Reveal';
  $$('[data-presenter-action=phase]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.value)===s.phase)));
+ $$('[data-presenter-action=crawl]').forEach(b=>{b.disabled=s.phase!==2;b.setAttribute('aria-pressed',String(s.phase===2&&(b.dataset.value==='true')===(s.crawl_unlocked===true)))});
  $$('[data-presenter-action=status]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===s.status)));
  const list=$('#presenter-answers');
  list.replaceChildren(...s.responses.map(r=>{const el=document.createElement('article');el.className='presenter-response';const p=document.createElement('p');const b=decodeBallot(r.answer);p.textContent=b.oai?'OAI-SearchBot: '+pollChoices[b.oai]+'\nGoogle-Indexierung: '+pollChoices[b.google]+'\nVermutung: '+b.text:b.text;const btn=document.createElement('button');btn.className='outline';btn.type='button';btn.dataset.presenterAction=r.visible?'hide':'show';btn.dataset.value=r.id;btn.textContent=r.visible?'Ausblenden':'Freigeben';el.classList.toggle('moderated',!r.visible);el.append(p,btn);return el}));
