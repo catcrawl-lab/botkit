@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAT & CRAWL — The Web Investigation Lab</title>
 <meta name="description" content="Interaktives Webcrawler-Lernlabor der Gruppe 12, Digital Business.">
-<link rel="stylesheet" href="style.css?v=1.15">
-<script src="app.js?v=1.15" defer></script>
+<link rel="stylesheet" href="style.css?v=1.16">
+<script src="app.js?v=1.16" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -70,7 +70,7 @@
 <template id="theory-template">
 <section class="theory theory-brief">
   <div class="hero">
-    <div class="hero-content"><div class="eyebrow"><span class="signal amber"></span> INTERACTIVE INVESTIGATION</div><h1>Was sehen<br>Webcrawler im <em>Internet?</em></h1><p>Zwei Katzenseiten. Zwei Webcrawler. Findet heraus, welche Inhalte sie entdecken und wie sie dabei vorgehen.</p><div class="actions"><button class="primary" data-go="kitty">Investigation starten <span>↗</span></button></div></div>
+    <div class="hero-content"><div class="eyebrow"><span class="signal amber"></span> INTERACTIVE INVESTIGATION</div><h1>Was sehen<br>Webcrawler im <em>Internet?</em></h1><p>Zwei Websites. Zwei Webcrawler. Wie entdecken und lesen sie Webinhalte, und welche technischen Regeln bestimmen den Zugriff?</p><div class="actions"><button class="primary" data-go="kitty">Investigation starten <span>↗</span></button></div></div>
     <div class="hero-art" aria-hidden="true"><div class="radar"><div class="radar-sweep"><div class="binary-spoke" style="--angle:-60deg;--alpha:0.2"><div class="binary-ray"><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span></div></div><div class="binary-spoke" style="--angle:-48deg;--alpha:0.32"><div class="binary-ray"><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span><span>1</span></div></div><div class="binary-spoke" style="--angle:-36deg;--alpha:0.46"><div class="binary-ray"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span></div></div><div class="binary-spoke" style="--angle:-24deg;--alpha:0.62"><div class="binary-ray"><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span><span>0</span><span>1</span></div></div><div class="binary-spoke" style="--angle:-12deg;--alpha:0.8"><div class="binary-ray"><span>0</span><span>1</span><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span></div></div><div class="binary-spoke" style="--angle:0deg;--alpha:1"><div class="binary-ray"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span><span>1</span></div></div></div><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-cross"></div><span class="radar-center">🤖</span><span class="cat-signal green b1"><i></i></span><span class="cat-signal red b2"><i></i></span><span class="cat-signal green b3"><i></i></span><span class="cat-signal red b4"><i></i></span></div><div class="art-label">WEB SCAN / ACTIVE<span>● ● ●</span></div></div>
   </div>
 
@@ -87,7 +87,7 @@
   </div>
   <article class="theory-panel investigation-checklist">
     <div class="checklist-heading"><h2>Checkliste für die Investigation</h2><span id="checklist-progress" aria-live="polite">0 / 4 erledigt</span></div>
-    <p class="checklist-guide">Öffne kittyhaben und MeowZon und klicke jeweils oben in der Adressleiste auf <strong>Inspect</strong>. Konzentriere dich auf die technischen Informationen. Die sichtbaren Inhalte, Angebote und Katzen lenken nur ab. Nutze die vier Reiter der Developer Tools:</p>
+    <p class="checklist-guide">Öffne kittyhaben und MeowZon und klicke jeweils oben in der Adressleiste auf <strong>Inspect</strong>. Konzentriere dich ausschließlich auf die technischen Informationen. Inhalt und Gestaltung der Websites sind für diese Untersuchung nicht relevant. Nutze die vier Reiter der Developer Tools:</p>
     <ul>
       <li><label class="checklist-item"><input type="checkbox" data-investigation-check="0"><span><strong>HTML Source:</strong> Untersuche im Quellcode beider Startseiten die Meta-Tags (besonders robots bzw. googlebot) und die Links.</span></label></li>
       <li><label class="checklist-item"><input type="checkbox" data-investigation-check="1"><span><strong>robots.txt:</strong> Vergleiche die User-Agent-Gruppen und die Abrufregeln beider Websites.</span></label></li>
