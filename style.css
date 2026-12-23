@@ -393,3 +393,44 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 .crawl .log-entry.deny b{color:#ffb5b8}
 .crawl.is-denied .line.hot{background:#9e303b65;border-left-color:#ff6b73;color:#ffe0e2}
 .crawl.is-denied .queue-item.current{background:#561c23;color:#ffb5b8;border-color:#ff6b73}
+
+/* Kittyhaben: keep every cat face and ears visible at all listing widths. */
+.kitty .site-card .card-photo{aspect-ratio:4/3;overflow:hidden}
+.kitty .site-cards .site-card .card-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.kitty .pet-tag{top:auto;bottom:8px}
+.kitty .site-hero img{object-fit:contain;object-position:center;background:#e9b9be}
+.kitty .detail-page img{object-fit:contain;object-position:center;max-height:520px}
+
+/* Playback belongs beside the crawler and crawl scope settings. */
+.crawl-title .crawl-settings{min-width:min(100%,290px)}
+.crawl-settings .crawl-playback{display:grid;gap:6px;align-items:start}
+.crawl-settings .crawl-mode-options{gap:5px}
+.crawl-settings .crawl-mode-options button{padding:9px 13px}
+.crawl-settings #play{justify-self:start;padding:9px 14px}
+
+.checklist-guide{color:#d5e5f2;margin:0 0 12px;font-size:15px;line-height:1.55}
+.checklist-item strong{color:#e2f0fa}
+.checklist-next{color:#b4d2ec;margin:12px 0 0;font-size:14px}
+
+/* On phones place Developer Tools directly below the address bar, not after listings. */
+@media(max-width:760px){
+  .website-shell.inspect-open{grid-template-columns:minmax(0,1fr);grid-template-areas:"tools" "site"}
+  .website-shell.inspect-open>.inspector{grid-area:tools;border-left:0;border-top:0;border-bottom:2px solid #8e6d40;max-height:min(64vh,560px);min-height:240px}
+  .website-shell.inspect-open>.website{grid-area:site;min-width:0}
+  .inspector .inspect-head{padding:10px 12px}
+  .inspector .inspect-head button{min-width:40px;min-height:40px}
+  .inspector .inspect-tabs button{min-height:42px}
+  .inspector pre,.inspector .linklist{min-height:0;overflow:auto;overscroll-behavior:contain}
+  .addressbar .inspect-toggle{min-height:40px;flex-shrink:0;white-space:nowrap}
+  .addressbar .inspect-toggle[aria-expanded="true"]{color:#241b13;background:#f4bd63;border-color:#f4bd63}
+}
+
+.crawl-index-notice{margin:12px 0 16px;padding:14px 18px;font-weight:700;color:#ffd9a1;background:#503715;border:2px solid #ffc369;border-radius:10px;overflow-wrap:anywhere}
+.operation.noindex{background:#503715;border:2px solid #ffc369;border-radius:8px}
+.operation.noindex h2,.operation.noindex .op-icon,.log-entry.noindex{color:#ffd9a1;font-weight:800}
+.crawl .log-entry.noindex{background:#503715;padding:8px 6px;border-left:3px solid #ffc369}
+.theory-panel ul{padding-left:20px;line-height:1.55}.theory-panel li{margin:5px 0}
+@media(max-width:760px){.crawl-settings{width:100%;min-width:0}.crawl-title{gap:12px}.crawl .transport{width:100%}.crawl .transport button{min-height:44px}.native-poll .poll-option{min-height:44px}.crawl-index-notice{font-size:14px}}
+
+.crawl .controls{margin:0 0 16px}
+@media(max-width:760px){.crawl .sim-main>.sim-center{grid-row:1}.crawl .operation{min-height:0}.crawl .sim-center pre{max-height:300px}.crawl .crawl-settings .crawl-mode-options button{min-height:44px}}
