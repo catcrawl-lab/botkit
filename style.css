@@ -101,8 +101,6 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 .site-cards .site-card:only-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
 .site-cards .site-card:only-child img{height:clamp(190px,24vw,300px)}
 .site-cards .site-card:only-child .site-card-text{padding:24px}
-.kitty .site-header nav a[href="/katzen/rabauken"]{font-weight:800;color:#9e3b29}
-.kitty .site-header nav a[href="/katzen/rabauken"][aria-current="page"]{background:#9e3b29;color:white}
 .pet-tag.rascal-tag{background:#ffe5d9;color:#963820}
 .kitty .site-hero>div{padding:21px 28px}
 .kitty .site-hero img{min-height:180px;max-height:250px}
@@ -434,3 +432,27 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 
 .crawl .controls{margin:0 0 16px}
 @media(max-width:760px){.crawl .sim-main>.sim-center{grid-row:1}.crawl .operation{min-height:0}.crawl .sim-center pre{max-height:300px}.crawl .crawl-settings .crawl-mode-options button{min-height:44px}}
+
+/* V1.14: theory first, then guided indexing experiments. */
+.index-section-title{font-size:clamp(23px,2.4vw,32px);margin:24px 0 8px}
+.index-lab-intro{margin:28px 0 16px}
+.index-lab-intro p{font-size:16px;line-height:1.55;color:#d4c9ac;max-width:90ch;margin:0}
+.index-help strong,.index-options strong{color:var(--pale)}
+.index-rule{display:inline;background:#612d29;color:#ffcec4;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.index-exercise{border:1px solid #6c7332;background:#222719;border-radius:8px;padding:18px;margin:20px 0}
+.index-exercise h2{margin:0 0 10px;font-size:23px}
+.index-exercise ol{margin:0;padding-left:22px;color:#d8e5bb;line-height:1.55;font-size:15px}
+.index-exercise li+li{margin-top:8px}
+@media(max-width:480px){.index-pipeline{grid-template-columns:1fr}.index-workbench .panel-heading{flex-wrap:wrap;gap:4px}}
+
+.crawl-guide{margin:28px 0 0;padding:20px;border:1px solid #6c7332;border-radius:10px;background:#222719;color:#d8e5bb;font-size:15px;line-height:1.55}
+.crawl-guide h2{color:var(--pale);font-size:clamp(23px,2.4vw,30px);margin:0 0 8px}
+.crawl-guide h3{color:var(--pale);font-size:19px;margin:12px 0 8px}
+.crawl-guide p{margin:0 0 10px}
+.crawl-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:12px 0}
+.crawl-guide ol,.crawl-guide ul{padding-left:22px;margin:0}
+.crawl-guide li+li{margin-top:7px}
+@media(max-width:760px){.crawl-guide-grid{grid-template-columns:1fr;gap:8px}.crawl-guide{padding:15px}}
+.crawl-conclusion{margin:18px 0;padding:20px 24px;border:1px solid #838c36;border-left:5px solid #d8e335;border-radius:8px;background:#282c19}
+.crawl-conclusion .eyebrow{color:#d8e335}
+.crawl-conclusion p{margin:8px 0 0;font-size:clamp(20px,2.4vw,30px);line-height:1.35;font-weight:700;color:var(--pale)}
