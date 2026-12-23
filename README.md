@@ -12,6 +12,8 @@ CAT & CRAWL vermittelt, wie Webcrawler Webseiten entdecken und abrufen, wie HTTP
 
 Die virtuellen Websites **kittyhaben** und **MeowZon** sind für dieses Lehrprojekt erfunden. Der Crawler-Simulator illustriert allgemeine Prinzipien am Beispiel von OAI-SearchBot und Googlebot. Die Bonus-Bereiche vertiefen Theorie und ein vereinfachtes Modell der Google-Indexierung. Die Investigation kann eigenständig gelöst werden; die Readme nimmt die Lösung bewusst nicht vorweg.
 
+V1.14 ergänzt eigenständige Anleitungen zur Crawler- und Indexierungssimulation, eine kompakte HTTP-Einführung und ein Fazit nach dem Crawl. Die Live-Abstimmungsfunktionen und das Datenbankschema bleiben unverändert.
+
 ## Technische Umsetzung
 
 - HTML, CSS und JavaScript; statisch über GitHub Pages bereitgestellt.
@@ -51,6 +53,6 @@ Die Simulation verwendet lokale, fiktive Dokumente. Echte Crawler unterscheiden 
 
 Weitere Hinweise zu fiktiven Inhalten, KI-Nutzung und externen Diensten: [Disclaimer](DISCLAIMER.md).
 
-## Live-Abstimmung (V1.13, Datenbankschema V1.9)
+## Live-Abstimmung (V1.14, Datenbankschema V1.9)
 
 Im bestehenden Projekt poll-setup.sql im SQL Editor ausführen. In Authentication > Users ein bestätigtes E-Mail/Passwort-Konto anlegen und dessen UUID per SQL in catcrawl_private.presenters (user_id) eintragen. Im Lab den Hash #presenter an die URL anhängen und anschließend anmelden. Vor der Präsentation mit zwei Browserprofilen testen. Antworten werden erst serverseitig nach Reveal freigegeben. V1.13 bündelt zwei Single-Choice-Fragen und eine Freitextfrage in einer gemeinsamen Abgabe (versioniertes Textformat, unveränderte RPCs). Freigegebene gültige Auswahlantworten werden als Balken mit Anzahl und gerundeten Prozenten dargestellt. Moderation betrifft jeweils die gesamte Abgabe. Alte Freitextantworten bleiben lesbar, zählen jedoch nicht in die MC-Auswertung. V1.13 unterscheidet robots.txt-Abrufregeln und Googlebot-noindex. Nach Schließen der Abstimmung wird Crawl in Phase 2 freigegeben; Phase 3 gibt alle Bereiche frei. Vor Nutzung der geänderten Fragen eine neue Runde anlegen. Neue Runde löscht bestehende Antworten. Slido ist nur über den Link im Presenter Control erreichbar; bei einem Ausfall den bekannten Slido-Link direkt weitergeben. Ohne personenbezogene Daten teilnehmen; Browserkennung dient lediglich zur einfachen Duplikatvermeidung und ist kein Identitätsnachweis.
