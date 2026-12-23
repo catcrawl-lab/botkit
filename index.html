@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAT & CRAWL — The Web Investigation Lab</title>
 <meta name="description" content="Interaktives Webcrawler-Lernlabor der Gruppe 12, Digital Business.">
-<link rel="stylesheet" href="style.css?v=1.12">
-<script src="app.js?v=1.12" defer></script>
+<link rel="stylesheet" href="style.css?v=1.13">
+<script src="app.js?v=1.13" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -52,14 +52,14 @@
     <div class="presenter-grid">
       <section class="presenter-panel"><h2>Tab-Freigabe <span id="presenter-phase"></span></h2>
        <button class="outline control-button" data-presenter-action="phase" data-value="1">1 · Theory</button>
-       <button class="outline control-button" data-presenter-action="phase" data-value="2">2 · Investigation, Predict &amp; Crawl</button>
-       <button class="outline control-button" data-presenter-action="phase" data-value="3">3 · Alle Tabs</button>
+       <button class="outline control-button" data-presenter-action="phase" data-value="2">2 · Investigation &amp; Predict</button>
+       <button class="outline control-button" data-presenter-action="phase" data-value="3">3 · Bonus &amp; alle Tabs</button>
       </section>
-      <section class="presenter-panel"><h2>Live-Abstimmung</h2><p id="presenter-poll-status"></p><p>2 Auswahlfragen + 1 Freitextfrage · gemeinsame Abgabe</p>
-        <div class="presenter-buttons"><button class="outline control-button" data-presenter-action="status" data-value="waiting">Warten</button><button class="outline control-button" data-presenter-action="status" data-value="open">Öffnen</button><button class="outline control-button" data-presenter-action="status" data-value="closed">Schließen</button><button class="outline control-button" data-presenter-action="status" data-value="reveal">Reveal</button></div>
+      <section class="presenter-panel"><h2>Live-Abstimmung</h2><p id="presenter-poll-status"></p><p>2 Auswahlfragen + 1 Freitextfrage · gemeinsame Abgabe. Vor dem Start eine neue Runde anlegen.</p>
+        <div class="presenter-buttons"><button class="outline control-button" data-presenter-action="status" data-value="waiting">Warten</button><button class="outline control-button" data-presenter-action="status" data-value="open">Öffnen</button><button class="outline control-button" data-presenter-action="status" data-value="closed">Schließen &amp; Crawl freigeben</button><button class="outline control-button" data-presenter-action="status" data-value="reveal">Reveal</button></div>
       </section>
     </div>
-    <section class="presenter-panel"><h2>Slido-Backup</h2><p>Nur bei Bedarf den externen Abstimmungslink an die Gruppe weitergeben.</p><a class="outline" href="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX" target="_blank" rel="noopener noreferrer">Slido öffnen ↗</a></section>
+    <section class="presenter-panel"><h2>Slido-Backup</h2><p>Nur bei Bedarf den externen Abstimmungslink an die Gruppe weitergeben. Fragen vor Nutzung an das aktuelle Szenario anpassen.</p><a class="outline" href="https://app.sli.do/event/73E8Q9uksGUtFJNqWb7crX" target="_blank" rel="noopener noreferrer">Slido öffnen ↗</a></section>
     <section class="presenter-panel"><div class="poll-topline"><h2>Antworten moderieren</h2><span id="presenter-total"></span></div><div id="presenter-answers"></div></section>
     <div class="presenter-footer"><button class="outline" id="presenter-logout">Abmelden</button><button class="outline" data-presenter-action="reset">Neue Runde (Antworten löschen)</button></div>
   </div>
@@ -86,14 +86,16 @@
   </div>
   <article class="theory-panel investigation-checklist">
     <div class="checklist-heading"><h2>Checkliste für die Investigation</h2><span id="checklist-progress" aria-live="polite">0 / 4 erledigt</span></div>
+    <p class="checklist-guide">Öffne kittyhaben und MeowZon und klicke jeweils oben in der Adressleiste auf <strong>Inspect</strong>. Konzentriere dich auf die technischen Informationen. Die sichtbaren Inhalte, Angebote und Katzen lenken nur ab. Nutze die vier Reiter der Developer Tools:</p>
     <ul>
-      <li><label class="checklist-item"><input type="checkbox" data-investigation-check="0"><span>Beide Websites und ihre Unterseiten erkunden.</span></label></li>
-      <li><label class="checklist-item"><input type="checkbox" data-investigation-check="1"><span>Technische Informationen mit Inspect untersuchen.</span></label></li>
-      <li><label class="checklist-item"><input type="checkbox" data-investigation-check="2"><span>Googlebot und OAI-SearchBot vergleichen.</span></label></li>
-      <li><label class="checklist-item"><input type="checkbox" data-investigation-check="3"><span>Eine begründete Vermutung für die Abstimmung formulieren.</span></label></li>
+      <li><label class="checklist-item"><input type="checkbox" data-investigation-check="0"><span><strong>HTML Source:</strong> Untersuche im Quellcode beider Startseiten die Meta-Tags (besonders robots bzw. googlebot) und die Links.</span></label></li>
+      <li><label class="checklist-item"><input type="checkbox" data-investigation-check="1"><span><strong>robots.txt:</strong> Vergleiche die User-Agent-Gruppen und die Abrufregeln beider Websites.</span></label></li>
+      <li><label class="checklist-item"><input type="checkbox" data-investigation-check="2"><span><strong>HTTP:</strong> Prüfe den Request und die Response beider Startseiten. Finde den HTTP-Statuscode.</span></label></li>
+      <li><label class="checklist-item"><input type="checkbox" data-investigation-check="3"><span><strong>Internal Links:</strong> Prüfe, welche weiteren URLs von den Startseiten aus entdeckt werden können.</span></label></li>
     </ul>
+    <p class="checklist-next">Wechsle zu <strong>Predict</strong> und nutze deine Erkenntnisse für die drei Fragen.</p>
   </article>
-  <div class="brief-footer"><p>Crawling ist nicht dasselbe wie Indexierung oder Ranking.</p><button class="outline" data-go="detail">Bonus 1 · Theory Detail</button></div>
+  <div class="brief-footer"><p>Crawling bedeutet Abrufen. Indexierung bedeutet die Aufnahme in den Suchindex; HTML-Meta-Tags wie noindex können diese verhindern, nicht den Abruf.</p><button class="outline" data-go="detail">Bonus 1 · Theory Detail</button></div>
 </section>
 </template>
 <template id="detail-template">
@@ -143,6 +145,14 @@ Content-Type: text/html
     <div class="theory-extra"><article class="theory-panel"><h3>So liest man die Datei</h3><div class="http-example"><span>User-agent: *</span><span>Disallow: /intern/</span></div><p>Der User-agent legt fest, für wen die Gruppe gilt. Der Stern steht hier für alle Bots, auf die keine spezifischere Gruppe zutrifft. Disallow weist den Bot an, den angegebenen Pfad nicht abzurufen. Eine robots.txt-Datei ist kein Passwortschutz.</p></article><article class="theory-panel"><h3>Was bedeutet User-Agent?</h3><p>Ein HTTP-Header, mit dem sich ein Client beschreibt, etwa ein Browser oder Googlebot. Die Kennung kann mit den Regeln in robots.txt abgeglichen werden. Sie allein ist jedoch kein sicherer Identitätsnachweis.</p><p>Im Labor könnt ihr die virtuellen robots.txt-Dateien selbst untersuchen.</p></article></div>
   </section>
   <section class="theory-section">
+    <div class="theory-section-heading"><h2>Warum sind Seiten nicht auffindbar?</h2><p>Typische Ursachen, geordnet nach Prüfschritten – keine allgemeingültige Häufigkeitsrangliste.</p></div>
+    <div class="theory-extra">
+      <article class="theory-panel"><h3>1 · Discovery und Abruf</h3><ul><li>Fehlende interne Links oder Sitemaps: Eine URL wird unter Umständen nicht entdeckt.</li><li>robots.txt: Ein regelkonformer Bot unterlässt verbotene Abrufe.</li><li>HTTP 401/403: Anmeldung erforderlich bzw. Zugriff verweigert, etwa durch Bot-Schutz.</li><li>404: Ressource fehlt; 429: zu viele Anfragen; 5xx, DNS-Fehler und Timeouts: Abrufprobleme.</li><li>Weiterleitungsschleifen und JavaScript-Rendering können die Verarbeitung erschweren.</li></ul></article>
+      <article class="theory-panel"><h3>2 · Indexierung und Sichtbarkeit</h3><ul><li><code>&lt;meta name="googlebot" content="noindex"&gt;</code>: Google darf abrufen, soll die Seite aber nicht indexieren.</li><li><code>X-Robots-Tag: noindex</code>: vergleichbare Anweisung im HTTP-Header.</li><li><code>nofollow</code>: Hinweis zur Linkverfolgung, keine Abruf- oder Indexierungssperre der Zielseite.</li><li>Canonical: Hinweis auf die bevorzugte URL bei ähnlichen Seiten.</li><li>Erfolgreicher Abruf und erlaubte Indexierung garantieren kein Ranking.</li></ul></article>
+    </div>
+    <p class="theory-footnote"><a href="https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag" target="_blank" rel="noopener">Google: Robots-Meta-Tags</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors" target="_blank" rel="noopener">Google: HTTP- und Netzwerkfehler</a></p>
+  </section>
+  <section class="theory-section">
     <div class="theory-section-heading"><h2>Vom Crawl zum Suchergebnis</h2><p>Am Beispiel von Google: Der Crawler sammelt die Inhalte. Andere Teile des Suchsystems analysieren sie und entscheiden, ob sie in den Suchindex aufgenommen werden und wann sie als Ergebnis erscheinen.</p></div>
     <div class="search-flow"><div><strong>Crawling</strong><small>URLs entdecken und Inhalte abrufen</small></div><i>→</i><div><strong>Indexierung</strong><small>Inhalte verarbeiten und speichern</small></div><i>→</i><div><strong>Ranking</strong><small>Bei einer Suchanfrage passende Ergebnisse auswählen und sortieren</small></div></div>
     <p class="theory-footnote">Ein erfolgreicher Crawl garantiert weder Indexierung noch Sichtbarkeit bei einer konkreten Suche. Das Bonus-Labor vertieft diesen Prozess ausschließlich am Beispiel Google.</p>
@@ -159,8 +169,8 @@ Content-Type: text/html
     <div class="poll-topline"><span id="poll-state" class="poll-state" data-status="waiting" role="status">Verbindung wird aufgebaut …</span><strong id="poll-count">– Antworten</strong></div>
     <p>Beantworte alle drei Fragen und sende deine Antworten gemeinsam ab.</p>
     <form id="poll-answer-form" hidden>
-      <div class="poll-question-grid"><fieldset class="poll-question"><legend>Welche Website kann der OAI-SearchBot crawlen?</legend><div class="poll-options"><label class="poll-option"><input type="radio" name="oai" value="a" required><span>Nur kittyhaben</span></label><label class="poll-option"><input type="radio" name="oai" value="b" required><span>Nur MeowZon</span></label><label class="poll-option"><input type="radio" name="oai" value="c" required><span>Beide Websites</span></label><label class="poll-option"><input type="radio" name="oai" value="d" required><span>Keine der beiden</span></label></div></fieldset><fieldset class="poll-question"><legend>Welche Website kann der Googlebot crawlen?</legend><div class="poll-options"><label class="poll-option"><input type="radio" name="google" value="a" required><span>Nur kittyhaben</span></label><label class="poll-option"><input type="radio" name="google" value="b" required><span>Nur MeowZon</span></label><label class="poll-option"><input type="radio" name="google" value="c" required><span>Beide Websites</span></label><label class="poll-option"><input type="radio" name="google" value="d" required><span>Keine der beiden</span></label></div></fieldset></div>
-      <fieldset class="poll-question poll-text-question"><legend>Wenn ein Crawler eine Website nicht abruft: Was könnte der Grund dafür sein und woran erkennst du das?</legend>
+      <div class="poll-question-grid"><fieldset class="poll-question"><legend>Welche Website kann der OAI-SearchBot crawlen?</legend><div class="poll-options"><label class="poll-option"><input type="radio" name="oai" value="a" required><span>Nur kittyhaben</span></label><label class="poll-option"><input type="radio" name="oai" value="b" required><span>Nur MeowZon</span></label><label class="poll-option"><input type="radio" name="oai" value="c" required><span>Beide Websites</span></label><label class="poll-option"><input type="radio" name="oai" value="d" required><span>Keine der beiden</span></label></div></fieldset><fieldset class="poll-question"><legend>Welche Startseite darf Google indexieren?</legend><div class="poll-options"><label class="poll-option"><input type="radio" name="google" value="a" required><span>Nur kittyhaben</span></label><label class="poll-option"><input type="radio" name="google" value="b" required><span>Nur MeowZon</span></label><label class="poll-option"><input type="radio" name="google" value="c" required><span>Beide Websites</span></label><label class="poll-option"><input type="radio" name="google" value="d" required><span>Keine der beiden</span></label></div></fieldset></div>
+      <fieldset class="poll-question poll-text-question"><legend>Welche technischen Regeln hast du entdeckt? Begründe kurz deine Einschätzung.</legend>
         <label for="poll-answer">Deine Begründung</label>
         <textarea id="poll-answer" maxlength="590" required rows="4" placeholder="Ich vermute, dass …"></textarea>
       </fieldset>
@@ -168,31 +178,29 @@ Content-Type: text/html
     </form>
     <p id="poll-feedback" role="status"></p><p id="poll-wait" role="status">Warte auf den Live-Status …</p>
     <div id="poll-results" hidden><h3>Ergebnisse der Abstimmung</h3><div id="poll-charts" class="poll-question-grid"></div><h4>Eure Begründungen</h4><div id="poll-cards" class="poll-cards"></div></div>
-    <p class="privacy-note">Teilnahme freiwillig. Bitte keine personenbezogenen Daten eingeben. Antworten werden in Supabase gespeichert und erst nach Freigabe angezeigt. <span id="poll-connection"></span></p>
+    <p class="privacy-note">Teilnahme freiwillig · keine personenbezogenen Angaben · Speicherung in Supabase · Anzeige nach Freigabe. <span id="poll-connection"></span></p>
   </div>
   <div class="vote-footer"><p>Die Auflösung folgt in der Crawler-Simulation.</p><button class="primary" data-go="crawl">Zur Simulation →</button></div>
-  <details class="live" id="local-practice"><summary>Selbstlernmodus (ohne Live-Abstimmung)</summary>
-    <p>Welche der beiden Websites darf <strong>OAI-SearchBot</strong> abrufen?</p>
-    <div class="prediction-grid" id="choices"><button data-choice="a"><span>♥</span><b>Nur kittyhaben</b><small>Website A</small></button><button data-choice="b"><span>✳</span><b>Nur MeowZon</b><small>Website B</small></button><button data-choice="both"><span>⊕</span><b>Beide Websites</b><small>A und B</small></button><button data-choice="none"><span>⊘</span><b>Keine der beiden</b><small>Weder A noch B</small></button></div>
-    <div class="vote-footer"><p id="vote-status">Selbstlernmodus · noch keine Antwort gewählt.</p><button class="primary" data-go="crawl">Vorhersage überprüfen →</button></div>
-  </details>
+
 </section>
 </template>
 <template id="crawl-template">
 <section class="crawl lab-pane">
-  <div class="crawl-title"><div><div class="eyebrow">CRAWL / SIMULATION</div><h1>Follow the bot.</h1><p>Verfolge die Entscheidungen – Request für Request.</p></div><div class="crawl-settings"><div class="bot-select"><label for="bot">USER AGENT</label><select id="bot"><option>OAI-SearchBot</option><option>Googlebot</option></select></div><label class="crawl-scope-option"><input id="crawl-subpages" type="checkbox"><span>Alle Unterseiten einschließen</span></label><p id="crawl-scope" class="crawl-scope" role="status">Demo · nur Startseiten</p></div></div>
+  <div class="crawl-title"><div><h1>Der Crawler in Aktion.</h1><p>Wähle einen Bot und einen Wiedergabemodus. Mit „Weiter“ verfolgst du jeden einzelnen Schritt.</p></div><div class="crawl-settings"><div class="bot-select"><label for="bot">USER AGENT</label><select id="bot"><option>OAI-SearchBot</option><option>Googlebot</option></select></div><label class="crawl-scope-option"><input id="crawl-subpages" type="checkbox"><span>Alle Unterseiten einschließen</span></label><p id="crawl-scope" class="crawl-scope" role="status">Demo · nur Startseiten</p><div class="crawl-playback" role="group" aria-label="Wiedergabemodus"><span>Wiedergabe</span><div class="crawl-mode-options"><button type="button" class="outline" data-crawl-mode="manual" aria-pressed="true">Manuell</button><button type="button" class="outline" data-crawl-mode="slow" aria-pressed="false">Langsam</button><button type="button" class="outline" data-crawl-mode="fast" aria-pressed="false">Schnell</button></div><button id="play" class="primary" hidden>▶ Abspielen</button></div></div></div>
+  <div class="controls"><div class="transport"><button id="reset-sim" class="outline" title="Reset">↺</button><button id="prev" class="outline">← Zurück</button><button id="next" class="primary">Starten →</button><button id="end-sim" class="outline" title="Zum Ende springen">⏭</button></div></div>
   <div class="sim-top"><div class="stats"><div><small>WARTESCHLANGE</small><strong id="stat-queue">0</strong></div><div><small>HTML GELESEN</small><strong id="stat-read">0</strong></div><div id="block-stat"><small>BLOCKIERT</small><strong id="stat-block">0</strong></div></div><div class="step-number" id="step-number"></div></div>
   <div class="progress-track"><div id="progress"></div></div>
   <aside id="crawl-block-alert" class="crawl-block-alert" role="status" aria-live="polite" hidden>
     <div class="crawl-block-symbol" aria-hidden="true">!</div>
     <div class="crawl-block-copy"><strong id="crawl-block-title"></strong><p id="crawl-block-url"></p><p id="crawl-block-reason"></p></div>
   </aside>
+  <aside id="crawl-index-notice" class="crawl-index-notice" role="status" hidden></aside>
   <div class="sim-main">
     <div class="sim-column"><div class="panel-heading">URL QUEUE <span id="queue-count"></span></div><div id="queue" class="queue"></div><div class="panel-heading map-heading">DISCOVERY MAP</div><div id="map" class="map"></div></div>
     <div class="sim-center"><div class="panel-heading">CURRENT OPERATION <span id="phase" class="phase"></span></div><div id="operation" class="operation"></div><div class="panel-heading" id="code-heading">RESPONSE / SOURCE</div><pre id="code" class="code"></pre></div>
     <div class="sim-column"><div class="panel-heading">REQUEST LOG <span>LIVE</span></div><div id="log" class="log"></div></div>
   </div>
-  <div class="controls"><div class="transport"><button id="reset-sim" class="outline" title="Reset">↺</button><button id="prev" class="outline">← Zurück</button><button id="play" class="primary" hidden>▶ Abspielen</button><button id="next" class="outline">Weiter →</button><button id="end-sim" class="outline" title="Zum Ende springen">⏭</button></div><div class="crawl-playback" role="group" aria-label="Wiedergabemodus"><span>Wiedergabe</span><div class="crawl-mode-options"><button type="button" class="outline" data-crawl-mode="manual" aria-pressed="true">Manuell</button><button type="button" class="outline" data-crawl-mode="slow" aria-pressed="false">Langsam</button><button type="button" class="outline" data-crawl-mode="fast" aria-pressed="false">Schnell</button></div></div></div>
+
   <div id="result" class="result" hidden></div>
   <details id="fix-panel" class="fix" hidden><summary>EXPERIMENT / robots.txt bearbeiten</summary><p>Ändere die Regel, ohne dabei den Googlebot zu sperren. Der nächste Crawl startet mit einem frischen, simulierten robots.txt-Cache.</p><label for="robots-editor">https://meowzon.com/robots.txt</label><textarea id="robots-editor" rows="8" spellcheck="false"></textarea><div class="actions"><button id="apply-fix" class="primary">Speichern & neu crawlen ↗</button><button id="restore" class="outline">Original wiederherstellen</button></div><p id="fix-status" role="status"></p></details>
 </section>
