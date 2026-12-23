@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAT & CRAWL — The Web Investigation Lab</title>
 <meta name="description" content="Interaktives Webcrawler-Lernlabor der Gruppe 12, Digital Business.">
-<link rel="stylesheet" href="style.css?v=1.18">
-<script src="app.js?v=1.18" defer></script>
+<link rel="stylesheet" href="style.css?v=1.19">
+<script src="app.js?v=1.19" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -207,7 +207,7 @@ Content-Type: text/html
     <p>Nicht alles, was im Web existiert, kann gecrawlt werden.<br>Und nicht alles, was gecrawlt wird, landet im Suchindex.</p>
   </aside>
   <div class="controls crawl-transport-dock" role="group" aria-label="Crawl-Schrittsteuerung"><div class="transport"><button id="reset-sim" class="outline" title="Crawl neu starten" aria-label="Crawl neu starten">↺</button><button id="prev" class="outline">← Zurück</button><button id="next" class="primary">Starten →</button><button id="end-sim" class="outline" title="Zum Ende springen" aria-label="Zum Ende springen">⏭</button></div></div>
-  <details id="fix-panel" class="fix" hidden><summary>EXPERIMENT / robots.txt bearbeiten</summary><p>Ändere die Regel, ohne dabei den Googlebot zu sperren. Der nächste Crawl startet mit einem frischen, simulierten robots.txt-Cache.</p><label for="robots-editor">https://meowzon.com/robots.txt</label><textarea id="robots-editor" rows="8" spellcheck="false"></textarea><div class="actions"><button id="apply-fix" class="primary">Speichern & neu crawlen ↗</button><button id="restore" class="outline">Original wiederherstellen</button></div><p id="fix-status" role="status"></p></details>
+  <details id="fix-panel" class="fix" hidden><summary>EXPERIMENT / robots.txt bearbeiten</summary><p>Experimentiere mit den Abrufregeln von MeowZon. Die Regeln gelten jeweils für den Bot unter <code>User-agent</code>.</p><ul class="fix-examples"><li><strong>Beide Bots zulassen:</strong> Entferne den Schrägstrich hinter <code>Disallow:</code> beim OAI-SearchBot. Bei beiden Bots steht dann nur noch <code>Disallow:</code>.</li><li><strong>Nur Googlebot sperren:</strong> Setze beim Googlebot <code>Disallow: /</code>, beim OAI-SearchBot lässt du <code>Disallow:</code> leer.</li><li><strong>Nur bestimmte Unterseiten sperren:</strong> Verwende z. B. <code>Disallow: /produkte/</code> für einen Bot und aktiviere „Alle Unterseiten einschließen“.</li></ul><p>Speichere die Regeln und starte den Crawl jeweils mit beiden Bots. Vergleiche die Ergebnisse. Mit „Original wiederherstellen“ setzt du die Regeln zurück.</p><label for="robots-editor">https://meowzon.com/robots.txt</label><textarea id="robots-editor" rows="8" spellcheck="false"></textarea><div class="actions"><button id="apply-fix" class="primary">Speichern & neu crawlen ↗</button><button id="restore" class="outline">Original wiederherstellen</button></div><p id="fix-status" role="status"></p></details>
   <section class="crawl-guide" aria-labelledby="crawl-guide-title">
     <h2 id="crawl-guide-title">Anleitung zum Crawler-Labor</h2>
     <p>Du warst bei der Präsentation nicht dabei? Hier kannst du selbst untersuchen, wie die beiden Crawler auf die Websites zugreifen. Alle Abrufe sind simuliert.</p>
