@@ -456,3 +456,6 @@ h1,h2,h3,p{margin:0}p{line-height:1.48}button.primary,.primary{background:var(--
 .crawl-conclusion{margin:18px 0;padding:20px 24px;border:1px solid #838c36;border-left:5px solid #d8e335;border-radius:8px;background:#282c19}
 .crawl-conclusion .eyebrow{color:#d8e335}
 .crawl-conclusion p{margin:8px 0 0;font-size:clamp(20px,2.4vw,30px);line-height:1.35;font-weight:700;color:var(--pale)}
+.presenter-crawl-control{border:1px solid #76583a;border-radius:8px;padding:12px;margin:12px 0}
+.presenter-crawl-control h3{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:0 0 10px;font-size:17px}
+#presenter-crawl-status{font:12px var(--mono);color:var(--amber)}
